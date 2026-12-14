@@ -1,0 +1,11 @@
+{
+	acme_ca https://acme-v02.api.letsencrypt.org/directory
+}
+
+api.duli-ai.cn {
+	encode zstd gzip
+	import /etc/duli-edge/routes/*.caddy
+	reverse_proxy 127.0.0.1:4317
+}
+
+import /etc/duli-edge/routes/*.site

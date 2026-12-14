@@ -1,0 +1,80 @@
+{
+  "name": "cpa-learning-platform",
+  "version": "0.71.2",
+  "private": true,
+  "workspaces": [
+    "services/api",
+    "packages/contracts",
+    "apps/zhiheng",
+    "packages/hub-contracts",
+    "packages/hub-core"
+  ],
+  "scripts": {
+    "build": "npm run build:zhiheng && npm run build:api",
+    "build:api": "tsc -p tsconfig.server.json",
+    "build:web": "npm run build --workspace zhiheng-cpa",
+    "typecheck": "npm run typecheck --workspace zhiheng-cpa && tsc -p tsconfig.server.json --noEmit",
+    "start": "node scripts/open-zhiheng.mjs",
+    "test": "npm run test:zhiheng && npm run test:p1",
+    "test:ui": "node --import tsx tests/hub-ui.mjs",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "desktop": "npm run desktop --workspace zhiheng-cpa",
+    "package:desktop": "npm run package:zhiheng",
+    "build:zhiheng": "npm run build:desktop --workspace zhiheng-cpa",
+    "package:zhiheng": "npm run dist:win --workspace zhiheng-cpa",
+    "start:accounts": "node scripts/local-runtime.mjs",
+    "start:web": "npm run start --workspace zhiheng-cpa",
+    "test:p1": "node tests/p1-integration.mjs",
+    "test:zhiheng": "npm run test --workspace zhiheng-cpa",
+    "test:merge-ui": "node --import tsx tests/zhiheng-merge-e2e.mjs",
+    "test:desktop": "node tests/hub-portable-smoke.mjs",
+    "test:assets:local": "node --import tsx tests/p12-local.mjs && node --import tsx tests/p12-local-cold.mjs && node --import tsx --test tests/p12-ipc-replay.mjs tests/p12-account-fencing.mjs tests/p12-recovery.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "dependencies": {
+    "@nestjs/common": "12.3.2",
+    "@nestjs/core": "12.3.2",
+    "@nestjs/platform-express": "12.3.2",
+    "cookie-parser": "1.4.7",
+    "express": "5.3.0",
+    "helmet": "8.3.0",
+    "lucide-react": "1.66.0",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "1.4.10",
+    "@types/express": "5.0.6",
+    "@types/node": "26.6.6",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.2.1",
+    "electron": "45.2.1",
+    "electron-builder": "26.18.0",
+    "embedded-postgres": "18.6.0-beta.19",
+    "pg-copy-streams": "7.0.0",
+    "playwright": "1.64.1",
+    "pptxgenjs": "4.0.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.5"
+  },
+  "overrides": {
+    "pptxgenjs": {
+      "image-size": "2.1.0"
+    }
+  },
+  "description": "独砺 DULI — 中国注册会计师（CPA）备考 Windows 本地优先 AI 学习智能体平台",
+  "license": "Apache-2.0",
+  "homepage": "https://duli-ai.cn",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Okazaki01/duli.git"
+  }
+}

@@ -1,0 +1,93 @@
+.account-connection {
+  margin-bottom: 20px;
+}
+
+.account-connection__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.account-connection__heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.account-connection__heading p,
+.account-connection__managed {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.account-connection__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-bottom: 16px;
+}
+
+.account-connection__details p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.account-connection__details strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.account-connection__form label {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.account-connection__form input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.account-connection__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.account-connection .account-error {
+  margin-top: 10px;
+}
+
+.account-connection .account-error button {
+  margin-left: 9px;
+}
+
+@media (max-width: 600px) {
+  .account-connection__heading {
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .account-connection__actions button {
+    flex: 1 1 auto;
+  }
+}

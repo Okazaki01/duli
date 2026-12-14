@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {randomBytes,randomUUID} from 'node:crypto';
+import {chromium} from 'playwright';
+import {createApp} from '../apps/zhiheng/server/app.ts';
+import {localReaderId} from '../apps/zhiheng/shared/local-tools.ts';
+
+const root=resolve('work/tasks/duli-p4-readtools-20261107'),out=join(root,'evidence/ui'),dir=join(root,'tmp','web-'+randomUUID());await mkdir(out,{recursive:true});
+let app,browser,page,origin,issued,lastPayload;let providerCalls=0;const facts=[],errors=[];
+const state=()=>page.evaluate(()=>fetch('/api/local-tools/state').then(r=>r.json()));
+async function open(){await page.getByRole('button',{name:'本机资料工具',exact:true}).click();await page.getByRole('heading',{name:'本机资料助手',exact:true}).waitFor();}
+async function setup(purpose,calls=20){
+ await page.getByLabel(/^使用目的/).fill(purpose);await page.getByLabel('起始页',{exact:true}).fill('11');await page.getByLabel('结束页',{exact:true}).fill('12');
+ const ack=page.getByRole('checkbox',{name:/同意仅作为基础参考/});if(await ack.count())await ack.check();
+ await page.getByText('期限与使用上限',{exact:true}).click();await page.getByLabel(/^最多调用次数/).fill(String(calls));
+ await page.getByRole('button',{name:'准备授权预览',exact:true}).click();await page.getByRole('button',{name:'同意并创建授权',exact:true}).waitFor({timeout:30000});
+ assert.equal(await page.getByRole('button',{name:'同意并创建授权',exact:true}).isDisabled(),true);
+ await page.getByRole('checkbox',{name:/我已核对书籍/}).check();const receipt=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/local-tools/grants'&&r.request().method()==='POST');
+ await page.getByRole('button',{name:'同意并创建授权',exact:true}).click();issued=await (await receipt).json();assert.ok(issued.capability);
+ await page.getByRole('heading',{name:'当前页面的授权',exact:true}).waitFor();assert.equal((await state()).grants.find(g=>g.id===issued.grant.id).callsUsed,0);
+ assert.ok(!(await page.content()).includes(issued.capability));assert.ok(!(await page.evaluate(()=>JSON.stringify({local:{...localStorage},session:{...sessionStorage}}))).includes(issued.capability));
+}
+async function invoke(payload){const r=await fetch(origin+'/api/local-tools/invoke',{method:'POST',headers:{origin,'Content-Type':'application/json','X-Duli-Read-Capability':issued.capability},body:JSON.stringify(payload)});return {status:r.status,body:await r.json()};}
+async function search(){await page.getByLabel('查找内容',{exact:true}).fill('会计');await page.getByRole('button',{name:'查找资料',exact:true}).click();await page.locator('.lt-result').waitFor({timeout:30000});}
+try{
+ app=await createApp({dataPath:join(dir,'study.db'),vaultKey:randomBytes(32),port:0,staticDir:resolve('apps/zhiheng/dist'),accountBaseUrl:'http://127.0.0.1:53071',gatewayTransport:async()=>{providerCalls++;throw Error('No external provider permitted in P4 read tools');}});origin=await app.listen({host:'127.0.0.1',port:0});
+ browser=await chromium.launch({channel:'chrome',headless:true});page=await browser.newPage({viewport:{width:1500,height:1050}});page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+ page.on('request',r=>{if(new URL(r.url()).pathname==='/api/local-tools/invoke'&&r.method()==='POST')lastPayload=r.postDataJSON();});
+ await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());await page.goto(origin);await open();
+ await page.getByLabel(/^使用目的/).fill('无对应年度不静默跨年');await page.getByLabel('资料年份',{exact:true}).fill('2027');await page.getByRole('button',{name:'准备授权预览',exact:true}).click();await page.getByRole('alert').filter({hasText:'2026'}).waitFor();assert.equal((await state()).grants.length,0);await page.getByLabel('资料年份',{exact:true}).fill('2026');
+ await setup('限定会计第11至12页的本机检索');facts.push({case:'year-guard-scope-preview-explicit-consent-ephemeral-capability',status:'PASS'});await page.screenshot({path:join(out,'web-scope.png')});
+ await search();const first=(await state()).calls[0];assert.equal(first.status,'succeeded');const duplicate=await invoke(lastPayload);assert.equal(duplicate.body.replayed,true);assert.equal((await state()).grants[0].callsUsed,1);
+ assert.ok(duplicate.body.data.items.length>0);assert.ok(duplicate.body.data.items.every(i=>i.bookId==='accounting'&&i.pdfPage>=11&&i.pdfPage<=12));assert.equal(duplicate.body.data.mode,'hybrid-local-bge');
+ const outside=await invoke({grantId:issued.grant.id,revision:1,agentId:localReaderId,operationId:randomUUID(),tool:'knowledge.read',arguments:{bookId:'accounting',year:2026,page:13}});assert.equal(outside.body.error,'READ_OUT_OF_SCOPE');assert.equal((await state()).grants[0].callsUsed,1);facts.push({case:'actual-private-hybrid-search-scoped-before-ranking-and-synthetic-client-contract',status:'PASS',range:[11,12],mode:duplicate.body.data.mode});await page.locator('.lt-result').screenshot({path:join(out,'web-search.png')});
+ await page.getByRole('tab',{name:'读取指定页',exact:true}).click();await page.getByRole('button',{name:'读取指定页',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.lt-result')?.textContent?.includes('OCR片段'));assert.equal((await state()).grants[0].callsUsed,2);assert.equal((await invoke(lastPayload)).body.replayed,true);facts.push({case:'actual-fresh-page-ocr-output-budget-and-idempotent-replay',status:'PASS'});
+ const openedPage=11,old=issued;await page.locator('.lt-result').getByRole('button',{name:'查看原页',exact:true}).first().click();await page.getByRole('heading',{name:'六科教材 · 零基础章节路径',exact:true}).waitFor();const ack=page.getByRole('checkbox',{name:/我了解目标为2027/});if(await ack.count())await ack.check();await page.getByLabel('PDF页码',{exact:true}).waitFor();assert.equal(Number(await page.getByLabel('PDF页码',{exact:true}).inputValue()),openedPage);await page.waitForFunction(()=>{const c=document.querySelector('.lc-pdf canvas');return c&&c.width>0&&getComputedStyle(c).display!=='none';},{},{timeout:30000});
+ await page.waitForFunction(async id=>(await fetch('/api/local-tools/state').then(r=>r.json())).grants.find(g=>g.id===id)?.status==='revoked',old.grant.id);assert.equal((await invoke(lastPayload)).body.error,'READ_GRANT_INACTIVE');facts.push({case:'owner-original-pdf-exact-page-and-leaving-revokes-tool-session',status:'PASS'});await page.screenshot({path:join(out,'web-original-page.png')});
+ await open();await setup('仅一次调用并验证网络响应丢失',1);let dropped=false;const endpoint=origin+'/api/local-tools/invoke';await page.route(endpoint,async route=>{if(!dropped){dropped=true;await route.fetch();await route.abort('failed');}else await route.continue();});
+ await page.getByLabel('查找内容',{exact:true}).fill('会计');await page.getByRole('button',{name:'查找资料',exact:true}).click();await page.getByRole('button',{name:'重试上一次调用',exact:true}).waitFor();const originalOperation=lastPayload.operationId;await page.getByRole('button',{name:'重试上一次调用',exact:true}).click();await page.locator('.lt-result').waitFor();assert.equal(lastPayload.operationId,originalOperation);assert.equal((await state()).grants[0].callsUsed,1);assert.equal(await page.getByRole('button',{name:'查找资料',exact:true}).isDisabled(),true);await page.unroute(endpoint);facts.push({case:'lost-response-manual-same-operation-replay-and-visible-call-quota',status:'PASS'});
+ await page.getByRole('button',{name:'停止授权',exact:true}).click();await page.getByText(/已停止授权，后续调用不可继续/).waitFor();
+ // Delay the browser request to exercise cancellation arriving before admission, with the real service.
+ await page.getByRole('button',{name:'学习中心',exact:true}).click();await open();await setup('取消与停止授权界面竞态');
+ let release,held;const hold=new Promise(r=>release=r);let mark;const intercepted=new Promise(r=>mark=r);await page.route(endpoint,async route=>{held=route;mark();await hold;await route.continue();});
+ await page.getByLabel('查找内容',{exact:true}).fill('会计');await page.getByRole('button',{name:'查找资料',exact:true}).click();await intercepted;await page.getByRole('button',{name:'取消本次调用',exact:true}).click();await page.getByText(/已请求取消本次调用/).waitFor();release();await page.getByRole('alert').filter({hasText:'取消'}).waitFor();await page.unroute(endpoint);assert.equal((await state()).grants[0].callsUsed,0);assert.equal((await state()).grants[0].status,'active');await search();facts.push({case:'ui-single-cancel-wins-before-admission-without-revoking-grant',status:'PASS',transport:'test-delayed browser request; real service'});
+ let releaseStop,markStop;const holdStop=new Promise(r=>releaseStop=r),interceptedStop=new Promise(r=>markStop=r);await page.route(endpoint,async route=>{markStop();await holdStop;await route.continue();});await page.getByRole('button',{name:'查找资料',exact:true}).click();await interceptedStop;await page.getByRole('button',{name:'停止授权',exact:true}).click();await page.getByText(/已停止授权，后续调用不可继续/).waitFor();releaseStop();await page.unroute(endpoint);await page.waitForFunction(()=>!document.querySelector('.lt-result'));assert.equal((await state()).grants[0].status,'revoked');facts.push({case:'ui-stop-authorization-hides-result-and-prevents-late-tool-response',status:'PASS'});
+ const backup=await page.evaluate(()=>fetch('/api/export').then(r=>r.json()));assert.equal(backup.formatVersion,4);assert.ok(!JSON.stringify(backup).includes(issued.grant.id));assert.equal((await page.evaluate(()=>fetch('/api/ai/runs').then(r=>r.json()))).length,0);assert.equal(providerCalls,0);
+ await page.setViewportSize({width:760,height:1000});await page.screenshot({path:join(out,'web-narrow.png')});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));facts.push({case:'no-provider-call-no-ai-control-backup-and-narrow-layout',status:'PASS'});assert.deepEqual(errors,[]);
+ await writeFile(join(out,'web-results.json'),JSON.stringify({facts,errors,providerCalls,realPrivateSources:true,externalBrowserRequestsBlocked:true,runRoot:dir,version:'0.9.0'},null,2));console.log(JSON.stringify({facts,errors,providerCalls},null,2));
+}catch(e){await page?.screenshot({path:join(out,'web-failure.png')}).catch(()=>{});await writeFile(join(out,'web-failure.json'),JSON.stringify({message:e.message,stack:e.stack,facts,errors,runRoot:dir},null,2));throw e;}
+finally{await browser?.close();await app?.close();}

@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {randomBytes,randomUUID,createHash} from 'node:crypto';
+import {chromium} from 'playwright';
+import {createApp} from '../apps/zhiheng/server/app.ts';
+import {ProviderTransportError} from '../apps/zhiheng/server/modules/model-gateway/security.ts';
+
+const root=resolve(process.env.DULI_P3_UI_TASK_ROOT??'work/tasks/duli-p3-20261106'),dir=join(root,'tmp','web-ui-'+randomUUID()),out=join(root,'evidence','ui');
+await mkdir(out,{recursive:true});
+const facts=[],errors=[],sent=[];let app,browser,page,transportMode='answer';
+const hash=s=>createHash('sha256').update(s).digest('hex');
+const state=p=>p.evaluate(()=>fetch('/api/state').then(r=>r.json()));
+const aiState=p=>p.evaluate(()=>fetch('/api/ai/state').then(r=>r.json()));
+async function openMentor(){await page.getByRole('button',{name:'AI 导师',exact:true}).click();await page.getByLabel('教学问题',{exact:true}).waitFor();}
+async function references(){const a=page.getByRole('checkbox',{name:/我确认本次使用 2026 年资料作基础参考/});if(await a.count())await a.check();await page.getByRole('checkbox',{name:/我接受本次费用未知/}).check();}
+async function preview(){await page.getByRole('button',{name:'准备外发预览',exact:true}).click();await page.getByRole('checkbox',{name:/我已查看上方供应商/}).waitFor();assert.equal(await page.getByRole('button',{name:'确认外发并获取讲解',exact:true}).isDisabled(),true);}
+async function send(){await page.getByRole('checkbox',{name:/我已查看上方供应商/}).check();await page.getByRole('button',{name:'确认外发并获取讲解',exact:true}).click();}
+try{
+ app=await createApp({dataPath:join(dir,'study.db'),vaultKey:randomBytes(32),port:0,staticDir:resolve('apps/zhiheng/dist'),accountBaseUrl:'http://127.0.0.1:53071',gatewayTransport:async(_base,_type,_path,_headers,body,signal,control)=>{
+  control?.beforeDispatch?.();sent.push(JSON.stringify(body));
+  if(transportMode==='pending'){await new Promise((_r,reject)=>signal.addEventListener('abort',()=>reject(new ProviderTransportError('REQUEST_CANCELLED',true)),{once:true}));}
+  const input=JSON.parse(body.messages[1].content),source=input.sources[0],subjects=input.profile.subjects;
+  const answer={summary:'这是模拟上游的界面流程验证。',steps:[{text:'先核对选定依据，再自行复述；模拟响应不证明真实模型教学质量。',citations:source?[{evidenceId:source.evidenceId,pdfPage:source.pdfPage,quote:source.excerpt.replace(/^\s+/, '').slice(0,30)}]:[]}],limitations:['模拟上游，仅核验应用交互。'],followUp:'请对照原页说明自己的理解。',planSuggestion:input.task==='planner'?{days:3,subjects:subjects.slice(0,1),focus:'先基础阅读再自查',minutesPerDay:30}:null};
+  return {model:'synthetic-ui-only',choices:[{message:{content:JSON.stringify(answer)},finish_reason:'stop'}],usage:{prompt_tokens:200,completion_tokens:100,total_tokens:300}};
+ }});
+ const origin=await app.listen({host:'127.0.0.1',port:0}),headers={host:new URL(origin).host,origin};
+ const p=(await app.inject({method:'POST',url:'/api/providers',headers,payload:{name:'UI模拟服务',type:'openai-chat',baseUrl:'https://synthetic.example/v1',model:'synthetic-ui',apiKey:'synthetic-ui-secret',dailyLimit:20,enabled:true,jsonOutput:true,thinking:'disabled',maxOutputTokens:900}})).json();
+ browser=await chromium.launch({channel:'chrome',headless:true});page=await browser.newPage({viewport:{width:1500,height:1050},acceptDownloads:true});
+ page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ await page.goto(origin);await openMentor();await page.getByLabel('教学问题',{exact:true}).fill('请依据选定资料解释一个基础概念。');await references();await page.getByLabel('检索问题').fill('资产负债所有者权益');
+ const group=page.getByRole('group',{name:'检索科目'});for(const label of ['会计','审计','财务成本管理','公司战略与风险管理','经济法','税法']){const box=group.getByRole('checkbox',{name:label,exact:true});if(await box.count())await box.setChecked(label==='会计');}
+ await page.getByRole('button',{name:'本机检索教材',exact:true}).click();await page.locator('.at-evidence-list article').first().waitFor({timeout:30000});
+ await page.locator('.at-evidence-list input[type=checkbox]').first().check();await preview();assert.equal(sent.length,0);
+ await page.getByText('查看每个供应商的准确请求 JSON（不含密钥）',{exact:true}).click();const exact=await page.locator('.at-preview-meta article pre').innerText();const input=JSON.parse(JSON.parse(exact).messages[1].content);assert.equal(input.sources.length,1);assert.deepEqual(input.profile,{});assert.ok(!exact.includes('synthetic-ui-secret'));
+ facts.push({case:'local-hybrid-search-selection-exact-preview-and-no-call-before-consent',status:'PASS',requestHash:hash(exact)});
+ await page.screenshot({path:join(out,'web-preview.png')});await send();await page.getByRole('heading',{name:'本次学习讲解',exact:true}).waitFor();assert.equal(sent.length,1);assert.equal(sent[0],exact);await page.getByText(/来源支持充分性未确认/).waitFor();
+ await page.getByRole('button',{name:'保存为 AI 辅助笔记',exact:true}).click();await page.getByRole('button',{name:'已保存为 AI 笔记',exact:true}).waitFor();const notes=(await state(page)).notes;assert.equal(notes.length,1);assert.match(notes[0].title,/AI草稿/);facts.push({case:'consented-byte-identical-send-unverified-result-and-explicit-ai-note',status:'PASS'});
+ await page.screenshot({path:join(out,'web-result.png')});const citationPage=input.sources[0].pdfPage;await page.locator('.at-citation').getByRole('button',{name:'查看原页',exact:true}).click();await page.getByRole('heading',{name:'六科教材 · 零基础章节路径',exact:true}).waitFor();const ack=page.getByRole('checkbox',{name:/我了解目标为2027/});if(await ack.count())await ack.check();await page.getByLabel('PDF页码',{exact:true}).waitFor();assert.equal(Number(await page.getByLabel('PDF页码',{exact:true}).inputValue()),citationPage);await page.waitForFunction(()=>{const c=document.querySelector('.lc-pdf canvas');return c&&c.width>0&&getComputedStyle(c).display!=='none';},{},{timeout:30000});facts.push({case:'citation-opens-real-book-exact-physical-page',status:'PASS',pdfPage:citationPage});await page.screenshot({path:join(out,'web-source.png')});
+ await openMentor();await page.locator('.at-modes button').filter({hasText:'学习规划'}).click();await page.getByLabel('教学问题',{exact:true}).fill('为原创合成测试档案安排三天基础学习。');await references();await page.getByRole('checkbox',{name:'报考科目与试卷',exact:true}).check();await page.getByRole('checkbox',{name:'可用时间约束',exact:true}).check();await preview();await send();await page.getByRole('button',{name:'校验模型计划建议',exact:true}).waitFor();assert.equal((await state(page)).tasks.length,0);await page.getByRole('button',{name:'校验模型计划建议',exact:true}).click();await page.getByRole('button',{name:'确认加入已校验计划',exact:true}).waitFor();assert.equal((await state(page)).tasks.length,0);await page.getByRole('button',{name:'确认加入已校验计划',exact:true}).click();await page.getByText(/已加入学习计划，/).waitFor();assert.ok((await state(page)).tasks.length>0);facts.push({case:'planner-selected-profile-no-book-business-preview-confirm-only-writes',status:'PASS'});
+ transportMode='pending';await page.getByLabel('教学问题',{exact:true}).fill('仅使用合成档案测试取消请求。');await preview();await send();await page.getByRole('button',{name:'停止本次请求',exact:true}).waitFor();await page.waitForFunction(()=>document.querySelector('button')!==null);while(sent.length<3)await new Promise(r=>setTimeout(r,30));await page.getByRole('button',{name:'停止本次请求',exact:true}).click();await page.getByText(/停止已请求/).waitFor();await page.waitForFunction(async()=>{const a=await fetch('/api/ai/state').then(r=>r.json());return a.budgets.some(b=>b.unknownRequests===1);});assert.equal(sent.length,3);facts.push({case:'stop-after-dispatch-preserves-unknown-and-does-not-auto-resend',status:'PASS'});
+ await page.getByRole('button',{name:'撤回全部预览',exact:true}).click();await page.getByRole('button',{name:'模型与连接',exact:true}).click();await page.getByRole('button',{name:'编辑模型 UI模拟服务',exact:true}).click();assert.equal(await page.getByLabel('API Key',{exact:true}).inputValue(),'');await page.getByLabel('UI模拟服务 每日输入 token 上限',{exact:true}).fill('100');await page.getByRole('button',{name:'保存此服务预算',exact:true}).click();await page.getByText(/预算已保存/).waitFor();const budgets=(await aiState(page)).budgets;assert.equal(budgets[0].policy.maxInputTokensPerDay,100);facts.push({case:'masked-provider-edit-and-real-budget-controls',status:'PASS'});await page.screenshot({path:join(out,'web-budgets.png')});
+ const backup=await page.evaluate(()=>fetch('/api/export').then(r=>r.json()));assert.equal(backup.formatVersion,4);for(const key of ['providers','modelRuns','ai','budgets','previews'])assert.equal(key in backup,false);assert.ok(!JSON.stringify(backup).includes('synthetic-ui-secret'));facts.push({case:'v4-study-backup-excludes-ai-control-and-private-session',status:'PASS'});
+ assert.deepEqual(errors,[]);await writeFile(join(out,'web-results.json'),JSON.stringify({facts,errors,upstream:'simulated; no real model or external transmission',sentCalls:sent.length,privateDataDir:dir},null,2));console.log(JSON.stringify({facts,errors},null,2));
+}catch(e){if(page)await page.screenshot({path:join(out,'web-failure.png')}).catch(()=>{});await writeFile(join(out,'web-failure.json'),JSON.stringify({message:e.message,stack:e.stack,facts,errors},null,2));throw e;}
+finally{await browser?.close();await app?.close();}

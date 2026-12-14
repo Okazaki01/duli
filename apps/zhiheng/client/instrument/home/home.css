@@ -1,0 +1,1523 @@
+.duli-instrument .instrument-home .status-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #a9bccf;
+}
+.duli-instrument .instrument-home .tag.preview .status-dot {
+  background: var(--gold);
+}
+@keyframes appear {
+  from {
+    opacity: 0.5;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.duli-instrument .instrument-home .tag.preview .status-dot {
+  background: var(--signal);
+  box-shadow: 0 0 8px #b7f77d50;
+}
+.duli-instrument .instrument-home .overview-heading h1 {
+  font-size: 35px;
+  font-weight: 670;
+  line-height: 1.12;
+  letter-spacing: 0.015em;
+}
+.duli-instrument .instrument-home .overview-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 0 22px;
+}
+.duli-instrument .instrument-home .target-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #a3bfd0;
+  margin-bottom: 11px;
+}
+.duli-instrument .instrument-home .target-line .status-dot {
+  background: var(--signal);
+}
+.duli-instrument .instrument-home .overview-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a7bed1;
+  border-bottom: 1px solid #34526a;
+  padding: 4px 0 7px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.duli-instrument .instrument-home .overview-date svg {
+  color: var(--cyan);
+}
+.duli-instrument .instrument-home .resume-brief {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #345167;
+  background: linear-gradient(100deg, #10202d, #122433 75%, #152a3a);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.duli-instrument .instrument-home .resume-brief::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.6;
+  background: repeating-linear-gradient(
+    131deg,
+    transparent 0 10px,
+    #47728a32 11px 12px,
+    transparent 13px 22px
+  );
+  mask-image: linear-gradient(95deg, transparent 48%, #000 95%);
+}
+.duli-instrument .instrument-home .resume-brief > header,
+.duli-instrument .instrument-home .subject-map > .map-header {
+  min-height: 49px;
+  border-bottom: 1px solid #2f4b60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 15px;
+  color: #c5d9e7;
+  background: #0f1c29e3;
+}
+.duli-instrument .instrument-home .resume-brief > header span:first-child,
+.duli-instrument .instrument-home .map-header > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+}
+.duli-instrument .instrument-home .resume-brief > header span:first-child svg,
+.duli-instrument .instrument-home .map-header > div svg {
+  color: var(--cyan);
+}
+.duli-instrument .instrument-home .resume-brief > header .mono {
+  color: #8dadc4;
+  font-size: 12px;
+}
+.duli-instrument .instrument-home .resume-content {
+  padding: 27px clamp(18px, 3vw, 41px) 21px;
+  flex: 1;
+}
+.duli-instrument .instrument-home .resume-chapter {
+  color: #9cd5eb;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  margin: 0 0 10px;
+}
+.duli-instrument .instrument-home .resume-content h2 {
+  font-family: var(--sans);
+  font-weight: 680;
+  font-size: clamp(33px, 4.05vw, 59px);
+  line-height: 1.06;
+  letter-spacing: -0.065em;
+  color: #f0f8ff;
+}
+.duli-instrument .instrument-home .resume-content p {
+  color: #a7bfce;
+  font-size: 13px;
+  margin: 13px 0 17px;
+}
+.duli-instrument .instrument-home .resume-content .btn {
+  min-height: 38px;
+  padding: 6px 12px;
+  gap: 13px;
+}
+.duli-instrument .instrument-home .resume-gauge {
+  padding: 0 clamp(18px, 3vw, 41px) 16px;
+}
+.duli-instrument .instrument-home .resume-gauge > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  color: #abc1d2;
+  font-size: 12px;
+}
+.duli-instrument .instrument-home .resume-gauge strong {
+  color: #dff1f9;
+  font: 18px var(--mono);
+}
+.duli-instrument .instrument-home .resume-gauge strong small {
+  font: 11px var(--mono);
+  color: #9fb6c8;
+}
+.duli-instrument .instrument-home .gauge-ticks {
+  display: grid;
+  grid-template-columns: repeat(32, 1fr);
+  gap: 3px;
+  height: 8px;
+}
+.duli-instrument .instrument-home .gauge-ticks i {
+  background: #294456;
+  transform: skewX(-16deg);
+}
+.duli-instrument .instrument-home .gauge-ticks i.filled {
+  background: #8dc8ae;
+}
+.duli-instrument .instrument-home .gauge-ticks i.filled:nth-child(25) {
+  box-shadow: 0 0 8px #c3ffa777;
+  background: var(--signal);
+}
+
+.duli-instrument .instrument-home .subject-map {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% 48%, #102b3b70, transparent 70%),
+    linear-gradient(90deg, #243e4c33 1px, transparent 1px) 50% 50%/26px 26px,
+    linear-gradient(#243e4c33 1px, transparent 1px) 50% 50%/26px 26px,
+    #0b1723;
+}
+.duli-instrument .instrument-home .map-header h2 {
+  font-size: 14px;
+  font-weight: 620;
+}
+.duli-instrument .instrument-home .map-header .text-button {
+  min-height: 26px;
+}
+.duli-instrument .instrument-home .subject-plot {
+  position: relative;
+  width: min(92%, 350px);
+  aspect-ratio: 1;
+  margin: auto;
+  isolation: isolate;
+}
+.duli-instrument .instrument-home .subject-plot canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.duli-instrument .instrument-home .plot-center {
+  position: absolute;
+  inset: 35% 31%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 4px;
+}
+.duli-instrument .instrument-home .plot-center span {
+  font-size: 12px;
+  color: #a9c7d9;
+  line-height: 1.28;
+}
+.duli-instrument .instrument-home .plot-center strong {
+  color: var(--station);
+  font: 47px/0.9 var(--mono);
+  letter-spacing: -0.12em;
+  padding-right: 0.12em;
+}
+.duli-instrument .instrument-home .plot-center small {
+  font: 10px var(--mono);
+  color: #9cb6c6;
+}
+.duli-instrument .instrument-home .plot-station {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0 5px;
+  align-items: center;
+  justify-items: start;
+  min-width: 61px;
+  min-height: 34px;
+  padding: 4px 7px;
+  background: #0e1e2cea;
+  border: 1px solid #446078;
+  border-radius: 3px;
+  box-shadow: 0 2px 15px #06101a;
+  white-space: nowrap;
+  transition:
+    border-color 0.18s,
+    background-color 0.18s;
+}
+.duli-instrument .instrument-home .plot-station:hover,
+.duli-instrument .instrument-home .plot-station[aria-pressed="true"] {
+  background: #172c37;
+  border-color: var(--station);
+  z-index: 1;
+}
+.duli-instrument .instrument-home .plot-station i {
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--station);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--station), transparent 45%);
+}
+.duli-instrument .instrument-home .plot-station span {
+  font-size: 10px;
+  color: #c3d9e7;
+}
+.duli-instrument .instrument-home .plot-station strong {
+  grid-column: 2;
+  color: var(--station);
+  font: 12px var(--mono);
+}
+.duli-instrument .instrument-home .map-foot .status-dot {
+  margin-right: 6px;
+  background: var(--signal);
+}
+.duli-instrument .instrument-home .schedule-board {
+  padding-top: 22px;
+}
+.duli-instrument .instrument-home .schedule-board header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 11px;
+}
+.duli-instrument .instrument-home .schedule-board header > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+.duli-instrument .instrument-home .schedule-board h2 {
+  font-size: 18px;
+}
+.duli-instrument .instrument-home .schedule-board header span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.duli-instrument .instrument-home .schedule-line {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  background: #0e1b27;
+}
+.duli-instrument .instrument-home .schedule-line > button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  text-align: left;
+  gap: 6px 8px;
+  padding: 11px 14px;
+  min-height: 79px;
+}
+.duli-instrument .instrument-home .schedule-line > button + button {
+  border-left: 1px solid var(--line);
+}
+.duli-instrument .instrument-home .schedule-line > button:hover {
+  background: #182f40;
+}
+.duli-instrument .instrument-home .schedule-line time {
+  color: #9db6c9;
+  font-size: 12px;
+}
+.duli-instrument .instrument-home .schedule-line > button i {
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    #58758a 0 4px,
+    transparent 4px 8px
+  );
+}
+.duli-instrument .instrument-home .schedule-line > button svg {
+  grid-column: 3;
+  grid-row: 1/3;
+  color: #87bbd7;
+}
+.duli-instrument .instrument-home .schedule-line > button div {
+  grid-column: 1/3;
+}
+.duli-instrument .instrument-home .schedule-line strong,
+.duli-instrument .instrument-home .schedule-line small {
+  display: block;
+}
+.duli-instrument .instrument-home .schedule-line small {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 2px;
+}
+.duli-instrument .instrument-home .schedule-line .next {
+  box-shadow: inset 2px 0 var(--signal);
+  background: linear-gradient(105deg, #193028, #101e29 70%);
+}
+.duli-instrument .instrument-home .schedule-line .next time {
+  color: var(--signal);
+}
+@media (max-width: 900px) {
+  .duli-instrument .instrument-home .resume-content h2 {
+    font-size: clamp(28px, 5.3vw, 48px);
+  }
+}
+@media (max-width: 650px) {
+  .duli-instrument .instrument-home .overview-heading {
+    gap: 6px;
+    margin-bottom: 15px;
+  }
+  .duli-instrument .instrument-home .overview-heading h1 {
+    font-size: 27px;
+  }
+  .duli-instrument .instrument-home .target-line {
+    font-size: 11px;
+    margin-bottom: 7px;
+  }
+  .duli-instrument .instrument-home .overview-date,
+.duli-instrument .instrument-home .overview-date time {
+    font: 10px var(--sans);
+  }
+  .duli-instrument .instrument-home .overview-date svg {
+    width: 13px;
+  }
+  .duli-instrument .instrument-home .resume-brief {
+    border-right: 0;
+    border-bottom: 1px solid #416079;
+  }
+  .duli-instrument .instrument-home .resume-content {
+    padding: 17px 17px 14px;
+  }
+  .duli-instrument .instrument-home .resume-content h2 {
+    font-size: 35px;
+  }
+  .duli-instrument .instrument-home .resume-gauge {
+    padding-inline: 17px;
+  }
+  .duli-instrument .instrument-home .subject-plot {
+    width: min(91%, 306px);
+  }
+  .duli-instrument .instrument-home .plot-center strong {
+    font-size: 38px;
+  }
+  .duli-instrument .instrument-home .schedule-line {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .duli-instrument .instrument-home .schedule-line > button {
+    min-height: 61px;
+    padding: 7px 9px;
+  }
+  .duli-instrument .instrument-home .schedule-line > button + button {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+.duli-instrument .instrument-home .tag.preview .status-dot {
+  background: var(--orange);
+  box-shadow: 0 0 7px #ff966e77;
+}
+.duli-instrument .instrument-home .overview-heading {
+  margin: 0 0 19px;
+  align-items: end;
+}
+.duli-instrument .instrument-home .overview-heading h1 {
+  font-size: 43px;
+  line-height: 1.02;
+  letter-spacing: 0.05em;
+}
+.duli-instrument .instrument-home .target-line {
+  font-size: 12px;
+  color: #b2b8c0;
+  margin-bottom: 10px;
+}
+.duli-instrument .instrument-home .target-line .status-dot {
+  background: #ff9d77;
+}
+.duli-instrument .instrument-home .overview-date {
+  border-color: #58515a;
+  color: #c3c3cd;
+}
+.duli-instrument .instrument-home .overview-date svg {
+  color: #ffa281;
+}
+.duli-instrument .instrument-home .instrument-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(246px, 270px);
+  gap: 14px;
+  align-items: stretch;
+}
+.duli-instrument .instrument-home .resume-brief {
+  border: 0;
+  background: linear-gradient(100deg, #1b1e25, #181c24c9);
+  position: relative;
+}
+.duli-instrument .instrument-home .resume-brief::before {
+  background: repeating-linear-gradient(
+    133deg,
+    transparent 0 13px,
+    #a9a0a72a 14px 15px,
+    transparent 16px 28px
+  );
+  mask-image: linear-gradient(130deg, transparent 48%, #000 100%);
+  opacity: 0.45;
+}
+.duli-instrument .instrument-home .resume-brief > header,
+.duli-instrument .instrument-home .subject-map > .map-header {
+  min-height: 47px;
+  margin: 0;
+  background: #161921cf;
+  border-color: #424650;
+  color: #dde1e6;
+  padding: 7px 14px;
+}
+.duli-instrument .instrument-home .resume-brief > header span:first-child svg,
+.duli-instrument .instrument-home .map-header > div svg {
+  color: #ffad8d;
+}
+.duli-instrument .instrument-home .resume-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0;
+  padding: 21px clamp(13px, 2.1vw, 33px) 17px;
+}
+.duli-instrument .instrument-home .resume-chapter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #dfb39f;
+  font-size: 12px;
+  letter-spacing: 0.045em;
+  margin: 0 0 12px;
+}
+.duli-instrument .instrument-home .resume-chapter span:first-child {
+  padding: 3px 8px;
+  background: #422d28;
+  border: 1px solid #845548;
+  color: #ffc5a7;
+  border-radius: 2px;
+}
+.duli-instrument .instrument-home .resume-content h2 {
+  font-size: clamp(29px, 3.6vw, 53px);
+  letter-spacing: -0.065em;
+  line-height: 1.08;
+  color: #fcf9f6;
+  max-width: 100%;
+}
+.duli-instrument .instrument-home .resume-content p {
+  color: #b4bac6;
+  margin: 12px 0 16px;
+  max-width: 293px;
+  line-height: 1.65;
+}
+.duli-instrument .instrument-home .resume-content .btn {
+  min-height: 37px;
+  border-radius: 3px;
+  padding: 5px 12px;
+}
+.duli-instrument .instrument-home .resume-gauge {
+  padding: 5px clamp(13px, 2.1vw, 33px) 23px;
+}
+.duli-instrument .instrument-home .resume-gauge > div:first-child {
+  color: #b9bdc7;
+}
+.duli-instrument .instrument-home .resume-gauge strong {
+  color: #ffe0ce;
+}
+.duli-instrument .instrument-home .resume-gauge strong small {
+  color: #abaeb9;
+}
+.duli-instrument .instrument-home .gauge-ticks {
+  height: 7px;
+  gap: 2px;
+}
+.duli-instrument .instrument-home .gauge-ticks i {
+  background: #41424b;
+}
+.duli-instrument .instrument-home .gauge-ticks i.filled {
+  background: linear-gradient(90deg, #8b5142, #db8d74);
+}
+.duli-instrument .instrument-home .gauge-ticks i.filled:nth-child(25) {
+  background: #ffc5a1;
+  box-shadow: 0 0 11px #ff9e7ba1;
+}
+.duli-instrument .instrument-home .subject-map {
+  border-left: 1px solid #434752;
+  background:
+    radial-gradient(ellipse at 59% 49%, #6b453727, transparent 70%),
+    repeating-linear-gradient(90deg, #41414a2e 0 1px, transparent 1px 23px),
+    repeating-linear-gradient(#42434d2e 0 1px, transparent 1px 23px), #12161d;
+  color: var(--text);
+  min-height: 410px;
+}
+.duli-instrument .instrument-home .map-header h2 {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.duli-instrument .instrument-home .map-header > .text-button {
+  font-size: 11px;
+}
+.duli-instrument .instrument-home .subject-plot {
+  width: min(94%, 365px);
+  margin: auto;
+  filter: drop-shadow(0 12px 14px #07080c);
+  flex-shrink: 0;
+}
+.duli-instrument .instrument-home .plot-center {
+  gap: 4px;
+  inset: 34% 27%;
+}
+.duli-instrument .instrument-home .plot-center span {
+  color: #c4c7ce;
+}
+.duli-instrument .instrument-home .plot-center strong {
+  color: #fff6ec;
+  font: 54px/0.98 var(--mono);
+  letter-spacing: -0.09em;
+  text-shadow: 0 0 18px #ff90744d;
+}
+.duli-instrument .instrument-home .plot-center small {
+  color: #d19f8d;
+  font-size: 11px;
+}
+.duli-instrument .instrument-home .plot-station {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 57px;
+  min-height: 31px;
+  padding: 4px 6px;
+  border: 1px solid #68676e;
+  border-radius: 3px;
+  color: #f0eef2;
+  background: linear-gradient(150deg, #33363e, #1d2028);
+  box-shadow: 0 4px 10px #06080a99;
+}
+.duli-instrument .instrument-home .plot-station span {
+  color: #e0e1e5;
+  font-size: 10px;
+}
+.duli-instrument .instrument-home .plot-station strong {
+  font-size: 11px;
+  color: #ffc1a3;
+}
+.duli-instrument .instrument-home .plot-station:hover,
+.duli-instrument .instrument-home .plot-station[aria-pressed="true"] {
+  color: #ffc4a5;
+  border-color: #ffad90;
+  background: #442d28;
+  box-shadow: 0 0 14px #ff8c654d;
+}
+
+.duli-instrument .instrument-home .schedule-board {
+  padding: 0;
+  min-width: 0;
+  border: 1px solid #515459;
+  background: linear-gradient(152deg, #252832, #171a22 65%);
+  display: flex;
+  flex-direction: column;
+}
+.duli-instrument .instrument-home .schedule-board header {
+  padding: 11px 12px;
+  margin: 0 0 7px;
+  border-bottom: 1px solid #4f505b;
+  align-items: start;
+  background: #1c2029;
+}
+.duli-instrument .instrument-home .schedule-board header > div {
+  display: grid;
+  gap: 3px;
+}
+.duli-instrument .instrument-home .schedule-board h2 {
+  font-size: 17px;
+}
+.duli-instrument .instrument-home .schedule-board header span {
+  color: #afb7c0;
+  font-size: 11px;
+}
+.duli-instrument .instrument-home .schedule-line {
+  grid-template-columns: 1fr;
+  border: 0;
+  padding: 2px 10px 9px;
+  background: transparent;
+  flex: 1;
+  grid-auto-rows: 1fr;
+  gap: 5px;
+}
+.duli-instrument .instrument-home .schedule-line > button,
+.duli-instrument .instrument-home .schedule-line > button + button {
+  grid-template-columns: 10px minmax(0, 1fr) 15px;
+  grid-template-rows: auto auto;
+  position: relative;
+  border: 1px solid #494d55;
+  min-height: 75px;
+  padding: 8px 7px;
+  gap: 4px 6px;
+  background: #141820;
+  align-content: center;
+}
+.duli-instrument .instrument-home .schedule-line > button:hover {
+  background: #2d292c;
+  border-color: #815746;
+}
+.duli-instrument .instrument-home .schedule-line > button i {
+  grid-column: 1;
+  grid-row: 1/3;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a5a3a6;
+  border: 1px solid #c9c7c5;
+}
+.duli-instrument .instrument-home .schedule-line > button div {
+  grid-column: 2;
+}
+.duli-instrument .instrument-home .schedule-line > button time {
+  grid-column: 2;
+  color: #b3b8c3;
+  font: 11px var(--mono);
+}
+.duli-instrument .instrument-home .schedule-line > button svg {
+  color: #bd9f94;
+}
+.duli-instrument .instrument-home .schedule-line strong {
+  font-size: 12px;
+}
+.duli-instrument .instrument-home .schedule-line .next {
+  background: linear-gradient(100deg, #382824, #27242a);
+  border-color: #805b4c;
+  box-shadow: inset 2px 0 var(--orange);
+}
+.duli-instrument .instrument-home .schedule-line .next i {
+  background: var(--orange);
+  border-color: var(--warm);
+  box-shadow: 0 0 8px #ff946c5c;
+}
+.duli-instrument .instrument-home .schedule-line .next time {
+  color: #ffc8ad;
+}
+.duli-instrument .instrument-home .home-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 0.9fr);
+  border: 1px solid #454b56;
+  margin-top: 15px;
+  background: linear-gradient(150deg, #1b2028, #171a20);
+}
+.duli-instrument .instrument-home .home-band button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 13px;
+  text-align: left;
+  min-height: 77px;
+  color: #e6c5b7;
+}
+.duli-instrument .instrument-home .home-band button + button {
+  border-left: 1px solid #454b56;
+}
+.duli-instrument .instrument-home .home-band button:hover {
+  background: #342826;
+}
+.duli-instrument .instrument-home .home-band button > div:first-of-type {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+}
+.duli-instrument .instrument-home .home-band button > div span {
+  font-size: 12px;
+  color: #c0c3ca;
+}
+.duli-instrument .instrument-home .home-band strong {
+  color: #f5ede5;
+  font: 24px var(--mono);
+  white-space: nowrap;
+}
+.duli-instrument .instrument-home .home-band small {
+  color: #b5b9c3;
+  font: 11px var(--sans);
+}
+
+@media (max-width: 1160px) {
+  .duli-instrument .instrument-home .instrument-desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .duli-instrument .instrument-home .schedule-line {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .duli-instrument .instrument-home .schedule-board header {
+    min-height: 48px;
+  }
+  .duli-instrument .instrument-home .schedule-line > button,
+.duli-instrument .instrument-home .schedule-line > button + button {
+    min-height: 69px;
+  }
+}
+@media (max-width: 650px) {
+  .duli-instrument .instrument-home .overview-heading h1 {
+    font-size: 28px;
+  }
+  .duli-instrument .instrument-home .overview-date,
+.duli-instrument .instrument-home .overview-date time {
+    font-size: 11px;
+  }
+  .duli-instrument .instrument-home .resume-content h2 {
+    font-size: 34px;
+  }
+  .duli-instrument .instrument-home .resume-content {
+    padding: 15px;
+  }
+  .duli-instrument .instrument-home .resume-content p {
+    margin: 7px 0 13px;
+  }
+  .duli-instrument .instrument-home .resume-chapter {
+    margin-bottom: 7px;
+  }
+  .duli-instrument .instrument-home .resume-gauge {
+    padding: 1px 15px 15px;
+  }
+  .duli-instrument .instrument-home .subject-map {
+    min-height: 0;
+    border-left: 0;
+    border-top: 1px solid #56545d;
+  }
+  .duli-instrument .instrument-home .subject-plot {
+    width: min(91%, 311px);
+  }
+  .duli-instrument .instrument-home .plot-center strong {
+    font-size: 42px;
+  }
+  .duli-instrument .instrument-home .plot-station {
+    min-width: 51px;
+    min-height: 30px;
+    padding: 2px 4px;
+    gap: 4px;
+  }
+  .duli-instrument .instrument-home .plot-station span,
+.duli-instrument .instrument-home .plot-station strong {
+    font-size: 10px;
+  }
+  .duli-instrument .instrument-home .schedule-line {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .duli-instrument .instrument-home .schedule-line > button,
+.duli-instrument .instrument-home .schedule-line > button + button {
+    min-height: 54px;
+  }
+  .duli-instrument .instrument-home .home-band {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .duli-instrument .instrument-home .home-band button {
+    gap: 3px;
+    padding: 6px 5px;
+    min-height: 66px;
+  }
+  .duli-instrument .instrument-home .home-band button > div span {
+    font-size: 10px;
+  }
+  .duli-instrument .instrument-home .home-band strong {
+    font-size: 19px;
+  }
+  .duli-instrument .instrument-home .home-band button > svg:first-child {
+    display: none;
+  }
+  .duli-instrument .instrument-home .home-band button > svg:last-child {
+    width: 11px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .duli-instrument .instrument-home .plot-center strong {
+    animation: align-readout 0.22s cubic-bezier(0.18, 0.75, 0.36, 1) both;
+  }
+  .duli-instrument .instrument-home .plot-station {
+    transition:
+      border-color 0.16s,
+      background-color 0.16s,
+      box-shadow 0.16s;
+  }
+  @keyframes align-readout {
+    from {
+      opacity: 0.5;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* The darkest surfaces carry text. Specular highlights belong to their edges. */
+.duli-instrument .instrument-home .overview-heading h1 {
+  color: #f8f1ea;
+  letter-spacing: -0.035em;
+}
+.duli-instrument .instrument-home .target-line {
+  color: #b2b5bd;
+}
+.duli-instrument .instrument-home .resume-brief {
+  background:
+    radial-gradient(ellipse at 83% 62%, #58413955, transparent 52%),
+    linear-gradient(130deg, #26272d, #1a1d24 56%, #20262e);
+}
+.duli-instrument .instrument-home .resume-brief::before {
+  opacity: 0.35;
+}
+.duli-instrument .instrument-home .resume-brief > .folio-art {
+  position: absolute;
+  inset: 8% 0 2%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 6%,
+    #0003 34%,
+    #000b 68%,
+    #000
+  );
+}
+.duli-instrument .instrument-home .folio-art canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.duli-instrument .instrument-home .resume-brief > header,
+.duli-instrument .instrument-home .resume-brief > .resume-content,
+.duli-instrument .instrument-home .resume-brief > .resume-gauge {
+  position: relative;
+  z-index: 1;
+}
+.duli-instrument .instrument-home .resume-content h2 {
+  font-size: clamp(32px, 3.8vw, 56px);
+  font-weight: 720;
+  line-height: 1.09;
+  letter-spacing: -0.065em;
+  text-shadow: 0 2px 15px #10111780;
+}
+.duli-instrument .instrument-home .resume-content p {
+  max-width: 270px;
+  color: #d4d2d4;
+  text-shadow: 0 1px 5px #14171c;
+}
+.duli-instrument .instrument-home .resume-chapter span:first-child {
+  border-color: #b17c62;
+  background: linear-gradient(130deg, #513e34, #352a29);
+  box-shadow: inset 0 1px #ffd4af20;
+}
+.duli-instrument .instrument-home .resume-gauge {
+  background: linear-gradient(transparent, #191c23aa 40%);
+}
+.duli-instrument .instrument-home .gauge-ticks i.filled {
+  background: linear-gradient(100deg, #98634c, #ebac82);
+  box-shadow: inset 0 1px #ffd2ac55;
+}
+.duli-instrument .instrument-home .subject-map {
+  background:
+    radial-gradient(ellipse at 50% 55%, #33363d99, transparent 62%),
+    radial-gradient(ellipse at 19% 90%, #5940314a, transparent 43%),
+    radial-gradient(ellipse at 87% 18%, #44626d45, transparent 40%),
+    linear-gradient(#a6b4c40c 1px, transparent 1px) 0 0/24px 24px,
+    linear-gradient(90deg, #a6b4c40c 1px, transparent 1px) 0 0/24px 24px,
+    #14181e;
+}
+.duli-instrument .instrument-home .resume-brief > header,
+.duli-instrument .instrument-home .subject-map > .map-header,
+.duli-instrument .instrument-home .schedule-board > header {
+  background: linear-gradient(115deg, #262831f2, #1b1e25 76%);
+  border-bottom-color: #56565f;
+  box-shadow: inset 0 1px #ffffff12;
+}
+.duli-instrument .instrument-home .map-header .dial-actions {
+  gap: 8px;
+}
+.duli-instrument .instrument-home .dial-replay {
+  height: 26px;
+  width: 26px;
+  background: #21242b;
+  border-color: #494b53;
+}
+.duli-instrument .instrument-home .subject-plot {
+  width: min(95%, 376px);
+  isolation: isolate;
+}
+.duli-instrument .instrument-home .subject-plot::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 2.2%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 90deg,
+    transparent 3deg,
+    #e5a07b60 24deg,
+    transparent 48deg,
+    transparent 173deg,
+    #acd8dd6b 196deg,
+    transparent 218deg
+  );
+  mask: radial-gradient(
+    closest-side,
+    transparent 97.7%,
+    #000 98.4%,
+    #000 99.3%,
+    transparent 99.8%
+  );
+}
+.duli-instrument .instrument-home .plot-center strong {
+  font-variant-numeric: tabular-nums;
+  color: #fff4e5;
+  text-shadow:
+    0 0 12px #ffa87d30,
+    0 2px 3px #000;
+}
+.duli-instrument .instrument-home .plot-station {
+  border-color: #6a6c72;
+  background: linear-gradient(155deg, #40434c, #20252d 54%, #282830);
+  box-shadow:
+    inset 0 1px #d6e6e514,
+    inset 0 -1px #07090d,
+    0 4px 12px #06080b80;
+}
+.duli-instrument .instrument-home .plot-station[aria-pressed="true"] {
+  border-color: #ffbd94;
+  box-shadow:
+    inset 0 0 9px #ffb78819,
+    0 0 14px #ff87514d;
+  color: #fff2e7;
+}
+.duli-instrument .instrument-home .schedule-board {
+  border-color: #555a62;
+  background: linear-gradient(145deg, #292c33, #191e26);
+  box-shadow:
+    inset 0 1px #ffffff13,
+    0 8px 21px #08090d40;
+}
+.duli-instrument .instrument-home .schedule-line > button,
+.duli-instrument .instrument-home .schedule-line > button + button {
+  background: linear-gradient(104deg, #1d232c, #161b22);
+  border: 1px solid #404650;
+}
+.duli-instrument .instrument-home .schedule-line > button.next {
+  background: linear-gradient(114deg, #44332b, #302729 72%, #392c2b);
+  border-color: #8d6551;
+  box-shadow:
+    inset 2px 0 #ffbb91,
+    inset 0 1px #ffbb8b19;
+}
+.duli-instrument .instrument-home .home-band {
+  border-color: #434a53;
+  background: linear-gradient(115deg, #22262e, #171b22 63%, #22252b);
+  box-shadow: inset 0 1px #dae0f215;
+}
+.duli-instrument .instrument-home [data-reflect] {
+  position: relative;
+  isolation: isolate;
+}
+.duli-instrument .instrument-home [data-reflect][data-lit]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 1;
+  mask-image: none;
+  background: radial-gradient(
+    210px 150px at var(--light-x) var(--light-y),
+    #f4c59a1f,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="on"] .duli-instrument .instrument-home .schedule-line > button {
+    animation: layer-seat 0.48s var(--reveal) both;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .schedule-line > button:nth-child(2) {
+    animation-delay: 65ms;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .schedule-line > button:nth-child(3) {
+    animation-delay: 120ms;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .folio-art {
+    animation: foil-unfold 1.25s cubic-bezier(0.17, 0.7, 0.2, 1) both;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .subject-plot::before {
+    animation: bezel-catch 1.55s var(--reveal) both;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .gauge-ticks .filled {
+    animation: gauge-seat 0.65s var(--reveal) both;
+    transform-origin: bottom left;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .gauge-ticks .filled:nth-child(3n + 1) {
+    animation-delay: 55ms;
+  }
+}
+@keyframes layer-seat {
+  from {
+    opacity: 0.62;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes foil-unfold {
+  from {
+    opacity: 0.25;
+    transform: translateX(10px) scaleY(0.91);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scaleY(1);
+  }
+}
+@keyframes bezel-catch {
+  from {
+    transform: rotate(-95deg);
+    opacity: 0.1;
+  }
+  to {
+    transform: rotate(0);
+    opacity: 1;
+  }
+}
+@keyframes gauge-seat {
+  from {
+    opacity: 0.25;
+    transform: skewX(-16deg) scaleY(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: skewX(-16deg) scaleY(1);
+  }
+}
+@keyframes meter-up {
+  from {
+    transform: scaleY(0.025);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes level-right {
+  from {
+    transform: scaleX(0.01);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes edge-reflection {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes paper-seat {
+  from {
+    opacity: 0.76;
+    transform: translateX(var(--turn));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes check-seat {
+  from {
+    opacity: 0.35;
+    transform: scale(0.66);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (max-width: 650px) {
+  .duli-instrument .instrument-home .folio-art {
+    opacity: 0.8;
+  }
+  .duli-instrument .instrument-home .resume-content h2 {
+    font-size: 34px;
+  }
+  .duli-instrument .instrument-home .dial-actions {
+    gap: 5px;
+  }
+  .duli-instrument .instrument-home .home-band button {
+    padding-inline: 6px;
+  }
+}
+
+/* Stationary metalwork for the measured circuit paths. */
+
+/* Panel edges stay distinct even when the travelling light is between them. */
+.duli-instrument .instrument-home :where(
+  .signal-board,
+  .schedule-board,
+  .home-band,
+  .reader-outline,
+  .reading-surface,
+  .reader-margin,
+  .question,
+  .question-index,
+  .planner,
+  .stats-grid > section,
+  .notes-editor,
+  .teacher-roster,
+  .classroom,
+  .side-list,
+  .edit-panel,
+  .harness-layout,
+  .timeline-plot,
+  .trace-detail,
+  .flow-canvas,
+  .flow-inspector,
+  .asset-ledger,
+  .asset-preview,
+  .model-panel
+) {
+  border-color: #5e6066;
+  box-shadow:
+    inset 0 1px #ebe7db19,
+    inset 1px 0 #bec9c50c,
+    0 8px 19px #05070a45;
+}
+
+.duli-instrument .instrument-home :where(
+    .signal-board,
+    .schedule-board,
+    .reader-outline,
+    .reading-surface,
+    .reader-margin,
+    .question,
+    .question-index,
+    .planner,
+    .stats-grid > section,
+    .notes-editor,
+    .teacher-roster,
+    .classroom,
+    .side-list,
+    .edit-panel,
+    .harness-layout,
+    .timeline-plot,
+    .trace-detail,
+    .flow-canvas,
+    .flow-inspector,
+    .asset-ledger,
+    .asset-preview,
+    .model-panel
+  )
+  :where(h2, h3) {
+  color: #f3f1ed;
+  text-shadow: 0 1px 1px #08090b;
+}
+
+.duli-instrument .instrument-home .schedule-board > header,
+.duli-instrument .instrument-home .resume-brief > header,
+.duli-instrument .instrument-home .subject-map > .map-header {
+  border-bottom-color: #67635f;
+  background: linear-gradient(
+    105deg,
+    #35363a,
+    #22262c 42%,
+    #252a31 83%,
+    #353234
+  );
+  box-shadow:
+    inset 0 1px #f8eddf24,
+    0 1px #06090c;
+}
+
+.duli-instrument .instrument-home .subject-plot > .dial-rotor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.duli-instrument .instrument-home .subject-plot[data-rotor-active="true"] > .dial-rotor {
+  will-change: transform;
+  filter: drop-shadow(0 0 calc(1px + 5px * var(--circuit-energy, 0)) #ff966e4a);
+}
+
+.duli-instrument .instrument-home .subject-plot:focus-visible {
+  outline: 1px solid #ffbe9b;
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+/* The wiring engine owns the travelling light. These states describe its destination. */
+
+@media (max-width: 650px) {
+
+  .duli-instrument .instrument-home :where(
+    .signal-board,
+    .schedule-board,
+    .home-band,
+    .reading-surface,
+    .harness-layout,
+    .flow-canvas,
+    .flow-inspector
+  ) {
+    box-shadow:
+      inset 0 1px #eee2d016,
+      0 5px 14px #06080b36;
+  }
+}
+
+/* The central processor has open space around its physical rim for steering. */
+.duli-instrument .instrument-home .instrument-desk {
+  grid-template-columns: minmax(235px, 0.9fr) minmax(520px, 1.7fr) minmax(
+      225px,
+      0.75fr
+    );
+  gap: 13px;
+  align-items: stretch;
+}
+
+.duli-instrument .instrument-home .resume-brief,
+.duli-instrument .instrument-home .subject-map,
+.duli-instrument .instrument-home .schedule-board {
+  min-width: 0;
+  min-height: 555px;
+  border: 1px solid #676b72;
+  box-shadow:
+    inset 0 1px #fff1df1c,
+    0 12px 28px #04060b70;
+}
+
+.duli-instrument .instrument-home .resume-brief {
+  border-top: 2px solid #d8a087;
+}
+
+.duli-instrument .instrument-home .subject-map {
+  position: relative;
+  isolation: isolate;
+  border-top: 2px solid #a9dadd;
+  background:
+    radial-gradient(ellipse at 50% 49%, #4c515980, transparent 53%),
+    radial-gradient(ellipse at 50% 48%, #19272b 0, transparent 70%),
+    linear-gradient(#a6b4c409 1px, transparent 1px) 0 0 / 25px 25px,
+    linear-gradient(90deg, #a6b4c409 1px, transparent 1px) 0 0 / 25px 25px,
+    #14181e;
+}
+
+.duli-instrument .instrument-home .subject-map .map-header {
+  flex-shrink: 0;
+}
+
+.duli-instrument .instrument-home .processor-title {
+  display: grid;
+  gap: 2px;
+}
+
+.duli-instrument .instrument-home .processor-title span {
+  color: #aebec6;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.duli-instrument .instrument-home .subject-plot {
+  width: min(440px, calc(100% - 180px));
+  margin: auto;
+}
+
+@media (max-width: 1160px) and (min-width: 901px) {
+  .duli-instrument .instrument-home .instrument-desk {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .duli-instrument .instrument-home .resume-brief {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 292px;
+  }
+
+  .duli-instrument .instrument-home .subject-map {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-height: 560px;
+  }
+
+  .duli-instrument .instrument-home .schedule-board {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 292px;
+  }
+
+  .duli-instrument .instrument-home .schedule-line {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .duli-instrument .instrument-home .instrument-desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .duli-instrument .instrument-home .subject-map {
+    grid-row: 1;
+    min-height: 520px;
+  }
+
+  .duli-instrument .instrument-home .resume-brief,
+.duli-instrument .instrument-home .schedule-board {
+    min-height: 265px;
+  }
+
+  .duli-instrument .instrument-home .schedule-line {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .duli-instrument .instrument-home .subject-map {
+    min-height: 0;
+  }
+
+  .duli-instrument .instrument-home .subject-plot {
+    width: min(440px, calc(100% - 94px));
+    margin: 9px auto;
+  }
+
+  .duli-instrument .instrument-home .resume-brief,
+.duli-instrument .instrument-home .schedule-board {
+    min-height: 0;
+  }
+
+  .duli-instrument .instrument-home .schedule-line {
+    grid-template-columns: 1fr;
+  }
+}
+
+.duli-instrument .instrument-home .subject-map {
+  touch-action: pan-y;
+}
+.duli-instrument .instrument-home .resume-content {
+  container-type: inline-size;
+}
+.duli-instrument .instrument-home .resume-content h2 {
+  font-size: clamp(28px, 18cqi, 54px);
+  letter-spacing: -0.055em;
+}
+.duli-instrument .instrument-home .rank-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  margin-right: 5px;
+  border: 1px solid #67546f;
+  border-radius: 3px;
+  background: #27232d;
+  color: #eeddf4;
+  font-size: 11px;
+}
+.duli-instrument .instrument-home .rank-jump svg {
+  transform: rotate(90deg);
+}
+.duli-instrument .instrument-home .resume-brief,
+.duli-instrument .instrument-home .subject-map,
+.duli-instrument .instrument-home .schedule-board {
+  min-height: 0;
+}
+@media (min-width: 901px) and (max-width: 1160px) {
+  .duli-instrument .instrument-home .resume-brief,
+.duli-instrument .instrument-home .schedule-board {
+    min-height: 220px;
+  }
+}
+@media (max-width: 530px) {
+  .duli-instrument .instrument-home .overview-date {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .duli-instrument .instrument-home .overview-date .rank-jump {
+    margin: 0;
+  }
+  .duli-instrument .instrument-home .overview-date > svg,
+.duli-instrument .instrument-home .overview-date > time {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .duli-instrument .instrument-home .resume-content h2 {
+    font-size: clamp(28px, 13cqi, 38px);
+  }
+}
+.duli-instrument .instrument-home .plot-center .dial-open-reader {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 5px;
+  color: #ffd0aa;
+  font-size: 10px;
+  background: #221f20d9;
+  border: 1px solid #735343;
+  border-radius: 3px;
+}
+
+.duli-instrument .instrument-home{--bg:#101217;--panel:#171b22;--panel2:#242a33;--line:#343b45;--line-hi:#566371;--text:#f2f3f4;--muted:#a9b0bb;--gold:#f1c184;--signal:#ff966e;--cyan:#b7cbd7;--orange:#ff966e;--warm:#fbd5bd;--radius:4px;--sans:'Instrument Sans','Segoe UI','Microsoft YaHei UI',sans-serif;--mono:'IBM Plex Mono',Consolas,monospace;max-width:1560px;margin:auto;padding:27px 0 34px;font:14px/1.55 var(--sans);color:var(--text)}
+.duli-instrument .instrument-home *, .duli-instrument .instrument-home *::before,.duli-instrument .instrument-home *::after{box-sizing:border-box}
+.duli-instrument .instrument-home h1,.duli-instrument .instrument-home h2,.duli-instrument .instrument-home h3,.duli-instrument .instrument-home p{margin:0}
+.duli-instrument .instrument-home button{font:inherit;color:inherit;cursor:pointer}
+.duli-instrument .instrument-home .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:3px;padding:7px 12px;font-size:12px}
+.duli-instrument .instrument-home .btn.signal{background:linear-gradient(124deg,#ffc09a,#ff936d);border:1px solid #ffc6a7;color:#201510;font-weight:700}
+.duli-instrument .instrument-home .icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid #4e5864;border-radius:3px;background:linear-gradient(#272d36,#1b1f27);color:#e3e9ef}
+.duli-instrument .instrument-home .text-button,.duli-instrument .instrument-home .home-link{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;padding:4px 0;color:#f3cbb4;font-size:12px;cursor:pointer}
+.duli-instrument .instrument-home .text-button:hover,.duli-instrument .instrument-home .home-link:hover{color:#ffdbc4}
+.duli-instrument .instrument-home .mono,.duli-instrument .instrument-home time{font-family:var(--mono)}
+.duli-instrument .instrument-home .muted,.duli-instrument .instrument-home .home-muted{color:var(--muted)}
+.duli-instrument .instrument-home .tag{display:inline-flex;align-items:center;gap:6px;padding:3px 7px;border:1px solid #515965;border-radius:3px;background:#242932;color:#d4dee9;font-size:11px;line-height:1.2}
+.duli-instrument .instrument-home .tag.gold{background:#362c21;color:#f5ce96;border-color:#7b6041}
+.duli-instrument .instrument-home .meter{height:4px;overflow:hidden;border-radius:3px;background:#39444f}.duli-instrument .instrument-home .meter i{display:block;height:100%;background:linear-gradient(90deg,#647f90,#b6d3d6)}
+.duli-instrument .instrument-home :is(button,select,input,textarea,summary,[tabindex='0']):focus-visible{outline:2px solid #ffb897;outline-offset:2px}
+.duli-instrument .instrument-home .resume-content h2{overflow-wrap:anywhere;line-height:1.2}
+.duli-instrument .instrument-home .resume-gauge strong{font-size:13px}
+.duli-instrument .instrument-home .home-band{grid-template-columns:repeat(3,minmax(0,1fr))}
+.duli-instrument .instrument-home .schedule-board{max-height:650px;min-width:0}
+.duli-instrument .instrument-home .home-week-control{display:flex;align-items:center;gap:2px;padding:2px 8px 9px;border-bottom:1px solid #414954}
+.duli-instrument .instrument-home .home-week-control>button{display:grid;place-items:center;width:22px;height:29px;flex-shrink:0;padding:0;border:0;background:transparent;color:#ccd0d6}
+.duli-instrument .instrument-home .home-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:0;flex:1;gap:2px}
+.duli-instrument .instrument-home .home-week button{display:grid;place-items:center;min-width:0;gap:2px;padding:3px 0;border:1px solid transparent;border-radius:3px;color:#b2bdc7;background:transparent;font-size:10px}
+.duli-instrument .instrument-home .home-week button[aria-pressed=true]{border-color:#a97865;background:#3e302d;color:#ffe2cc}
+.duli-instrument .instrument-home .home-week strong{font:12px var(--mono)}
+.duli-instrument .instrument-home .home-week small{font-size:10px}
+.duli-instrument .instrument-home .home-week i{width:3px;height:3px;border-radius:50%;background:transparent}.duli-instrument .instrument-home .home-week i.has-tasks{background:#e4b293}
+.duli-instrument .instrument-home .schedule-line{display:flex;flex-direction:column;overflow:auto;max-height:270px;min-height:85px;gap:5px;padding:8px 10px}
+.duli-instrument .instrument-home .home-task{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px;border:1px solid #494d55;background:#171c23;color:#e4e7e9}
+.duli-instrument .instrument-home .home-task.done{opacity:.72}.duli-instrument .instrument-home .home-task>div{min-width:0}.duli-instrument .instrument-home .home-task strong,.duli-instrument .instrument-home .home-task small{display:block;overflow-wrap:anywhere}.duli-instrument .instrument-home .home-task strong{font-size:12px}.duli-instrument .instrument-home .home-task small{margin-top:3px;color:#adb8c3;font-size:11px}
+.duli-instrument .instrument-home .home-task-check{display:grid;place-items:center;width:22px;height:22px;flex:0 0 22px;padding:0;border:1px solid #92949c;border-radius:3px;background:#242a32;color:#ffe1cf}
+.duli-instrument .instrument-home .home-empty{padding:11px;color:#b0b9c4;font-size:12px}.duli-instrument .instrument-home .home-empty .home-link{margin-top:8px}
+.duli-instrument .instrument-home .home-schedule-foot{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid #484b54;color:#bbc3cc;font-size:11px}
+.duli-instrument .instrument-home .home-schedule-foot .text-button{font-size:11px}
+.duli-instrument .instrument-home .home-enrollment{display:flex;align-items:center;gap:6px;margin-top:12px;padding:10px;border:1px solid #715548;background:#342924;color:#ffd8bd;border-radius:3px;font-size:12px}
+.duli-instrument .instrument-home .home-utilities{margin-top:18px;border:1px solid #454b56;background:linear-gradient(145deg,#242932,#161b22)}
+.duli-instrument .instrument-home .home-utilities>header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 15px;border-bottom:1px solid #454b56}
+.duli-instrument .instrument-home .home-utilities h2{font-size:16px}.duli-instrument .instrument-home .home-util-tabs{display:flex;flex-wrap:wrap;gap:4px}.duli-instrument .instrument-home .home-util-tabs button{padding:5px 9px;border:1px solid #4b5560;border-radius:3px;background:#1b222c;color:#bac6ce;font-size:12px}.duli-instrument .instrument-home .home-util-tabs button[aria-pressed=true]{border-color:#a37862;background:#44312d;color:#ffe2cc}
+.duli-instrument .instrument-home .home-tool-panel{padding:14px 16px}.duli-instrument .instrument-home .home-tool-title{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:#efc6ad}.duli-instrument .instrument-home .home-tool-title strong{font-size:14px}.duli-instrument .instrument-home .home-tool-title .home-link{margin-left:auto}
+.duli-instrument .instrument-home .home-provider{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#c0cbd4}.duli-instrument .instrument-home .home-provider select{min-height:32px;max-width:100%;padding:4px 8px;color:#e1e8ee;background:#121820;border:1px solid #4d5863;border-radius:3px}
+.duli-instrument .instrument-home .home-tool-answer{margin:8px 0;padding:9px 11px;border-left:2px solid #ffb68c;background:#2f3034}.duli-instrument .instrument-home .home-tool-answer small,.duli-instrument .instrument-home .home-tool-answer p{display:block;color:#c8d1d8}.duli-instrument .instrument-home .home-tool-answer p{margin-top:4px;white-space:pre-wrap}
+.duli-instrument .instrument-home .home-prompts{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.duli-instrument .instrument-home .home-prompts button{display:flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #4a515a;border-radius:3px;background:#1c232a;color:#cbd5dc;font-size:12px}
+.duli-instrument .instrument-home .home-mentor-form{display:flex;align-items:flex-end;gap:8px;margin-top:9px}.duli-instrument .instrument-home .home-mentor-form textarea{flex:1;min-width:0;resize:vertical;padding:8px;border:1px solid #4d5863;border-radius:3px;background:#111820;color:#edf1f3}.duli-instrument .instrument-home .home-mentor-form button{display:grid;place-items:center;width:34px;height:34px;border:1px solid #d8a487;border-radius:3px;background:#44312c;color:#ffdabd}
+.duli-instrument .instrument-home .home-recommendations>button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 0;border:0;border-top:1px solid #404954;text-align:left;background:transparent}.duli-instrument .instrument-home .home-recommendations strong,.duli-instrument .instrument-home .home-recommendations small{display:block}.duli-instrument .instrument-home .home-recommendations small{margin-top:3px;color:#abb9c5}
+.duli-instrument .instrument-home .mastery-core-label,.duli-instrument .instrument-home .mastery-node-main strong{overflow-wrap:anywhere}
+@media(max-width:900px){.duli-instrument .instrument-home{padding:20px 0 28px}.duli-instrument .instrument-home .schedule-line{max-height:240px}}
+@media(max-width:650px){.duli-instrument .instrument-home{padding:18px 0 25px}.duli-instrument .instrument-home .overview-heading{align-items:start;flex-wrap:wrap}.duli-instrument .instrument-home .overview-date{display:flex;flex-wrap:wrap;gap:6px}.duli-instrument .instrument-home .home-goals{display:inline-flex}.duli-instrument .instrument-home .home-band strong{font-size:18px}.duli-instrument .instrument-home .home-tool-title{flex-wrap:wrap}.duli-instrument .instrument-home .home-tool-title .home-link{margin-left:0}}
+.duli-instrument .instrument-home .home-band > button{appearance:none;background:transparent;border:0;color:#e6c5b7}
+.duli-instrument .instrument-home .home-band > button + button{border-left:1px solid #454b56}
+.duli-instrument .instrument-home .home-band > button:hover{background:#342826}
+.duli-instrument .instrument-home .home-empty .home-link{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:0;white-space:normal;writing-mode:horizontal-tb;padding:4px 0;border:0;background:transparent;box-shadow:none}

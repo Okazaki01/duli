@@ -1,0 +1,59 @@
+{
+  "format": "DULI_INTERNAL_RAG_V1",
+  "sourceSha256": "4acd22529de5e9b632579e66cab6e3a9d2da985dc543d618e7db088e0c2e61ba",
+  "corpusSha256": "33ed45f352bfdb4d37367aa7940bf28973e228d9275de1c180486664ff1db96b",
+  "vectorSha256": "3d78fc5957723dc414fd6949fb0f18ae238cf2da457c2397b64cad0ad645e7e6",
+  "model": "Xenova/bge-small-zh-v1.5",
+  "modelSha256": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+  "tokenizerSha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+  "dimensions": 512,
+  "maxTokens": 256,
+  "windowOverlap": 38,
+  "queryPrefix": "为这个句子生成表示以用于检索相关文章：",
+  "sourceVersion": "1.0.0",
+  "scope": "duli-internal-guide-v1",
+  "recordCount": 8,
+  "windowCount": 8,
+  "windows": [
+    {
+      "recordIndex": 0,
+      "tokenStart": 0,
+      "tokenEnd": 72
+    },
+    {
+      "recordIndex": 1,
+      "tokenStart": 0,
+      "tokenEnd": 71
+    },
+    {
+      "recordIndex": 2,
+      "tokenStart": 0,
+      "tokenEnd": 63
+    },
+    {
+      "recordIndex": 3,
+      "tokenStart": 0,
+      "tokenEnd": 68
+    },
+    {
+      "recordIndex": 4,
+      "tokenStart": 0,
+      "tokenEnd": 56
+    },
+    {
+      "recordIndex": 5,
+      "tokenStart": 0,
+      "tokenEnd": 71
+    },
+    {
+      "recordIndex": 6,
+      "tokenStart": 0,
+      "tokenEnd": 67
+    },
+    {
+      "recordIndex": 7,
+      "tokenStart": 0,
+      "tokenEnd": 67
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+services:
+  api:
+    env_file:
+      - ./knowledge.env
+    volumes:
+      - type: bind
+        source: ./secrets/weknora-retrieve.key
+        target: /run/secrets/weknora-retrieve.key
+        read_only: true
+    networks: [account, egress, duli-knowledge-api]
+
+networks:
+  duli-knowledge-api:
+    external: true

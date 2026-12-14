@@ -1,0 +1,34 @@
+name: duli-hk-account
+
+services:
+  api:
+    environment:
+      DULI_CONTROL_SCOPE: account-learning
+      DULI_SYNC_GENERATION_FILE: /run/duli-recovery/generation
+    volumes:
+      - type: bind
+        source: ./recovery-control
+        target: /run/duli-recovery
+        read_only: true
+    restart: unless-stopped
+  database:
+    restart: unless-stopped
+  edge:
+    image: ${DULI_EDGE_IMAGE:?Set the Caddy image digest}
+    network_mode: host
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./routes:/etc/duli-edge/routes:ro
+      - edge-data:/data
+      - edge-config:/config
+    restart: unless-stopped
+
+networks:
+  egress:
+    ipam:
+      config:
+        - subnet: 172.30.218.0/24
+
+volumes:
+  edge-data:
+  edge-config:

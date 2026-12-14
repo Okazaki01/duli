@@ -1,0 +1,162 @@
+export const eventDefinitions = {
+  SYSTEM_NOTICE: {
+    category: "system",
+    title: "系统状态已更新",
+    notify: true,
+    expose: true,
+  },
+  TASK_CREATED: {
+    category: "task",
+    title: "任务已创建",
+    notify: false,
+    expose: true,
+  },
+  TASK_QUEUED: {
+    category: "task",
+    title: "任务已排队",
+    notify: false,
+    expose: true,
+  },
+  TASK_STARTED: {
+    category: "task",
+    title: "任务开始执行",
+    notify: false,
+    expose: true,
+  },
+  TASK_PROGRESS: {
+    category: "task",
+    title: "任务进度已更新",
+    notify: false,
+    expose: true,
+  },
+  TASK_WAITING_APPROVAL: {
+    category: "approval",
+    title: "产物等待归档确认",
+    notify: true,
+    expose: true,
+  },
+  TASK_APPROVED: {
+    category: "approval",
+    title: "产物已获批准",
+    notify: true,
+    expose: true,
+  },
+  TASK_REJECTED: {
+    category: "approval",
+    title: "审批已拒绝",
+    notify: true,
+    expose: true,
+  },
+  TASK_PAUSED: {
+    category: "task",
+    title: "任务已暂停",
+    notify: true,
+    expose: true,
+  },
+  TASK_RESUMED: {
+    category: "task",
+    title: "任务已恢复",
+    notify: true,
+    expose: true,
+  },
+  TASK_RETRYING: {
+    category: "task",
+    title: "任务正在重试",
+    notify: true,
+    expose: true,
+  },
+  TASK_CANCELLING: {
+    category: "task",
+    title: "正在安全停止任务",
+    notify: false,
+    expose: true,
+  },
+  TASK_CANCELLED: {
+    category: "task",
+    title: "任务已取消",
+    notify: true,
+    expose: true,
+  },
+  TASK_SUCCEEDED: {
+    category: "task",
+    title: "任务执行完成",
+    notify: true,
+    expose: true,
+  },
+  TASK_FAILED: {
+    category: "task",
+    title: "任务执行失败",
+    notify: true,
+    expose: true,
+  },
+  TASK_EXPIRED: {
+    category: "task",
+    title: "任务已超时",
+    notify: true,
+    expose: true,
+  },
+  TASK_ARTIFACT_CREATED: {
+    category: "asset",
+    title: "任务产物已生成",
+    notify: false,
+    expose: true,
+  },
+  ASSET_CREATED: {
+    category: "asset",
+    title: "新资料已导入",
+    notify: true,
+    expose: true,
+  },
+  ASSET_UPDATED: {
+    category: "asset",
+    title: "资料版本已更新",
+    notify: true,
+    expose: true,
+  },
+  ASSET_DELETED: {
+    category: "asset",
+    title: "资料已删除或移入回收站",
+    notify: true,
+    expose: true,
+  },
+  PERMISSION_REVOKED: {
+    category: "security",
+    title: "访问授权已撤销",
+    notify: true,
+    expose: true,
+  },
+  WORKER_OFFLINE: {
+    category: "system",
+    title: "执行器已离线",
+    notify: false,
+    expose: true,
+  },
+  WORKER_RECOVERED: {
+    category: "system",
+    title: "执行器已上线",
+    notify: false,
+    expose: true,
+  },
+  SECURITY_ALERT: {
+    category: "security",
+    title: "安全操作被拒绝",
+    notify: true,
+    expose: true,
+  },
+  INTERNAL_TASK: {
+    category: "system",
+    title: "内部任务记录",
+    notify: false,
+    expose: false,
+  },
+  NOTIFICATIONS_READ: {
+    category: "system",
+    title: "通知已读状态已更新",
+    notify: false,
+    expose: true,
+  },
+} as const;
+export type EventKind = keyof typeof eventDefinitions;
+export const taskEventAliases: Record<string, EventKind> = {
+  ARTIFACT_APPROVED: "TASK_APPROVED",
+};

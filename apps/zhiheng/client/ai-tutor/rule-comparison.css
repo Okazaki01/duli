@@ -1,0 +1,8 @@
+.rule-editor{margin:10px 0;border:1px solid var(--line);background:var(--panel);padding:10px;min-width:0;}
+.rule-editor legend{color:var(--gold);padding:0 5px;font-size:13px;font-weight:600;}
+.rule-fields,.rule-columns,.rule-manual{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0;}
+.rule-fields>label:first-child{grid-column:1/-1;}.rule-fields label,.rule-manual label{display:grid;gap:3px;font-size:12px;}
+.rule-columns article{min-width:0;background:var(--bg);padding:9px;border-inline-start:2px solid var(--gold);border-radius:3px;overflow-wrap:anywhere;}.rule-columns article+article{border-color:var(--cyan);}
+.rule-columns h4{margin:0 0 2px;}.rule-columns small,.rule-columns strong{display:block;}.rule-columns p,.rule-manual summary,.rule-editor>p{font-size:12px;line-height:1.55;}
+.rule-manual{margin:7px 0;}.rule-columns .rule-answer{font-size:14px;white-space:pre-wrap;}.rule-columns blockquote{margin:6px 0;color:var(--muted);font-size:12px;}.rule-url{font:11px monospace;user-select:all;}
+@media(max-width:750px){.rule-columns,.rule-manual,.rule-fields{grid-template-columns:1fr;}}

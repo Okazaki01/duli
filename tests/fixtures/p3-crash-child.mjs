@@ -1,0 +1,6 @@
+import {createApp} from '../../apps/zhiheng/server/app.ts';
+const app=await createApp({dataPath:process.env.P3_FIXTURE_DB,vaultKey:Buffer.from(process.env.P3_FIXTURE_MASTER,'base64'),port:4318,gatewayTransport:async(_a,_b,_c,_d,_e,signal,o)=>{o?.beforeDispatch?.();console.log('P3_FIXTURE_DISPATCHED');await new Promise((_,reject)=>signal?.addEventListener('abort',()=>reject(Error('REQUEST_CANCELLED')),{once:true}));}});
+const headers={host:'127.0.0.1:4318',origin:'http://127.0.0.1:4318'},call=(method,url,payload)=>app.inject({method,url,headers,payload});
+const p=(await call('POST','/api/providers',{name:'process interruption fixture',type:'openai-chat',baseUrl:'https://example.com/v1',model:'synthetic',apiKey:'fixture-only',enabled:true,dailyLimit:20,jsonOutput:true})).json();
+const preview=(await call('POST','/api/ai/previews',{question:'为合成测试安排7天学习。',year:2026,mode:'planner',providerId:p.id,fallbackProviderIds:[],evidenceIds:[],profileFields:['subjects','availableTime'],maxOutputTokens:128,allowReferenceYear:true,acceptUnknownPricing:true})).json();
+const input={previewId:preview.id,revision:preview.revision,payloadHash:preview.payloadHash,operationId:process.env.P3_FIXTURE_OP};console.log(JSON.stringify({fixtureRequest:input}));await call('POST','/api/ai/generate',input);

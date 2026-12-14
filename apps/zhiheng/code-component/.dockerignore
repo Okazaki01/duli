@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!validate.mjs
+!load.mjs
+!compile.mjs

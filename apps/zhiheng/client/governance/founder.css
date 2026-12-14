@@ -1,0 +1,74 @@
+.founder-panel { min-width: 0; margin-bottom: 16px; padding: 22px; border: 1px solid #41575a; border-radius: 15px; background: linear-gradient(145deg, #202d30, #171f22); color: #d8e5e3; }
+.founder-heading, .founder-subheading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.founder-title-row { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.founder-icon, .founder-dialog-icon { display: grid; flex: 0 0 42px; place-items: center; height: 42px; border: 1px solid #5b7978; border-radius: 12px; background: #304647; color: #c3dcd7; }
+.founder-kicker { color: #90aaa9; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+.governance-center .founder-panel h2, .founder-dialog h2 { margin: 5px 0 0; color: #e1ecea; font-size: 18px; font-weight: 600; }
+.governance-center .founder-panel h3 { margin: 5px 0; color: #dce8e6; font-size: 14px; font-weight: 600; }
+.founder-lead { margin: 16px 0; color: #adbec0; font-size: 12px; line-height: 1.8; }
+.founder-button, .founder-primary, .founder-danger { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 35px; padding: 8px 12px; border: 1px solid #486064; border-radius: 8px; background: #26363a; color: #d0dfdd; font-size: 12px; line-height: 1.3; cursor: pointer; }
+.founder-button:hover:not(:disabled) { background: #32474a; }
+.founder-primary { border-color: #8aada7; background: #91b4ad; color: #152724; font-weight: 700; }
+.founder-primary:hover:not(:disabled) { background: #a1c1bb; }
+.founder-danger { border-color: #785c55; background: #3a2e2b; color: #e4c6bc; }
+.founder-danger:hover:not(:disabled) { background: #4b3832; }
+.founder-panel button:disabled, .founder-dialog button:disabled { opacity: .5; cursor: not-allowed; }
+.founder-panel button:focus-visible, .founder-dialog button:focus-visible, .founder-panel input:focus-visible, .founder-dialog input:focus-visible, .founder-dialog textarea:focus-visible, .founder-audits summary:focus-visible { outline: 2px solid #a7c9c2; outline-offset: 2px; }
+.founder-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.founder-main-actions { margin-top: 16px; }
+.founder-status { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.founder-status > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 14px; border: 1px solid #3a5052; border-radius: 10px; background: #192427; }
+.founder-status span, .founder-status small { color: #9cb2b3; font-size: 11px; }
+.founder-status strong { color: #e0ebe8; font-size: 15px; font-weight: 600; }
+.founder-boundary { margin-top: 13px; padding: 13px 15px; border-left: 2px solid #759a95; background: #243437; color: #bfd1ce; font-size: 12px; line-height: 1.75; }
+.founder-boundary strong { color: #d9e7e3; }
+.founder-boundary p { margin: 5px 0 0; }
+.founder-empty { margin: 14px 0 0; padding: 16px; border: 1px dashed #3c5153; border-radius: 9px; color: #9db0b1; font-size: 12px; line-height: 1.6; }
+.founder-error, .founder-warning, .founder-notice { margin: 14px 0 0; padding: 11px 13px; border: 1px solid #795a52; border-radius: 8px; background: #3a2c29; color: #ebc9bf; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.founder-warning { border-color: #766249; background: #382f24; color: #e5c9a9; }
+.founder-notice { border-color: #4d6e68; background: #243a36; color: #c5ded6; }
+.founder-form { display: grid; gap: 13px; margin-top: 17px; padding: 17px; border: 1px solid #47615f; border-radius: 10px; background: #1a292b; }
+.founder-form > p, .founder-subheading p { margin: 2px 0 0; color: #a8babc; font-size: 12px; line-height: 1.7; }
+.founder-form .founder-warning { margin: 0; color: #e5c9a9; }
+.founder-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 12px; }
+.founder-field { display: grid; min-width: 0; gap: 6px; color: #ccddda; font-size: 12px; font-weight: 600; }
+.founder-field span { color: #9bb0ae; font-size: 10px; font-weight: 400; }
+.founder-field input, .founder-field textarea { box-sizing: border-box; width: 100%; min-height: 40px; padding: 9px 10px; border: 1px solid #49615f; border-radius: 7px; background: #141e20; color: #e1ecea; font: inherit; }
+.founder-field textarea { resize: vertical; line-height: 1.6; overflow-wrap: anywhere; }
+.founder-check { display: flex; align-items: flex-start; gap: 9px; color: #c4d8d3; font-size: 12px; line-height: 1.7; cursor: pointer; }
+.founder-check input { flex: 0 0 15px; width: 15px; height: 15px; margin: 2px 0 0; accent-color: #91b7b1; }
+.founder-text-button { padding: 0; border: 0; background: transparent; color: #b8d7d0; font: inherit; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.founder-list-section { margin-top: 22px; padding-top: 17px; border-top: 1px solid #3a4c4e; }
+.founder-list { display: grid; gap: 8px; margin-top: 12px; }
+.founder-list-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 0; padding: 12px 14px; border: 1px solid #384d4f; border-radius: 9px; background: #192426; }
+.founder-list-row > div { min-width: 0; }
+.founder-list-row strong { color: #d9e7e4; font-size: 12px; overflow-wrap: anywhere; }
+.founder-list-row p { margin: 5px 0 0; color: #9db3b3; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+.founder-list-row button, .founder-pending { flex: 0 0 auto; }
+.founder-pending { color: #dbbf9f; font-size: 11px; }
+.founder-pending-list { margin-top: 12px; padding: 13px; border: 1px solid #725e49; border-radius: 9px; background: #322d25; color: #e0c6a9; font-size: 12px; }
+.founder-pending-list > p { margin: 5px 0; font-size: 11px; line-height: 1.7; }
+.founder-pending-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 10px; }
+.founder-pending-row > div:first-child { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.founder-pending-row small { color: #bba991; font-size: 10px; }
+.founder-audits { margin-top: 19px; padding: 12px 14px; border: 1px solid #3b5051; border-radius: 9px; background: #182325; }
+.founder-audits summary { color: #c6d8d4; font-size: 12px; font-weight: 600; cursor: pointer; }
+.founder-audits > p { color: #9db2b1; font-size: 11px; }
+.founder-audit-list { display: grid; gap: 8px; margin-top: 12px; }
+.founder-audit-list > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; color: #9cb2b1; font-size: 11px; overflow-wrap: anywhere; }
+.founder-audit-list strong { color: #cdded9; }
+.founder-audit-list time { margin-left: auto; }
+.founder-dialog { box-sizing: border-box; width: min(480px, calc(100vw - 32px)); max-height: min(700px, calc(100vh - 32px)); padding: 0; overflow: auto; border: 1px solid #506b69; border-radius: 14px; background: #1c292b; color: #dce9e6; box-shadow: 0 22px 60px #0009; }
+.founder-dialog::backdrop { background: #080d0ebd; }
+.founder-dialog-head { display: flex; align-items: center; gap: 12px; padding: 19px 20px; border-bottom: 1px solid #3c5051; }
+.founder-dialog-head > div { flex: 1; min-width: 0; }
+.founder-dialog-icon { flex-basis: 38px; height: 38px; border-radius: 10px; }
+.founder-icon-button { display: grid; flex: 0 0 32px; place-items: center; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #a9bdbb; cursor: pointer; }
+.founder-icon-button:hover:not(:disabled) { border-color: #49615f; background: #2a3b3c; }
+.founder-dialog-body { display: grid; gap: 15px; padding: 20px; }
+.founder-dialog-body > p { margin: 0; color: #afc2bf; font-size: 12px; line-height: 1.8; }
+.founder-dialog-body > .founder-error { margin: 0; color: #ebc9bf; }
+.founder-dialog-body > .founder-actions:last-child { justify-content: flex-end; }
+.founder-copy-notice { color: #acc6c0; font-size: 11px; line-height: 1.5; }
+@media (max-width: 760px) { .founder-panel { padding: 18px; } }
+@media (max-width: 520px) { .founder-heading { flex-wrap: wrap; } .founder-status, .founder-form-grid { grid-template-columns: 1fr; } .founder-list-row { align-items: flex-start; flex-wrap: wrap; } .founder-audit-list time { margin-left: 0; } }

@@ -1,0 +1,18 @@
+.cloud-notifications { margin: 20px 0; }
+.cloud-notifications .section-title h2 { margin: 0; color: var(--text); font-size: 16px; }
+.cloud-notifications p, .cloud-notifications small, .cloud-notifications time { color: var(--subtle); font-size: 12px; line-height: 1.7; }
+.cloud-notifications p, .cloud-notifications code { overflow-wrap: anywhere; }
+.cloud-notifications .cloud-notifications-error { color: #e9aaa4; }
+.cloud-notifications .cloud-notifications-warning { color: #d8c49f; }
+.cloud-notifications .cloud-notifications-notice { color: var(--accent); }
+.cloud-notifications-toolbar, .cloud-notifications-heading, .cloud-notifications-heading > div, .cloud-notifications-actions, .cloud-notifications-filters, .cloud-notifications-pager { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.cloud-notifications-toolbar, .cloud-notifications-heading { justify-content: space-between; }
+.cloud-notifications-toolbar { margin: 16px 0; }
+.cloud-notifications-toolbar strong, .cloud-notifications-heading strong { color: var(--text); font-size: 13px; }
+.cloud-notifications-heading span { padding: 2px 8px; border: 1px solid #607981; border-radius: 20px; color: var(--accent); font-size: 11px; }
+.cloud-notifications-list { display: grid; gap: 9px; }
+.cloud-notifications-item { min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.cloud-notifications-item p { margin: 5px 0; }
+.cloud-notifications-actions { margin-top: 12px; }
+.cloud-notifications-pager { justify-content: flex-end; margin-top: 14px; color: var(--subtle); font-size: 12px; }
+@media (max-width: 600px) { .cloud-notifications-toolbar, .cloud-notifications-heading { align-items: flex-start; flex-direction: column; } .cloud-notifications-pager { justify-content: flex-start; } }

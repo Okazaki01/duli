@@ -1,0 +1,75 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { randomBytes, randomUUID } from 'node:crypto';
+import { createStore } from '../server/storage';
+import { knowledgeService } from '../server/modules/knowledge';
+import { learningService } from '../server/modules/learning';
+import { sourceObservationService } from '../server/modules/source-observation';
+import { automationRulesService } from '../server/modules/automation-rules';
+import { contentWorkshopService } from '../server/modules/content-workshop';
+import { learningBridgeService } from '../server/modules/learning-bridge';
+import { validateWorkflow, type workflowsService } from '../server/modules/workflows';
+import { fingerprint } from '../server/modules/harness/protocol';
+import { syntheticReadSource } from './p4-fixture';
+import type { Note, Profile, Task } from '../shared/contracts';
+import type { BridgeGoal } from '../shared/learning-bridge';
+import type { WorkflowDefinition } from '../shared/workflows';
+
+const confirm=(p:{id:string;payloadHash:string})=>({previewId:p.id,payloadHash:p.payloadHash,operationId:randomUUID(),acknowledge:true as const});
+async function fixture() {
+ const store=createStore(':memory:'),key=randomBytes(32),knowledge=knowledgeService(store.scope<Note>('knowledge.notes'),{transaction:store.transaction,operations:store.scope('knowledge.operations'),tombstones:store.scope('knowledge.tombstones'),journal:store.scope('knowledge.events')}),learning=learningService(store.scope<Profile>('learning.profiles'),store.scope<Task>('learning.tasks'));
+ const definitions=store.scope<WorkflowDefinition>('fixture.definitions'),flowOps=store.scope<{id:string;resultId:string}>('fixture.flow-ops');
+ const runs=new Map<string,{id:string;workflowId:string;definitionRevision:number;nodeId:string;status:string;text:string}>();
+ const workflows={
+  create(raw:any){const {operationId,...input}=raw;return store.transaction(()=>{const prev=flowOps.get(operationId);if(prev)return definitions.get(prev.resultId)!;const d={...validateWorkflow(input),id:randomUUID(),revision:1,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};definitions.put(d.id,d);flowOps.put(operationId,{id:operationId,resultId:d.id});return d;});},
+  definition(id:string){const d=definitions.get(id);if(!d)throw Error('WORKFLOW_NOT_FOUND');return d;},listDefinitions:()=>definitions.all(),
+  contentOptions(){return [...runs.values()].filter(r=>r.status==='completed').map(r=>({id:r.id,title:'原创测试运行',mode:'live' as const,nodes:[{id:r.nodeId,title:'生成学习候选',channel:'response' as const}]}));},
+  runView(id:string){const r=runs.get(id);if(!r)throw Error('WORKFLOW_RUN_NOT_FOUND');return {run:{id:r.id,workflowId:r.workflowId,definitionRevision:r.definitionRevision},status:r.status,nodes:[{node:{id:r.nodeId,kind:'agent',output:'response'}}]};},
+  contentOutput(id:string,nodeId:string,channel:'response'|'candidates'){const r=runs.get(id);if(!r||r.status!=='completed'||r.nodeId!==nodeId||channel!=='response')throw Error('WORKFLOW_OUTPUT_MISSING');return {runId:id,nodeId,channel,definitionRevision:r.definitionRevision,digest:fingerprint(r.text),mode:'live' as const,text:r.text};}
+ };
+ const sources=sourceObservationService(store,key,{knowledge,workflows}),automation=automationRulesService(store,key,{sources:sources.listSources,snapshots:sources.ruleSnapshots,event:sources.ruleEvent}),workshop=contentWorkshopService(store,key,{sources,automation,workflows,textbooks:syntheticReadSource().port});let failTask=false,importFailure:'expired'|'after'|null=null;
+ const workshopPort={preview:workshop.preview,view:workshop.view,async create(raw:unknown,signal?:AbortSignal){const injected=importFailure;importFailure=null;if(injected==='expired')throw Error('WORKSHOP_PREVIEW_EXPIRED');const value=await workshop.create(raw,signal);if(injected==='after')throw Error('INJECTED_IMPORT_TRANSPORT');return value;}};
+ const bridge=learningBridgeService(store,key,{workflows:workflows as unknown as Pick<ReturnType<typeof workflowsService>,'create'|'definition'|'runView'|'contentOptions'|'contentOutput'>,workshop:workshopPort,sources,knowledge,learning:{tasks:learning.tasks,addTask:(input:unknown)=>{const value=learning.addTask(input);if(failTask)throw Error('INJECTED_FAILURE');return value;}}});
+ const note=knowledge.save({title:'原创会计资料',content:'资产等于负债加所有者权益。此为测试原创资料。',subject:'accounting'}),origin=sources.create({name:'测试来源',kind:'local-note',noteId:note.id,mode:'observe',operationId:randomUUID()}),observed=await sources.check(origin.id);
+ const input={title:'会计学习目标',goal:'解释资产、负债与所有者权益的基本关系。',subject:'accounting',year:2026,source:{eventId:observed.currentEventId!,start:0,length:note.content.length}};
+ async function setup(options:{source?:boolean;sections?:number;bodyLength?:number}={}) {const p=bridge.goalPreview({...input,source:options.source===false?null:input.source}),g=bridge.createGoal(confirm(p)),d=workflows.definition(g.workflowId),r={id:randomUUID(),workflowId:d.id,definitionRevision:d.revision,nodeId:d.nodes[0].id,status:'completed',text:JSON.stringify({sections:Array.from({length:options.sections??1},(_,i)=>({title:'原创段落 '+(i+1),body:'完'.repeat(options.bodyLength??30),notes:'保留完整讲解',answer:'',explanation:''}))})};runs.set(r.id,r);const ip=await bridge.importPreview(g.id,{runId:r.id,nodeId:r.nodeId,channel:'response'}),made=await bridge.importDocument(g.id,confirm(ip));return {g,r,ip,made};}
+ function review(id:string){let v=workshop.view(id);v=workshop.update(id,{revision:v.document.revision,...v.document.content,sections:v.document.content.sections.map(s=>({...s,support:'inference'}))});for(const category of ['sources','correctness'])v=workshop.review(id,{revision:v.document.revision,category,decision:'pass',note:'已根据当前目标与来源完成核对。',acknowledge:true});return v;}
+ function saveInput(v:ReturnType<typeof workshop.view>,opts:{note?:boolean;plan?:boolean}={}){return {documentId:v.document.id,revision:v.document.revision,sectionIds:v.document.content.sections.map(s=>s.id),note:opts.note??true,plan:opts.plan?{dueDate:'2026-11-20',minutes:35}:null};}
+ return {store,knowledge,learning,sources,workflows,workshop,bridge,note,origin,input,definitions,runs,setup,review,saveInput,setFailTask(v:boolean){failTask=v;},setImportFailure(v:'expired'|'after'){importFailure=v;},async close(){bridge.close();workshop.close();automation.close();await sources.close();store.close();}};
+}
+
+test('preview and cancellation write nothing; create and import are associated and idempotent',async()=>{const f=await fixture();try{
+ const p=f.bridge.goalPreview(f.input);assert.equal(f.bridge.state().goals.length,0);assert.equal(f.definitions.all().length,0);assert.equal(f.runs.size,0);const ack=confirm(p),g=f.bridge.createGoal(ack);assert.deepEqual(f.bridge.createGoal(ack),g);assert.equal(f.bridge.createGoal(confirm(p)).id,g.id);assert.equal(f.definitions.all().length,1);assert.equal(f.runs.size,0);
+ const d=f.workflows.definition(g.workflowId),r={id:randomUUID(),workflowId:d.id,definitionRevision:d.revision,nodeId:d.nodes[0].id,status:'completed',text:'这是完整的原创学习内容。'};f.runs.set(r.id,r);const ip=await f.bridge.importPreview(g.id,{runId:r.id,nodeId:r.nodeId,channel:'response'});assert.equal(f.workshop.state().documents.length,0);const a=confirm(ip),first=await f.bridge.importDocument(g.id,a);assert.deepEqual(await f.bridge.importDocument(g.id,a),first);const again=await f.bridge.importPreview(g.id,{runId:r.id,nodeId:r.nodeId,channel:'response'});assert.equal((await f.bridge.importDocument(g.id,confirm(again))).documentId,first.documentId);assert.equal(f.workshop.state().documents.length,1);assert.deepEqual(f.bridge.state().goals[0].documentIds,[first.documentId]);
+ }finally{await f.close();}});
+
+test('only current source, matching subject, goal, year, document version and two reviews pass',async()=>{const f=await fixture();try{
+ assert.throws(()=>f.bridge.goalPreview({...f.input,subject:'audit'}),/BRIDGE_SUBJECT_MISMATCH/);const p=f.bridge.goalPreview(f.input);f.knowledge.save({...f.note,content:'更新后的资料内容，旧摘录不能继续使用。'},f.note.id);assert.throws(()=>f.bridge.createGoal(confirm(p)),/BRIDGE_SOURCE_CHANGED/);assert.equal(f.definitions.all().length,0);
+ await f.sources.check(f.origin.id);const id=f.sources.state().sources[0].currentEventId!;f.input.source={eventId:id,start:0,length:10};const {g,made}=await f.setup();let v=f.workshop.view(made.documentId);assert.throws(()=>f.bridge.savePreview(g.id,f.saveInput(v)),/BRIDGE_REVIEW_REQUIRED/);v=f.review(made.documentId);const old=f.bridge.savePreview(g.id,f.saveInput(v));f.workshop.update(v.document.id,{revision:v.document.revision,...v.document.content,title:'文稿标题已修改'});assert.throws(()=>f.bridge.save(g.id,confirm(old)),/BRIDGE_CHANGED/);
+ v=f.review(made.documentId);const valid=f.bridge.savePreview(g.id,f.saveInput(v));f.knowledge.save({...f.knowledge.get(f.note.id)!,content:'再一次修改来源笔记。'},f.note.id);assert.throws(()=>f.bridge.save(g.id,confirm(valid)),/BRIDGE_SOURCE_CHANGED/);assert.equal(f.knowledge.all().length,1);
+ }finally{await f.close();}});
+
+test('saving both actions replays receipts without duplicating or resurrecting deleted records',async()=>{const f=await fixture();try{
+ const {g,made}=await f.setup(),v=f.review(made.documentId),prior=f.learning.addTask({title:'已有学习任务',subject:'audit',dueDate:'2026-11-20',minutes:25}),input=f.saveInput(v,{plan:true}),p=f.bridge.savePreview(g.id,input);assert.equal(p.existingMinutes,25);assert.deepEqual(p.existingTasks.map(t=>t.id),[prior.id]);assert.ok(p.noteContent.includes('保留完整讲解'));assert.equal(v.allReviewed,false);
+ const ack=confirm(p),r=f.bridge.save(g.id,ack);assert.deepEqual(f.bridge.save(g.id,ack),r);assert.equal(f.knowledge.get(r.noteId!)?.content,p.noteContent);assert.equal(f.learning.tasks().length,2);
+ const q=f.bridge.savePreview(g.id,input);assert.equal(q.noteAlreadySaved,true);assert.equal(q.planAlreadySaved,true);assert.deepEqual(f.bridge.save(g.id,confirm(q)),r);assert.equal(f.learning.tasks().length,2);
+ f.knowledge.remove(r.noteId!,1);f.learning.deleteTask(r.taskId!);assert.deepEqual(f.bridge.save(g.id,ack),r);const fresh=f.bridge.savePreview(g.id,input);assert.deepEqual(f.bridge.save(g.id,confirm(fresh)),r);assert.equal(f.knowledge.get(r.noteId!),undefined);assert.equal(f.learning.tasks().length,1);
+ }finally{await f.close();}});
+
+test('changed plan rejects old preview and no note or task is written; actions are atomic',async()=>{const f=await fixture();try{
+ const {g,made}=await f.setup(),v=f.review(made.documentId),input=f.saveInput(v,{plan:true}),p=f.bridge.savePreview(g.id,input);f.learning.addTask({title:'期间新增',subject:'law',dueDate:'2026-11-20',minutes:20});assert.throws(()=>f.bridge.save(g.id,confirm(p)),/BRIDGE_PLAN_CHANGED/);assert.equal(f.knowledge.all().length,1);assert.equal(f.learning.tasks().length,1);
+ const q=f.bridge.savePreview(g.id,input),ack=confirm(q);f.setFailTask(true);assert.throws(()=>f.bridge.save(g.id,ack),/INJECTED_FAILURE/);assert.equal(f.knowledge.all().length,1);assert.equal(f.learning.tasks().length,1);f.setFailTask(false);const r=f.bridge.save(g.id,ack);assert.ok(r.noteId&&r.taskId);assert.equal(f.learning.tasks().length,2);
+ }finally{await f.close();}});
+
+test('note length rejects whole selection without truncation, while smaller selection and plan-only work',async()=>{const f=await fixture();try{
+ const {g,made}=await f.setup({source:false,sections:5,bodyLength:4400}),v=f.review(made.documentId),all=f.saveInput(v);assert.throws(()=>f.bridge.savePreview(g.id,all),/BRIDGE_NOTE_TOO_LONG/);assert.equal(f.knowledge.all().length,1);const one={...all,sectionIds:[all.sectionIds[0]]},p=f.bridge.savePreview(g.id,one),r=f.bridge.save(g.id,confirm(p));assert.equal(f.knowledge.get(r.noteId!)!.content,p.noteContent);assert.ok(p.noteContent.includes('完'.repeat(4400)));
+ const planOnly={...all,note:false,plan:{dueDate:'2026-11-20',minutes:30}},q=f.bridge.savePreview(g.id,planOnly),done=f.bridge.save(g.id,confirm(q));assert.equal(done.noteId,null);assert.ok(done.taskId);
+ }finally{await f.close();}});
+
+test('wrong run, operation target and changed metadata cannot be substituted',async()=>{const f=await fixture();try{const a=await f.setup(),b=await f.setup({source:false});await assert.rejects(()=>f.bridge.importPreview(a.g.id,{runId:b.r.id,nodeId:b.r.nodeId,channel:'response'}),/BRIDGE_RUN_MISMATCH/);let v=f.review(a.made.documentId);const p=f.bridge.savePreview(a.g.id,f.saveInput(v)),ack=confirm(p);f.bridge.save(a.g.id,ack);assert.throws(()=>f.bridge.save(b.g.id,ack),/IDEMPOTENCY_CONFLICT/);v=f.workshop.update(v.document.id,{revision:v.document.revision,...v.document.content,targetYear:2027});assert.throws(()=>f.bridge.savePreview(a.g.id,f.saveInput(v)),/BRIDGE_DOCUMENT_MISMATCH/);const d=f.workflows.definition(b.g.workflowId);f.definitions.put(d.id,{...d,revision:d.revision+1});await assert.rejects(()=>f.bridge.importPreview(b.g.id,{runId:b.r.id,nodeId:b.r.nodeId,channel:'response'}),/BRIDGE_WORKFLOW_CHANGED/);
+ }finally{await f.close();}});
+
+test('import retries recover a created workshop document and renew an expired reservation',async()=>{const f=await fixture();try{const a=await f.setup(),args={runId:a.r.id,nodeId:a.r.nodeId,channel:'response' as const};const b=await f.setup({source:false});const second={runId:b.r.id,nodeId:b.r.nodeId,channel:'response' as const};b.r.text='another distinct output';const p=await f.bridge.importPreview(b.g.id,second),ack=confirm(p);f.setImportFailure('after');await assert.rejects(()=>f.bridge.importDocument(b.g.id,ack),/INJECTED_IMPORT_TRANSPORT/);const count=f.workshop.state().documents.length, recovered=await f.bridge.importDocument(b.g.id,ack);assert.equal(f.workshop.state().documents.length,count);assert.ok(f.bridge.state().goals.find(g=>g.id===b.g.id)!.documentIds.includes(recovered.documentId));
+ a.r.text='third distinct output';const exp=await f.bridge.importPreview(a.g.id,args);f.setImportFailure('expired');await assert.rejects(()=>f.bridge.importDocument(a.g.id,confirm(exp)),/WORKSHOP_PREVIEW_EXPIRED/);const next=await f.bridge.importPreview(a.g.id,args);await f.bridge.importDocument(a.g.id,confirm(next));assert.equal(f.workshop.state().documents.length,count+1);
+ }finally{await f.close();}});
+test('a deliberately different review date creates that schedule while identical dates deduplicate',async()=>{const f=await fixture();try{const {g,made}=await f.setup(),v=f.review(made.documentId),input=f.saveInput(v,{plan:true}),a=f.bridge.save(g.id,confirm(f.bridge.savePreview(g.id,input)));const next={...input,plan:{dueDate:'2026-11-21',minutes:35}},p=f.bridge.savePreview(g.id,next);assert.equal(p.noteAlreadySaved,true);assert.equal(p.planAlreadySaved,false);const b=f.bridge.save(g.id,confirm(p));assert.equal(a.noteId,b.noteId);assert.notEqual(a.taskId,b.taskId);assert.equal(f.learning.tasks().find(t=>t.id===b.taskId)?.dueDate,'2026-11-21');assert.equal(f.learning.tasks().length,2);f.bridge.save(g.id,confirm(f.bridge.savePreview(g.id,next)));assert.equal(f.learning.tasks().length,2);}finally{await f.close();}});

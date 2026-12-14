@@ -1,0 +1,10 @@
+{
+  "version": "v24.16.0",
+  "platform": "win32-x64",
+  "bytes": 92279112,
+  "sha256": "b3094d0b49f9ad602262a9921551737bb97637c05dd357a06ae98188d7290aa3",
+  "signatureStatus": "Valid",
+  "signer": "CN=OpenJS Foundation, O=OpenJS Foundation, L=San Francisco, S=California, C=US",
+  "signerThumbprint": "8245DF5A36DDF07699F916069CDB23371F2C3572",
+  "license": "LICENSE-NODE.txt"
+}

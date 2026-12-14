@@ -1,0 +1,7 @@
+.note-transfer-preview { margin: 20px 0; border: 1px solid #54777b; }
+.note-transfer-preview pre, .note-transfers pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 360px; overflow: auto; padding: 16px; background: #141b20; color: #c5d2d5; border-radius: 8px; font: inherit; }
+.note-transfer-preview code, .note-transfers small { overflow-wrap: anywhere; }
+.note-transfers { margin: 20px 0; }
+.note-transfers article { border-top: 1px solid #34434a; padding: 16px 0; }
+.note-transfers details { margin: 12px 0; }
+.account-note-pager { display: flex; align-items: center; gap: 16px; margin: 16px 0; flex-wrap: wrap; }

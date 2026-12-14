@@ -1,0 +1,20 @@
+.knowledge-workspace{display:flex;flex-direction:column;height:100dvh;min-width:0;background:#141e23;color:#dce6e6}
+.kw-native-heading{display:flex;align-items:center;gap:18px;flex:none;min-height:47px;padding:0 clamp(10px,2vw,28px);background:#1c282e;border-bottom:1px solid #35474c}
+.kw-native-heading nav{display:flex;gap:clamp(4px,2vw,24px);align-self:stretch}
+.kw-native-heading button,.kw-native-state button{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#a8babc;cursor:pointer;background:none;border:0;font:inherit;font-size:13px}
+.kw-native-heading nav button{padding:0 4px;border-bottom:2px solid transparent}
+.kw-native-heading nav button[aria-current="page"]{border-color:#82bdb4;color:#ecf2ee}
+.kw-native-heading .kw-native-back{width:30px;height:30px;border:1px solid #405256;border-radius:6px}
+.kw-native-frame{display:block;flex:1;min-height:0;width:100%;border:0;background:#fff}
+.kw-public-shell{flex:1;overflow:auto;padding:clamp(14px,3vw,36px)}
+.kw-modelbar{display:flex;justify-content:flex-end;padding:4px 14px;border-bottom:1px solid #37474d}
+.kw-modelbar button,.kw-model-settings button{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;color:#d3e2df;border:1px solid #44595a;background:#263437;border-radius:5px;font-size:12px}
+.kw-model-settings{display:flex;align-items:end;gap:10px;flex-wrap:wrap;padding:10px 18px;background:#1c282e}
+.kw-model-settings p{width:100%;margin:0;font-size:12px;color:#b5c6c5}
+.kw-model-settings label{display:grid;gap:4px;flex:1 1 120px;font-size:12px}
+.kw-model-settings input{color:inherit;background:#132025;border:1px solid #46595c;border-radius:4px;padding:5px 8px}
+.kw-native-state{margin:auto;padding:24px;max-width:550px;display:grid;gap:12px;justify-items:start}
+.kw-native-state>svg{color:#91c6bd}.kw-native-state h2{font-size:20px}.kw-native-state p,.kw-native-state h2{margin:0}
+.kw-native-state p{color:#afc1c1;line-height:1.65}.kw-native-state button{padding:7px 12px;border-radius:5px;background:#26413e;color:#ddf3ee}
+
+.kw-modelbar{align-items:center;gap:12px}.kw-modelbar span{font-size:12px;color:#9dadae;margin-right:auto}

@@ -1,0 +1,22 @@
+{
+  "protocol": "duli-restic-recovery-v1",
+  "version": 1,
+  "sourceId": "DULI-SH-CORE-01",
+  "sourceTarget": "203.0.113.10",
+  "controlScope": "account-learning",
+  "resticVersion": "0.19.1",
+  "resticBinary": "/usr/local/lib/duli-recovery/restic",
+  "stateRoot": "/srv/duli/recovery/exports",
+  "stagingRoot": "/srv/duli/recovery/staging",
+  "transferRoot": "/home/ubuntu/duli-recovery-transfer",
+  "maintenanceLock": "/var/lib/duli-maintenance/maintenance.lock",
+  "manifestFile": "recovery-manifest.json",
+  "maxManifestBytes": 1048576,
+  "requiredDataFiles": ["database.dump", "images/api.tar", "images/database.tar", "images/edge.tar"],
+  "containers": {
+    "api": "duli-control-nonprod-api-1",
+    "database": "duli-control-nonprod-database-1",
+    "edge": "duli-control-nonprod-edge-1"
+  },
+  "excludedDomains": ["object-files", "production-root", "tls-identity", "host-os"]
+}

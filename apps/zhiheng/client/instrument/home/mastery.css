@@ -1,0 +1,1089 @@
+.duli-instrument .instrument-home .mastery-deck {
+  position: relative;
+  margin-top: 18px;
+  border: 1px solid #555460;
+  background: linear-gradient(130deg, #25242c, #141820 56%, #1c1b23);
+  box-shadow:
+    inset 0 1px #f2ddd220,
+    0 14px 40px #06070b58;
+  color: #e8e7e9;
+  isolation: isolate;
+}
+.duli-instrument .instrument-home .mastery-deck::before,
+.duli-instrument .instrument-home .mastery-deck::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  z-index: 2;
+  pointer-events: none;
+}
+.duli-instrument .instrument-home .mastery-deck::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid #ecae8e;
+  border-left: 2px solid #ecae8e;
+}
+.duli-instrument .instrument-home .mastery-deck::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid #91c8cb;
+  border-bottom: 2px solid #91c8cb;
+}
+.duli-instrument .instrument-home .mastery-heading,
+.duli-instrument .instrument-home .mastery-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.duli-instrument .instrument-home .mastery-heading {
+  position: relative;
+  z-index: 3;
+  min-height: 46px;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 15px;
+  border-bottom: 1px solid #4a4952;
+  background: linear-gradient(100deg, #2b2c35, #1b2028 62%, #22262e);
+  box-shadow: inset 0 1px #fff5ec18;
+}
+.duli-instrument .instrument-home .mastery-heading h2 {
+  font-size: 14px;
+  letter-spacing: 0.035em;
+}
+.duli-instrument .instrument-home .mastery-heading > div svg {
+  color: #f4ad8d;
+}
+.duli-instrument .instrument-home .mastery-heading-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.duli-instrument .instrument-home .mastery-heading-tools > span {
+  color: #abb6bc;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.duli-instrument .instrument-home .mastery-omissions summary {color:#e8c69c}
+.duli-instrument .instrument-home .mastery-omissions p + p {margin-top:7px}
+.duli-instrument .instrument-home .mastery-grade-rules {
+  position: relative;
+}
+.duli-instrument .instrument-home .mastery-grade-rules summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 7px;
+  color: #c8d7d7;
+  border: 1px solid #526469;
+  background: #202c31;
+  font-size: 11px;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
+.duli-instrument .instrument-home .mastery-grade-rules summary::-webkit-details-marker {
+  display: none;
+}
+.duli-instrument .instrument-home .mastery-grade-rules[open] summary,
+.duli-instrument .instrument-home .mastery-grade-rules summary:hover {
+  color: #e7ffff;
+  border-color: #8bcbd1;
+  background: #28454b;
+}
+.duli-instrument .instrument-home .mastery-grade-rules summary:focus-visible {
+  outline: 2px solid #fff0ca;
+  outline-offset: 2px;
+}
+.duli-instrument .instrument-home .mastery-grade-rules-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: min(330px, calc(100vw - 40px));
+  padding: 12px;
+  background: linear-gradient(135deg, #24363c, #151e26);
+  border: 1px solid #72959d;
+  box-shadow:
+    0 12px 28px #000a,
+    inset 0 1px #dbfbff24;
+  color: #d1e0e1;
+}
+.duli-instrument .instrument-home .mastery-grade-rules-popover p,
+.duli-instrument .instrument-home .mastery-grade-rules-popover > small {
+  font-size: 10px;
+  line-height: 1.65;
+  color: #b9cdd0;
+}
+.duli-instrument .instrument-home .mastery-grade-scales {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin: 9px 0;
+}
+.duli-instrument .instrument-home .mastery-grade-scales > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 5px 7px;
+  background: #15272d;
+  border-left: 2px solid var(--grade);
+}
+.duli-instrument .instrument-home .mastery-grade-scales strong {
+  width: 23px;
+  color: var(--grade);
+  font: 700 14px var(--sans);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--grade), transparent 45%);
+}
+.duli-instrument .instrument-home .mastery-grade-scales small {
+  white-space: nowrap;
+  font: 10px var(--sans);
+  color: #d0e3e4;
+}
+.duli-instrument .instrument-home .mastery-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(182px, 0.55fr) minmax(0, 2fr);
+  gap: 30px;
+  align-items: center;
+  min-height: 260px;
+  padding: 17px 23px 20px 17px;
+  background:
+    radial-gradient(ellipse at 12% 54%, #63465a30, transparent 30%),
+    linear-gradient(90deg, #a8becb0a 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(#a8becb0a 1px, transparent 1px) 0 0 / 24px 24px;
+}
+.duli-instrument .instrument-home .mastery-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.duli-instrument .instrument-home .mastery-core-wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.duli-instrument .instrument-home .mastery-core-label {
+  color: #c7c2c8;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+}
+.duli-instrument .instrument-home .mastery-core-foot {
+  color: #aeb5be;
+  font-size: 10px;
+}
+.duli-instrument .instrument-home .mastery-reactor {
+  position: relative;
+  width: clamp(142px, 12vw, 172px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.duli-instrument .instrument-home .mastery-reactor::before,
+.duli-instrument .instrument-home .mastery-reactor::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.duli-instrument .instrument-home .mastery-reactor::before {
+  inset: 0;
+  background: conic-gradient(
+    from 15deg,
+    #11141b,
+    #7d747c 12%,
+    #23232b 24%,
+    #100f16 36%,
+    #61475c 52%,
+    #191b22 68%,
+    #8c8587 80%,
+    #25252d 93%,
+    #11141b
+  );
+  clip-path: polygon(
+    24% 0,
+    76% 0,
+    100% 24%,
+    100% 76%,
+    76% 100%,
+    24% 100%,
+    0 76%,
+    0 24%
+  );
+  filter: drop-shadow(0 7px 9px #000b);
+}
+.duli-instrument .instrument-home .mastery-reactor::after {
+  inset: 5px;
+  border: 1px solid #b1a3ad;
+  background:
+    radial-gradient(
+      circle at 50% 48%,
+      color-mix(in srgb, var(--grade), transparent 85%),
+      transparent 55%
+    ),
+    repeating-conic-gradient(
+      from 0deg,
+      #97939a63 0deg 0.45deg,
+      transparent 0.6deg 3deg
+    ),
+    radial-gradient(
+      circle,
+      #14141e 56%,
+      #32313d 57% 61%,
+      #12151c 62% 68%,
+      #45434b 69% 70%,
+      #10131a 71%
+    );
+  clip-path: polygon(
+    23% 0,
+    77% 0,
+    100% 23%,
+    100% 77%,
+    77% 100%,
+    23% 100%,
+    0 77%,
+    0 23%
+  );
+}
+.duli-instrument .instrument-home .mastery-reactor-frame {
+  position: absolute;
+  inset: 13px;
+  z-index: 1;
+  border: 1px solid #d2c1d245;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.duli-instrument .instrument-home .mastery-reactor-frame::before,
+.duli-instrument .instrument-home .mastery-reactor-frame::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.duli-instrument .instrument-home .mastery-reactor-frame::before {
+  inset: 7px;
+  border: 1px dashed #b7c3c657;
+}
+.duli-instrument .instrument-home .mastery-reactor-frame::after {
+  inset: 15px;
+  border: 1px solid color-mix(in srgb, var(--grade), transparent 38%);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--grade), transparent 78%);
+}
+.duli-instrument .instrument-home .mastery-reactor-frame i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #e4b199;
+  border: 1px solid #ffdbbf;
+  box-shadow: 0 0 7px #ffb99a80;
+}
+.duli-instrument .instrument-home .mastery-reactor-frame i:nth-child(1) {
+  left: calc(50% - 2px);
+  top: -2px;
+}
+.duli-instrument .instrument-home .mastery-reactor-frame i:nth-child(2) {
+  right: -2px;
+  top: calc(50% - 2px);
+}
+.duli-instrument .instrument-home .mastery-reactor-frame i:nth-child(3) {
+  left: calc(50% - 2px);
+  bottom: -2px;
+}
+.duli-instrument .instrument-home .mastery-reactor-frame i:nth-child(4) {
+  left: -2px;
+  top: calc(50% - 2px);
+}
+.duli-instrument .instrument-home .mastery-reactor-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 68%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #a7a0b54d;
+  background: radial-gradient(
+    circle at 50% 66%,
+    color-mix(in srgb, var(--grade), #11121a 87%),
+    #0d1018 64%
+  );
+  box-shadow:
+    inset 0 1px 11px #000e,
+    0 0 12px color-mix(in srgb, var(--grade), transparent 78%);
+  line-height: 1;
+  overflow: hidden;
+  isolation: isolate;
+}
+.duli-instrument .instrument-home .mastery-reactor-center::before {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  z-index: -1;
+  clip-path: polygon(50% 0, 92% 23%, 100% 60%, 72% 93%, 28% 93%, 0 60%, 8% 23%);
+  background: conic-gradient(
+    from 15deg at 50% 48%,
+    color-mix(in srgb, var(--grade), transparent 77%),
+    transparent 14%,
+    #d6f9fa1b 16%,
+    transparent 28%,
+    color-mix(in srgb, var(--grade), transparent 72%) 43%,
+    transparent 58%,
+    #ebf8ff24 61%,
+    transparent 74%,
+    color-mix(in srgb, var(--grade), transparent 78%) 86%,
+    transparent
+  );
+  box-shadow: inset 0 0 15px #000;
+}
+.duli-instrument .instrument-home .mastery-reactor-center::after {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  z-index: -1;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  border: 1px solid color-mix(in srgb, var(--grade), transparent 55%);
+  background: linear-gradient(
+    125deg,
+    #e7faff15,
+    transparent 36%,
+    color-mix(in srgb, var(--grade), transparent 91%) 68%,
+    #fff3e10d
+  );
+}
+.duli-instrument .instrument-home .mastery-reactor-center strong {
+  font: 800 clamp(47px, 4.4vw, 65px)/1 var(--sans);
+  letter-spacing: -0.1em;
+  padding-right: 0.1em;
+  margin: 3px 0 5px;
+  color: var(--grade);
+  transform: skew(-7deg);
+  text-shadow:
+    1px 1px 0 color-mix(in srgb, var(--grade), #fff 45%),
+    2px 2px 0 #17121f,
+    0 0 12px color-mix(in srgb, var(--grade), transparent 22%),
+    0 3px 5px #000;
+}
+.duli-instrument .instrument-home .mastery-reactor-center[data-grade="none"] strong {
+  font-size: clamp(20px, 1.8vw, 28px);
+  letter-spacing: normal;
+  padding: 0;
+  white-space: nowrap;
+  transform: none;
+}
+.duli-instrument .instrument-home .mastery-reactor-center small {
+  font-size: 9px;
+  color: #ebdbd4;
+  white-space: nowrap;
+}
+.duli-instrument .instrument-home .mastery-reactor-halo {
+  position: absolute;
+  inset: -17%;
+  z-index: 2;
+  pointer-events: none;
+}
+.duli-instrument .instrument-home .mastery-reactor-halo::before,
+.duli-instrument .instrument-home .mastery-reactor-halo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.duli-instrument .instrument-home .mastery-reactor-halo::before {
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 8deg,
+    transparent 0deg 8deg,
+    #ffd0a400 8deg 10deg,
+    #fff2dd 10.5deg 11deg,
+    #ffae80 11.2deg 11.8deg,
+    transparent 12deg 22.5deg
+  );
+  mask: radial-gradient(circle, transparent 48%, #000 49% 52%, transparent 69%);
+  filter: drop-shadow(0 0 8px #ff9a6c);
+}
+.duli-instrument .instrument-home .mastery-reactor-halo::after {
+  inset: 15%;
+  border: 2px solid #ffdbb9;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 14px #ffb37b,
+    0 0 22px #ffd0a28c;
+}
+.duli-instrument .instrument-home .mastery-nodes {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 13px;
+  min-width: 0;
+}
+.duli-instrument .instrument-home .mastery-node {
+  position: relative;
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 75px;
+  padding: 9px 8px 9px 7px;
+  color: #e5e8e9;
+  text-align: left;
+  background: linear-gradient(115deg, #30353c, #1e252c 47%, #1a2027);
+  border: 1px solid #555d66;
+  border-left: 2px solid color-mix(in srgb, var(--grade), #59636b 40%);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+  box-shadow:
+    inset 0 1px #fcdfc51e,
+    0 5px 12px #05070a7a;
+}
+.duli-instrument .instrument-home .mastery-node:hover,
+.duli-instrument .instrument-home .mastery-node[data-requested="true"] {
+  background: linear-gradient(115deg, #423b40, #28313a 65%, #222a31);
+  border-color: var(--grade);
+  color: #fff7ef;
+}
+.duli-instrument .instrument-home .mastery-node:focus-visible {
+  outline: 2px solid #fff0ca;
+  outline-offset: 3px;
+}
+.duli-instrument .instrument-home .mastery-node-insignia {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 43px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--grade), #d6e6e2 18%),
+    #575966 45%,
+    #151920 80%
+  );
+  filter: drop-shadow(0 3px 4px #0406099a);
+}
+.duli-instrument .instrument-home .mastery-node-insignia,
+.duli-instrument .instrument-home .mastery-node-insignia > span {
+  clip-path: polygon(
+    24% 0,
+    76% 0,
+    100% 24%,
+    100% 76%,
+    76% 100%,
+    24% 100%,
+    0 76%,
+    0 24%
+  );
+}
+.duli-instrument .instrument-home .mastery-node-insignia > span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--grade);
+  background:
+    radial-gradient(
+      circle at 50% 60%,
+      color-mix(in srgb, var(--grade), transparent 81%),
+      transparent 72%
+    ),
+    linear-gradient(135deg, #373c45, #12181f);
+}
+.duli-instrument .instrument-home .mastery-node[data-index="1"] .mastery-node-insignia,
+.duli-instrument .instrument-home .mastery-node[data-index="1"] .mastery-node-insignia > span {
+  clip-path: polygon(50% 0, 93% 16%, 100% 65%, 50% 100%, 0 65%, 7% 16%);
+}
+.duli-instrument .instrument-home .mastery-node[data-index="2"] .mastery-node-insignia,
+.duli-instrument .instrument-home .mastery-node[data-index="2"] .mastery-node-insignia > span {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.duli-instrument .instrument-home .mastery-node[data-index="3"] .mastery-node-insignia,
+.duli-instrument .instrument-home .mastery-node[data-index="3"] .mastery-node-insignia > span {
+  clip-path: polygon(20% 0, 80% 0, 100% 38%, 80% 100%, 20% 100%, 0 38%);
+}
+.duli-instrument .instrument-home .mastery-node[data-index="4"] .mastery-node-insignia,
+.duli-instrument .instrument-home .mastery-node[data-index="4"] .mastery-node-insignia > span {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.duli-instrument .instrument-home .mastery-node[data-index="5"] .mastery-node-insignia,
+.duli-instrument .instrument-home .mastery-node[data-index="5"] .mastery-node-insignia > span {
+  clip-path: polygon(
+    0 25%,
+    25% 0,
+    75% 0,
+    100% 25%,
+    100% 75%,
+    75% 100%,
+    25% 100%,
+    0 75%
+  );
+}
+.duli-instrument .instrument-home .mastery-node-copy {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+.duli-instrument .instrument-home .mastery-node-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px;
+  min-width: 0;
+}
+.duli-instrument .instrument-home .mastery-node-main strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.duli-instrument .instrument-home .mastery-node-main b {
+  font: 600 14px/1 var(--mono);
+  color: var(--grade);
+  white-space: nowrap;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--grade), transparent 62%);
+}
+.duli-instrument .instrument-home .mastery-node-track {
+  display: block;
+  height: 3px;
+  background: #4f5a5c;
+  overflow: hidden;
+}
+.duli-instrument .instrument-home .mastery-node-track i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #b28273, var(--grade));
+  box-shadow: 0 0 8px var(--grade);
+}
+.duli-instrument .instrument-home .mastery-node-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #c0c9cc;
+  font-size: 10px;
+}
+.duli-instrument .instrument-home .mastery-node-arrow {
+  color: #a5bbc0;
+}
+.duli-instrument .instrument-home .mastery-a11y-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.duli-instrument .instrument-home .mastery-projection {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 13px 13px;
+  border: 1px solid #73b7c4b0;
+  background: linear-gradient(115deg, #102733ed, #15252bea 53%, #1b2428ed);
+  box-shadow:
+    inset 0 1px #d5fbff40,
+    0 0 0 1px #8bd9d21c,
+    0 12px 27px #040b0fd1;
+  clip-path: polygon(
+    13px 0,
+    100% 0,
+    100% calc(100% - 13px),
+    calc(100% - 13px) 100%,
+    0 100%,
+    0 13px
+  );
+  transform-origin: 52% top;
+}
+.duli-instrument .instrument-home .mastery-projection::before,
+.duli-instrument .instrument-home .mastery-projection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.duli-instrument .instrument-home .mastery-projection::before {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #b0f3ff0b 1px, transparent 1px) 0 0 / 23px 23px,
+    linear-gradient(#b0f3ff0a 1px, transparent 1px) 0 0 / 23px 23px;
+}
+.duli-instrument .instrument-home .mastery-projection::after {
+  inset: 0 auto auto 20%;
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #baf7fd, transparent);
+  box-shadow: 0 0 12px #9de8f3;
+}
+.duli-instrument .instrument-home .mastery-projection-content {
+  position: relative;
+  padding: 17px 19px 14px;
+}
+.duli-instrument .instrument-home .mastery-projection-binary {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  display: grid;
+  align-content: space-around;
+  opacity: 0.19;
+}
+.duli-instrument .instrument-home .mastery-projection-binary span {
+  display: block;
+  width: max-content;
+  color: #82c6cf;
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.35em;
+  white-space: nowrap;
+  transform: translateX(calc((var(--line) * -47px)));
+}
+.duli-instrument .instrument-home .mastery-projection-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.duli-instrument .instrument-home .mastery-projection-caption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #9ed9dc;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.duli-instrument .instrument-home .mastery-projection-caption i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  background: #a8f0ed;
+  box-shadow: 0 0 9px #a8f0ed;
+  transform: rotate(45deg);
+}
+.duli-instrument .instrument-home .mastery-projection-heading h3 {
+  margin: 5px 0 0;
+  font-size: 23px;
+  color: #e8f8fa;
+}
+.duli-instrument .instrument-home .mastery-projection-heading h3 small {
+  margin-left: 9px;
+  color: #acc6c8;
+  font-size: 12px;
+  font-weight: 500;
+}
+.duli-instrument .instrument-home .mastery-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #67909a;
+  color: #cfedef;
+  background: #1b3d46;
+}
+.duli-instrument .instrument-home .mastery-close:hover {
+  border-color: #c0ffff;
+  color: #fff;
+  background: #2b5861;
+}
+.duli-instrument .instrument-home .mastery-metrics {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 1px;
+  margin: 16px 0;
+  border: 1px solid #416e77;
+  background: #416e77;
+}
+.duli-instrument .instrument-home .mastery-metrics > div {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  min-height: 62px;
+  padding: 8px 12px;
+  background: #142e38ed;
+}
+.duli-instrument .instrument-home .mastery-metrics > div > span {
+  color: #b0ced0;
+  font-size: 10px;
+}
+.duli-instrument .instrument-home .mastery-metrics strong {
+  font: 600 21px/1 var(--mono);
+  color: #e8f9fa;
+  white-space: nowrap;
+}
+.duli-instrument .instrument-home .mastery-metrics .mastery-metric-value {
+  color: var(--grade);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--grade), transparent 50%);
+}
+.duli-instrument .instrument-home .mastery-metrics strong small {
+  font: 11px var(--sans);
+  color: #b5cfd2;
+}
+.duli-instrument .instrument-home .mastery-await {
+  display: inline-block;
+  min-width: 23px;
+  color: #89a9ad;
+}
+.duli-instrument .instrument-home .mastery-projection-lower {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.6fr) minmax(0, 1.4fr);
+  gap: 16px;
+  align-items: start;
+}
+.duli-instrument .instrument-home .mastery-section-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 25px;
+  color: #d2e8e9;
+  font-size: 11px;
+  border-bottom: 1px solid #3b6971;
+}
+.duli-instrument .instrument-home .mastery-section-caption small {
+  color: #a2c0c3;
+  font-size: 10px;
+}
+.duli-instrument .instrument-home .mastery-chapters {
+  min-width: 0;
+}
+.duli-instrument .instrument-home .mastery-chapters button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 30px;
+  padding: 5px 7px;
+  text-align: left;
+  color: #bdd8da;
+  border-bottom: 1px solid #294b52;
+  font-size: 11px;
+}
+.duli-instrument .instrument-home .mastery-chapters button span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.duli-instrument .instrument-home .mastery-chapters button small {
+  font-size: 10px;
+  color: #a4bec2;
+  white-space: nowrap;
+}
+.duli-instrument .instrument-home .mastery-chapters button:hover,
+.duli-instrument .instrument-home .mastery-chapters button[aria-pressed="true"] {
+  background: #31606a9c;
+  color: #f2ffff;
+  box-shadow: inset 2px 0 #a4eff0;
+}
+.duli-instrument .instrument-home .mastery-chapter-detail {
+  min-width: 0;
+  min-height: calc(25px + var(--chapter-total, 1) * 55px);
+}
+.duli-instrument .instrument-home .mastery-chapter-row {
+  --level: 0%;
+  display: grid;
+  gap: 4px;
+  padding: 7px 0;
+  border-bottom: 1px solid #2a5159;
+}
+.duli-instrument .instrument-home .mastery-chapter-top,
+.duli-instrument .instrument-home .mastery-chapter-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.duli-instrument .instrument-home .mastery-chapter-top strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 550;
+  color: #dceef0;
+}
+.duli-instrument .instrument-home .mastery-chapter-top > span {
+  font: 600 12px var(--mono);
+  color: #a8e5e4;
+  white-space: nowrap;
+}
+.duli-instrument .instrument-home .mastery-chapter-track {
+  height: 3px;
+  background: #34545b;
+  overflow: hidden;
+}
+.duli-instrument .instrument-home .mastery-chapter-track i {
+  display: block;
+  width: var(--level);
+  height: 100%;
+  background: linear-gradient(90deg, #77b9bd, #b3eddb 70%, #f3cfac);
+  transform-origin: left;
+}
+.duli-instrument .instrument-home .mastery-chapter-meta {
+  justify-content: flex-start;
+  gap: 12px;
+  color: #a2c0c3;
+  font-size: 10px;
+}
+.duli-instrument .instrument-home .mastery-chapter-row.is-unpractised .mastery-chapter-top > span {
+  font: 11px var(--sans);
+  color: #adbec0;
+}
+.duli-instrument .instrument-home .mastery-projection-foot {
+  margin: 12px 0 0;
+  color: #adcbcd;
+  font-size: 10px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="on"] .duli-instrument .instrument-home .mastery-deck[data-energizing="true"]
+    .mastery-reactor-halo::before {
+    animation: mastery-core-ray 0.67s cubic-bezier(0.12, 0.65, 0.22, 1) both;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .mastery-deck[data-energizing="true"]
+    .mastery-reactor-halo::after {
+    animation: mastery-core-ring 0.67s ease-out both;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .mastery-node {
+    transition:
+      border-color 0.18s,
+      background-color 0.18s,
+      box-shadow 0.18s;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .mastery-node:hover .mastery-node-insignia {
+    filter: drop-shadow(0 0 7px var(--grade));
+    transition: filter 0.18s;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .mastery-projection {
+    animation: mastery-materialize 0.48s cubic-bezier(0.16, 0.7, 0.22, 1) both;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .mastery-projection-binary span {
+    animation: mastery-binary 7s linear infinite;
+    animation-delay: calc(var(--line) * -0.73s);
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .mastery-metrics > div,
+html[data-motion="on"] .duli-instrument .instrument-home .mastery-chapters {
+    animation: mastery-stream 0.36s ease-out both;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .mastery-metrics > div:nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .mastery-metrics > div:nth-child(3) {
+    animation-delay: 0.14s;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .mastery-metrics > div:nth-child(4) {
+    animation-delay: 0.21s;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .mastery-chapter-row {
+    animation: mastery-stream 0.3s ease-out both;
+  }
+  html[data-motion="on"] .duli-instrument .instrument-home .mastery-chapter-track i {
+    animation: mastery-bar 0.64s cubic-bezier(0.17, 0.7, 0.22, 1) both;
+  }
+}
+@keyframes mastery-core-ray {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) rotate(-12deg);
+  }
+  27% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12) rotate(11deg);
+  }
+}
+@keyframes mastery-core-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.58);
+  }
+  22% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+@keyframes mastery-materialize {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.025) translateY(-8px);
+  }
+  35% {
+    opacity: 0.85;
+    transform: scaleY(0.09);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1) translateY(0);
+  }
+}
+@keyframes mastery-binary {
+  0% {
+    translate: 0 0;
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    translate: -250px 0;
+    opacity: 0.4;
+  }
+}
+@keyframes mastery-stream {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+@keyframes mastery-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (max-width: 1100px) {
+  .duli-instrument .instrument-home .mastery-stage {
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .duli-instrument .instrument-home .mastery-nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 21px 12px;
+  }
+  .duli-instrument .instrument-home .mastery-node {
+    min-height: 67px;
+  }
+}
+@media (max-width: 650px) {
+  .duli-instrument .instrument-home .mastery-heading {
+    padding: 8px 10px;
+  }
+  .duli-instrument .instrument-home .mastery-heading-tools {
+    gap: 6px;
+  }
+  .duli-instrument .instrument-home .mastery-heading-tools > span {
+    font-size: 10px;
+  }
+  .duli-instrument .instrument-home .mastery-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 11px 12px 14px;
+  }
+  .duli-instrument .instrument-home .mastery-reactor {
+    width: 136px;
+  }
+  .duli-instrument .instrument-home .mastery-core-wrap {
+    gap: 4px;
+  }
+  .duli-instrument .instrument-home .mastery-nodes {
+    gap: 15px 10px;
+  }
+  .duli-instrument .instrument-home .mastery-node {
+    min-height: 70px;
+    grid-template-columns: 33px minmax(0, 1fr) 11px;
+    gap: 5px;
+    padding: 7px 5px;
+  }
+  .duli-instrument .instrument-home .mastery-node-insignia {
+    width: 32px;
+    height: 33px;
+  }
+  .duli-instrument .instrument-home .mastery-node-insignia svg {
+    width: 16px;
+    height: 16px;
+  }
+  .duli-instrument .instrument-home .mastery-node-main strong {
+    font-size: 11px;
+  }
+  .duli-instrument .instrument-home .mastery-node-main b {
+    font-size: 11px;
+  }
+  .duli-instrument .instrument-home .mastery-node-copy small {
+    font-size: 9px;
+  }
+  .duli-instrument .instrument-home .mastery-projection {
+    margin: 0 7px 7px;
+  }
+  .duli-instrument .instrument-home .mastery-projection-content {
+    padding: 13px 11px 11px;
+  }
+  .duli-instrument .instrument-home .mastery-projection-heading h3 {
+    font-size: 19px;
+  }
+  .duli-instrument .instrument-home .mastery-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 12px 0;
+  }
+  .duli-instrument .instrument-home .mastery-metrics > div {
+    min-height: 53px;
+    padding: 7px 9px;
+  }
+  .duli-instrument .instrument-home .mastery-metrics strong {
+    font-size: 18px;
+  }
+  .duli-instrument .instrument-home .mastery-projection-lower {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .duli-instrument .instrument-home .mastery-chapters {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+  .duli-instrument .instrument-home .mastery-chapters .mastery-section-caption {
+    display: none;
+  }
+  .duli-instrument .instrument-home .mastery-chapters button {
+    width: auto;
+    min-width: max-content;
+    border: 1px solid #406c74;
+    padding: 5px 8px;
+  }
+  .duli-instrument .instrument-home .mastery-chapters button span {
+    overflow: visible;
+  }
+  .duli-instrument .instrument-home .mastery-chapters button svg {
+    display: none;
+  }
+  .duli-instrument .instrument-home .mastery-chapter-row {
+    padding: 8px 0;
+  }
+}
+.duli-instrument .instrument-home .mastery-chapters button:not([aria-pressed="true"]){background:transparent;color:#c9d9df}
+.duli-instrument .instrument-home .mastery-chapters button:not([aria-pressed="true"]):hover{background:#23434b;color:#e0fcff}
+.duli-instrument .instrument-home .mastery-chapters,.duli-instrument .instrument-home .mastery-chapter-detail{max-height:min(44vh,380px);overflow:auto;scrollbar-width:thin;scrollbar-color:#52737b #182830;align-self:start;overscroll-behavior:contain}
+.duli-instrument .instrument-home .mastery-chapter-detail{min-height:min(calc(25px + var(--chapter-total,1) * 55px),44vh,380px)}
+.duli-instrument .instrument-home .mastery-chapter-detail:focus-visible{outline:1px solid #9fd9d7;outline-offset:2px}
+.duli-instrument .instrument-home .mastery-chapter-detail>.mastery-section-caption{position:sticky;top:0;z-index:1;background:#172a30}

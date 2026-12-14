@@ -1,0 +1,31 @@
+{
+  "name": "duli-admin-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "react": "19.1.5",
+    "react-dom": "19.1.5",
+    "lucide-react": "0.511.0",
+    "clsx": "2.1.1",
+    "tailwind-merge": "2.6.1",
+    "@radix-ui/react-dialog": "1.1.15"
+  },
+  "devDependencies": {
+    "vite": "8.3.4",
+    "@vitejs/plugin-react": "6.1.2",
+    "typescript": "5.9.3",
+    "tailwindcss": "3.4.19",
+    "postcss": "8.5.29",
+    "autoprefixer": "10.4.27",
+    "@tailwindcss/typography": "0.5.10",
+    "@tailwindcss/container-queries": "0.1.1",
+    "tailwindcss-animate": "1.0.7",
+    "@types/react": "19.1.17",
+    "@types/react-dom": "19.1.11"
+  }
+}

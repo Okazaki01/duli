@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../apps/zhiheng/native/ProtectedRuntime/MixedInputProcessor.cs" Link="MixedInputProcessor.cs" />
+    <Compile Include="../../../apps/zhiheng/native/ProtectedRuntime/MixedTaskOutput.cs" Link="MixedTaskOutput.cs" />
+    <Compile Include="../../../apps/zhiheng/native/ProtectedRuntime/BuiltinMixedCalculation.cs" Link="BuiltinMixedCalculation.cs" />
+  </ItemGroup>
+</Project>

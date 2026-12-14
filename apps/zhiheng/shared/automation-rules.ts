@@ -1,0 +1,12 @@
+import {z} from 'zod';
+import type {ObservationSource,ObservationEvent} from './source-observation';
+export const automationRuleInputSchema=z.strictObject({name:z.string().trim().min(2).max(80),goal:z.string().trim().min(2).max(600),sourceIds:z.array(z.string().uuid()).min(1).max(4),keywords:z.array(z.string().trim().min(1).max(40)).max(8),matchField:z.enum(['title','body','both']),matchMode:z.enum(['any','all']),includeBaseline:z.boolean().default(false),excerptChars:z.number().int().min(20).max(400),maxTotal:z.number().int().min(1).max(100),maxPerDay:z.number().int().min(1).max(20),expiresAt:z.string().datetime({offset:true})});
+export type AutomationRuleInput=z.infer<typeof automationRuleInputSchema>;
+export type AutomationRule=AutomationRuleInput&{id:string;revision:number;enabled:boolean;createdAt:string;updatedAt:string;approvedSources:Record<string,number>;totalCreated:number;todayCreated:number;effective:'off'|'active'|'expired'|'exhausted'|'source-changed';message:string};
+export type RuleSnapshot={source:ObservationSource;event:ObservationEvent|null;text:string;current:boolean};
+export type RuleEvaluation={sourceId:string;sourceName:string;eventId:string|null;eventTitle:string;sourceRevision:number;matched:boolean;reason:string;start:number;length:number;excerpt:string;contentHash:string|null};
+export type RulePreview={id:string;ruleId:string;ruleRevision:number;createdAt:string;expiresAt:string;resultHash:string;rows:RuleEvaluation[];limits:{maxTotal:number;maxPerDay:number;alreadyCreated:number;todayCreated:number};notice:string};
+export type RuleCandidate={id:string;ruleId:string;ruleRevision:number;ruleName:string;goal:string;eventId:string;sourceId:string;sourceRevision:number;sourceName:string;sourceTitle:string;contentHash:string;sourceVersion:string;start:number;length:number;excerpt:string;createdAt:string;disposition:'pending'|'dismissed';decisionAt?:string;note?:string;current:boolean;workflowId?:string};
+export type RuleAudit={id:string;ruleId:string;at:string;kind:'created'|'updated'|'enabled'|'disabled'|'stop-all'|'candidate'|'skipped'|'dismissed';message:string;eventId?:string};
+export type AutomationState={rules:AutomationRule[];candidates:RuleCandidate[];sources:ObservationSource[];audit:RuleAudit[];notice:string};
+export type SourceCandidatePrefill={eventId:string;start:number;length:number;title:string;goal:string};

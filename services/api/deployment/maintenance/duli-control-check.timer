@@ -1,0 +1,11 @@
+[Unit]
+Description=Run DULI control plane checks every five minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=10s
+Unit=duli-control-check.service
+
+[Install]
+WantedBy=timers.target

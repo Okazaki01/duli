@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../../apps/zhiheng/native/ProtectedRuntime/MixedTaskOutput.cs" Link="MixedTaskOutput.cs" />
+    <Compile Include="../../../apps/zhiheng/native/ProtectedRuntime/SafeArchive.cs" Link="SafeArchive.cs" />
+    <Compile Include="../../../apps/zhiheng/native/ProtectedRuntime/BoundedXmlReader.cs" Link="BoundedXmlReader.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,38 @@
+groups:
+  - name: duli-control
+    rules:
+      - alert: 独砺服务异常
+        expr: duli_control_service_fault{instance="DULI-SH-CORE-01"} > 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: 独砺的 {{ $labels.service }} 服务需要处理
+      - alert: 独砺证书异常
+        expr: duli_control_certificate_fault{instance="DULI-SH-CORE-01"} > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: 独砺证书或自动续期需要处理
+      - alert: 独砺备份异常
+        expr: duli_control_backup_fault{instance="DULI-SH-CORE-01"} > 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: 独砺备份失败或已超过有效期
+      - alert: 独砺检查中断
+        expr: (duli_control_check_stale{instance="DULI-SH-CORE-01"} > 0) or (duli_control_source_valid{instance="DULI-SH-CORE-01"} == 0)
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: 独砺维护检查结果缺失或过时
+      - alert: 独砺监控失联
+        expr: (time() - duli_control_heartbeat_timestamp_seconds{instance="DULI-SH-CORE-01"} > 180) or absent_over_time(duli_control_heartbeat_timestamp_seconds{instance="DULI-SH-CORE-01"}[3m])
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: 独砺服务器或告警上报进程已超过三分钟没有响应

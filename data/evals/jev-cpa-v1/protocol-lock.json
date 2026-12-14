@@ -1,0 +1,18 @@
+{
+  "version": "jev-cpa-v1",
+  "model": "jev-1.14.0",
+  "policyVersion": "quote-and-choice-v1",
+  "thresholds": [
+    0.5,
+    0.65,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "contentHash": {
+    "sources": "2fdf28594b50303c65a0937a12cdaf535fd51bb16fe43b6841085056555c4017",
+    "cases": "6a007f22f9e2df1d85a93fd5b5fa5cc190a005257a1d14c769502e3dae8383f3",
+    "gold": "9019874c9e879166a17d7851701cf5e44c9b72468372d75194d2d891497259b3"
+  },
+  "requestHash": "770c055bf7643a1189bb644c7f32d9947dd486f32fae8e2918f51ca21295ffb2"
+}

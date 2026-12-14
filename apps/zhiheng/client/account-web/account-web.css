@@ -1,0 +1,33 @@
+.aw-auth { min-height: 100vh; display: grid; place-items: center; padding: 28px; background: #131b1d; color: #e0ebea; }
+.aw-auth-card { width: min(100%, 440px); padding: 36px; background: #202b2d; border: 1px solid #3b5050; border-radius: 18px; }
+.aw-auth-card h1 { margin: 12px 0; font-size: 27px; }
+.aw-auth-card p, .aw-device-panel p { color: #a7baba; line-height: 1.7; }
+.aw-auth-card form, .aw-device-panel form { display: grid; gap: 16px; margin-top: 20px; }
+.aw-auth-card label, .aw-device-panel label { display: grid; gap: 7px; }
+.aw-auth-card input, .aw-device-panel input { width: 100%; }
+.aw-error { color: #e8aaa3 !important; }
+.aw-recovery { position: relative; z-index: 100; padding: 14px 24px; color: #dce9e8; background: #27383a; border-bottom: 1px solid #597172; line-height: 1.6; }
+.aw-recovery p { margin: 5px 0; }
+.aw-recovery details { margin: 8px 0; }
+.aw-recovery summary { cursor: pointer; color: #a9d3d0; }
+.aw-recovery pre { max-height: 260px; overflow: auto; padding: 12px; background: #172123; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.aw-recovery .button-row { margin-top: 10px; }
+.aw-devices { max-width: 1050px; }
+.aw-device-panel { padding: 24px; margin-top: 20px; }
+.aw-device-panel form { max-width: 420px; }
+.aw-device { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid #405052; }
+.aw-device small { display: block; margin-top: 5px; color: #9fb2b1; }
+.aw-device-panel > .secondary { margin-top: 20px; }
+.aw-profile { max-height: 90vh; overflow: auto; }
+.aw-dashboard-intro { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 22px; margin-bottom: 20px; }
+.aw-dashboard-intro div { flex: 1 1 300px; }
+.aw-dashboard-intro h2, .aw-dashboard-intro p { margin: 6px 0; }
+.aw-exam-notice { padding: 18px 22px; margin: 16px 0; }
+.aw-exam-notice p { margin: 6px 0 0; }
+.aw-plan-switch { margin: 16px 0; }
+.account-web .learning-hub .hub-grid { display: block; }
+.account-web .learning-hub .hub-grid > :not(.calendar-card) { display: none; }
+.account-web .learning-hub .calendar-card { max-width: 720px; }
+.account-web .plan-suggestion-banner, .account-web .lc-statistics .lc-title > button { display: none; }
+.account-web .topbar-right { margin-left: auto; }
+@media (max-width: 700px) { .aw-auth-card { padding: 24px; } .aw-recovery { padding: 12px; } .aw-device { align-items: flex-start; flex-direction: column; } }

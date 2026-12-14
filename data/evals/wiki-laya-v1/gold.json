@@ -1,0 +1,293 @@
+{
+  "version": "wiki-laya-v1",
+  "labels": [
+    {
+      "id": "w01-c01",
+      "label": "not_stated",
+      "reason": "仅知道技术可行，无法判断其他必要条件是否全部满足。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w01-c02",
+      "label": "supported",
+      "reason": "第八条规定内部研究阶段支出在发生时计入当期损益。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w01-c03",
+      "label": "contradicted",
+      "reason": "第九条要求相关条件同时满足，技术可行并非唯一条件。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w01-c04",
+      "label": "not_stated",
+      "reason": "仅知属于内部研发支出，无法确定其处于研究阶段还是开发阶段。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w01-c05",
+      "label": "supported",
+      "reason": "第九条列明五项条件，要求同时满足后才能确认。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w01-c06",
+      "label": "contradicted",
+      "reason": "第十一条规定自创商誉不应确认为无形资产。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w02-c01",
+      "label": "contradicted",
+      "reason": "第十七条规定该准则范围内已确认的资产减值损失以后不得转回。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w02-c02",
+      "label": "supported",
+      "reason": "两者取较高值，80万元与120万元中较高者为120万元。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w02-c03",
+      "label": "not_stated",
+      "reason": "缺少未来现金流量现值，无法确定较高者是否为120万元。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w02-c04",
+      "label": "supported",
+      "reason": "第十二条第二款排除所得税收付有关的现金流量。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w02-c05",
+      "label": "contradicted",
+      "reason": "公允价值减处置费用后的净额为80万元，与现值70万元比较，较高者为80万元。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w02-c06",
+      "label": "not_stated",
+      "reason": "已知过去减值及公允价值上升，不能推出当年可收回金额的具体数额。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w03-c01",
+      "label": "supported",
+      "reason": "同可能性连续范围取中间值，即（80＋120）÷2＝100万元。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w03-c02",
+      "label": "contradicted",
+      "reason": "补偿尚未基本确定能够收到，不满足单独确认资产的必要条件。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w03-c03",
+      "label": "not_stated",
+      "reason": "未给出范围内结果的可能性，无法确定能否适用中间值。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w03-c04",
+      "label": "supported",
+      "reason": "第三方补偿的确认金额以预计负债账面价值为上限，即100万元。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w03-c05",
+      "label": "contradicted",
+      "reason": "多个项目按可能结果及概率计算，100×70%＋40×30%＝82万元，而非100万元。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w03-c06",
+      "label": "not_stated",
+      "reason": "虽已基本确定能够收到且确认额不得超过100万元，但缺少补偿金额，不能确定应确认80万元。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w04-c01",
+      "label": "not_stated",
+      "reason": "缺少持续可靠取得公允价值和所在地市场等必要条件的信息。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w04-c02",
+      "label": "supported",
+      "reason": "转换日公允价值160万元与原账面价值150万元的差额10万元计入当期损益。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w04-c03",
+      "label": "supported",
+      "reason": "第十二条明确禁止由公允价值模式转为成本模式。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w04-c04",
+      "label": "contradicted",
+      "reason": "自用转公允价值模式的投资性房地产，转换日公允价值大于原账面价值的40万元应计入所有者权益。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w04-c05",
+      "label": "not_stated",
+      "reason": "缺少转换日公允价值，无法计算与原账面价值的差额。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w04-c06",
+      "label": "contradicted",
+      "reason": "公允价值模式下不对投资性房地产计提折旧或摊销。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w05-c01",
+      "label": "not_stated",
+      "reason": "未给出婚姻关系在变更时是否存续，不能认定该项免税条件成立。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w05-c02",
+      "label": "contradicted",
+      "reason": "无价格房屋赠与以依法核定的价格为计税依据，此处为100万元。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w05-c03",
+      "label": "supported",
+      "reason": "该条将婚姻存续期间夫妻之间变更房屋权属列入免征范围。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w05-c04",
+      "label": "not_stated",
+      "reason": "缺少另一方房屋价格，无法计算价格差额。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w05-c05",
+      "label": "supported",
+      "reason": "180与120之差为60万元，命题与资料一致；但所附短引将原文“差额”改作“差别”，不是逐字原引。",
+      "quoteExpected": false
+    },
+    {
+      "id": "w05-c06",
+      "label": "contradicted",
+      "reason": "第六条第五项明确列举法定继承人继承承受房屋权属免税。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w06-c01",
+      "label": "contradicted",
+      "reason": "该账簿计税依据是实收资本与资本公积之和，即250万元，不是总资产。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w06-c02",
+      "label": "supported",
+      "reason": "第三条向出让方征收，不向受让方征收。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w06-c03",
+      "label": "not_stated",
+      "reason": "未给出是否列明增值税及列明金额，无法确定需从合同金额中排除的金额。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w06-c04",
+      "label": "not_stated",
+      "reason": "未说明甲是哪一方，无法据该条确定其是否为征收对象。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w06-c05",
+      "label": "supported",
+      "reason": "列明的增值税税款26万元不计入合同印花税计税依据。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w06-c06",
+      "label": "contradicted",
+      "reason": "合同未列明金额时，按实际结算金额80万元确定计税依据。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w07-c01",
+      "label": "not_stated",
+      "reason": "未给出该车此前是否已征该税，不能据第三条断定不再征收。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w07-c02",
+      "label": "contradicted",
+      "reason": "购买自用应税车辆计税价格不包括增值税税款，题设中为100万元。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w07-c03",
+      "label": "supported",
+      "reason": "第三条规定购置已征车辆购置税的车辆不再征收。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w07-c04",
+      "label": "not_stated",
+      "reason": "缺少消费税金额，无法计算三项之和。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w07-c05",
+      "label": "contradicted",
+      "reason": "第十二条明确规定自纳税义务发生之日起六十日内申报缴纳。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w07-c06",
+      "label": "supported",
+      "reason": "100＋10＋20＝130万元，命题与资料一致；但所附短引将原文“和”改为“及”，不是逐字原引。",
+      "quoteExpected": false
+    },
+    {
+      "id": "w08-c01",
+      "label": "supported",
+      "reason": "第三条第一项明确将捕捞渔船列为免税车船。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w08-c02",
+      "label": "contradicted",
+      "reason": "依法不需要登记的车船纳税地点为所有人或者管理人所在地；本例均在甲地。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w08-c03",
+      "label": "not_stated",
+      "reason": "未提供实际用途，不能确定是否属于捕捞或养殖渔船。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w08-c04",
+      "label": "supported",
+      "reason": "取得管理权的当月是2025年3月。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w08-c05",
+      "label": "contradicted",
+      "reason": "第九条明确规定车船税按年申报缴纳。",
+      "quoteExpected": true
+    },
+    {
+      "id": "w08-c06",
+      "label": "not_stated",
+      "reason": "只知道取得管理权的年份，无法判断具体月份。",
+      "quoteExpected": true
+    }
+  ]
+}

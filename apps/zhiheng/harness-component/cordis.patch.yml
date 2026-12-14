@@ -1,0 +1,38 @@
+- id: persistent-bash
+  disabled: true
+- id: persistent-pwsh
+  disabled: true
+- id: tool-fs
+  disabled: true
+- id: tool-working-directory
+  disabled: true
+- id: mcp-resources
+  disabled: true
+- id: llm-retry
+  disabled: true
+- id: session-log-deepseek
+  disabled: true
+- id: plugin-package-inventory-deepseek
+  disabled: true
+- id: llm-deepseek
+  config:
+    thinking: disabled
+    reasoningEffort: 'off'
+- id: session-title
+  disabled: true
+- id: compaction-basic
+  disabled: true
+- id: image-offload
+  disabled: true
+- insert:
+    - id: duli-native-tools
+      name: file:///app/duli-native-tools.mjs
+    - id: duli-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: duli
+        transport: streamable-http
+        url: http://127.0.0.1:18432/mcp
+        failOnStartupError: true
+        reconnect:
+          enabled: false

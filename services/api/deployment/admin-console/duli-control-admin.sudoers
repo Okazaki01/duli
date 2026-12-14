@@ -1,0 +1,1 @@
+duli-admin ALL=(root) NOPASSWD: /usr/local/libexec/duli-control-admin-helper snapshot, /usr/local/libexec/duli-control-admin-helper logs api, /usr/local/libexec/duli-control-admin-helper logs edge, /usr/local/libexec/duli-control-admin-helper logs database, /usr/local/libexec/duli-control-admin-helper logs check, /usr/local/libexec/duli-control-admin-helper logs backup

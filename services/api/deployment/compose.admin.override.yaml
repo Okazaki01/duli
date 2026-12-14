@@ -1,0 +1,16 @@
+services:
+  api:
+    group_add:
+      - ${DULI_ADMIN_OPS_GID:?DULI_ADMIN_OPS_GID is required}
+    environment:
+      DULI_WEB_ADMIN: "${DULI_WEB_ADMIN:-0}"
+      DULI_ADMIN_CONTROL_SOCKET: /run/duli-admin-api/control.sock
+      DULI_ADMIN_CONTROL_KEY_FILE: /run/secrets/duli-admin-console.key
+    volumes:
+      - type: bind
+        source: /run/duli-admin-api
+        target: /run/duli-admin-api
+      - type: bind
+        source: /etc/duli-control-admin/api.key
+        target: /run/secrets/duli-admin-console.key
+        read_only: true

@@ -1,0 +1,9 @@
+name: duli-admin-web
+services:
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:18432:8080"]
+    volumes:
+      - ./static.Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./www:/srv:ro

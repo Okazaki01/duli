@@ -1,0 +1,43 @@
+duli-ai.cn {
+    encode zstd gzip
+    @admin_bookmark {
+        method GET HEAD
+        path /admin /admin/*
+    }
+    redir @admin_bookmark https://admin.duli-ai.cn{uri} 308
+    handle /api/website-feedback {
+        request_body {
+            max_size 32KB
+        }
+        reverse_proxy 127.0.0.1:18431 {
+            header_up X-Real-IP {http.request.remote.host}
+        }
+    }
+    handle /api/* {
+        respond 404
+    }
+    handle {
+        reverse_proxy 127.0.0.1:18430
+    }
+}
+www.duli-ai.cn {
+    redir https://duli-ai.cn{uri} 308
+}
+admin.duli-ai.cn {
+    encode zstd gzip
+    route {
+        redir / /admin/ 302
+        redir /admin /admin/ 308
+        @panel_backend path /admin/api/* /admin/knowledge-auth/*
+        handle @panel_backend {
+            uri strip_prefix /admin
+            reverse_proxy 127.0.0.1:19090 {
+                header_up X-Real-IP {http.request.remote.host}
+            }
+        }
+        handle_path /admin/* {
+            reverse_proxy 127.0.0.1:18432
+        }
+        respond 404
+    }
+}

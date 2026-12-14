@@ -1,0 +1,11 @@
+[Unit]
+Description=Run DULI encrypted backup daily
+
+[Timer]
+OnCalendar=*-*-* 03:20:00 Asia/Shanghai
+RandomizedDelaySec=5min
+Persistent=true
+Unit=duli-control-backup.service
+
+[Install]
+WantedBy=timers.target

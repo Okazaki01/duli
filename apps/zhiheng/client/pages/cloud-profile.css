@@ -1,0 +1,9 @@
+.cloud-profile { margin: 20px 0; }
+.cloud-profile .section-title h2 { margin: 0; font-size: 16px; color: var(--text); }
+.cloud-profile-description, .cloud-profile-state, .cloud-profile-preview p { font-size: 12px; line-height: 1.8; color: var(--subtle); }
+.cloud-profile-preview { margin-top: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.cloud-profile-preview h3 { color: var(--text); font-size: 14px; }
+.cloud-profile-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 20px; }
+.cloud-profile-fields div { display: grid; gap: 4px; min-width: 0; }
+.cloud-profile-fields dt { color: var(--subtle); font-size: 11px; }
+.cloud-profile-fields dd { margin: 0; color: var(--text); font-size: 12px; overflow-wrap: anywhere; }

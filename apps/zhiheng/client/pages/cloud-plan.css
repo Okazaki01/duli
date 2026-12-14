@@ -1,0 +1,21 @@
+.cloud-plan { margin: 20px 0; }
+.cloud-plan .section-title h2 { margin: 0; color: var(--text); font-size: 16px; }
+.cloud-plan-description, .cloud-plan-state, .cloud-plan-preview p { color: var(--subtle); font-size: 12px; line-height: 1.8; }
+.cloud-plan-preview { margin-top: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.cloud-plan-preview h3 { color: var(--text); font-size: 14px; }
+.cloud-plan-preview .cloud-plan-impact { color: var(--amber); }
+.cloud-plan-filters { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 12px 0; }
+.cloud-plan-filters button[aria-pressed="true"] { color: var(--text); text-decoration: underline; text-underline-offset: 5px; }
+.cloud-plan-tasks { display: grid; gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
+.cloud-plan-tasks > li { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.cloud-plan-task-details { min-width: min(100%, 210px); flex: 1; overflow-wrap: anywhere; }
+.cloud-plan-task-details strong { display: block; color: var(--text); font-size: 12px; }
+.cloud-plan-task-details p { margin: 4px 0; }
+.cloud-plan-task-details details { color: var(--subtle); font-size: 11px; }
+.cloud-plan-task-details summary { cursor: pointer; }
+.cloud-plan-task-details code { display: block; overflow-wrap: anywhere; }
+.cloud-plan-task-label { display: block; margin-bottom: 5px; color: var(--accent); font-size: 11px; }
+.cloud-plan-empty { margin: 12px 0; }
+.cloud-plan-pager { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; color: var(--subtle); font-size: 12px; }
+.cloud-plan-pager label { display: flex; align-items: center; gap: 6px; margin: 0; }
+.cloud-plan-pager input { width: 64px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); text-align: center; }

@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';import {Readable} from 'node:stream';import {inspectOffice} from '../packages/asset-inspection/src/office.ts';
+
+for(const [ext,reason,allowed] of [['docx','none',true],['pptx','none',true],['xlsx','none',true],['docx','external',false],['docx','traversal',false],['docx','bomb',false],['xlsx','formula',false]]){
+ const p=spawnSync('python',['tests/fixtures/p12-office-synthetic.py',ext,reason]);assert.equal(p.status,0);const result=await inspectOffice('fixture.'+ext,'uninspected-container',p.stdout.length,async()=>Readable.from([p.stdout]));assert.equal(result.accepted,allowed,ext+'/'+reason);if(allowed)assert.match(result.text,/DULI synthetic preview/);console.log('PASS',ext,reason,allowed?'isolated extract':'quarantine')}

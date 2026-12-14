@@ -1,0 +1,28 @@
+kb.duli-ai.cn {
+	encode zstd gzip
+	route {
+		@password path /api/v1/auth/login /api/v1/auth/register /api/v1/auth/register-by-invite /api/v1/auth/auto-setup /api/v1/auth/change-password
+		respond @password 404
+		# v0.9.0 also opens the login view through Vue Router, without requesting /login.
+		handle /assets/Login-a5Q2IWIm.js {
+			header Content-Type application/javascript
+			header Cache-Control no-store
+			respond `export default {created(){window.location.replace("/duli-sign-in")},render(){return null}}`
+		}
+		@signin path /login /register /join /join/* /duli-sign-in
+		handle @signin {
+			header Content-Type "text/html; charset=utf-8"
+			header Cache-Control no-store
+			respond `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>独砺 · 公共库管理</title><style>body{margin:0;background:#151a1d;color:#e3e9e8;font:16px/1.7 system-ui;display:grid;min-height:100vh;place-items:center}main{padding:2rem;max-width:28em}h1{font-size:1.6rem}a{display:inline-block;background:#9ccac4;color:#102121;padding:.45rem 1rem;border-radius:.45rem;text-decoration:none}p{color:#b7c7c6}</style><main><h1>平台公共库管理</h1><p>请使用独砺管理员账号登录。普通用户可在独砺内打开「知识库系统」。还没有账号？请回到独砺软件注册。</p><a href="/api/v1/auth/oidc/start">使用独砺账号登录</a></main></html>`
+		}
+		handle /api/* {
+			reverse_proxy 127.0.0.1:19092
+		}
+		handle /mcp/* {
+			reverse_proxy 127.0.0.1:19092
+		}
+		handle {
+			reverse_proxy 127.0.0.1:19091
+		}
+	}
+}

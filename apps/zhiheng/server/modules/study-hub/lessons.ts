@@ -1,0 +1,108 @@
+import type { StudyLesson } from "../../../shared/hub-contracts.js";
+
+const source = {
+  syllabusYear: 2026,
+  sourceLabel: "项目自编基础示例 · 未经 CPA 专业审核",
+  sourceUrl: "https://www.cicpa.org.cn/xxfb/tzgg/202603/W020260304555799366109.pdf",
+  sourceLocator: "官方大纲链接仅作科目结构参考；本卡是自编示例，并非大纲原文。",
+};
+
+// These cards are independent teaching examples; they are not official syllabus text.
+export const lessons: StudyLesson[] = [
+  {
+    ...source, id: "lesson-acc-01", subject: "accounting", title: "认识会计等式", chapter: "基础认知 · 会计等式", minutes: 20,
+    summary: "会计等式用一个平衡关系描述资产与资金来源。先理解每个量代表什么，再判断信息是否足以计算。",
+    points: ["资产是题设中企业拥有或控制的资源。", "负债和所有者权益是等式右侧的两个组成部分。", "移项计算前先统一金额单位，并核对等式两侧。"],
+    example: "自编基础示例：假设资产 235 万元、负债 75 万元，依据题设等式可得权益 160 万元；检验：75 + 160 = 235。",
+    pitfall: "不要把负债和权益当成同一项目，也不要把不同单位的数字直接相减。",
+    formula: "资产 = 负债 + 所有者权益", questionIds: ["acc-01-v1"], relatedIds: ["lesson-acc-02"],
+  },
+  {
+    ...source, id: "lesson-acc-02", subject: "accounting", title: "从收入与成本理解毛利", chapter: "基础认知 · 简单利润计算", minutes: 18,
+    summary: "在仅给出销售收入和对应销售成本的简化情境中，可以先计算毛利；它与进一步扣除费用后的结果不是同一个概念。",
+    points: ["先确认收入和成本针对相同销售范围。", "按题设定义用收入减去对应成本。", "缺少其他信息时，不推算题目没有给出的指标。"],
+    example: "自编基础示例：某批商品收入 88 万元，对应成本 53 万元，按收入减成本得到 35 万元。",
+    pitfall: "不要把只考虑收入和成本的结果直接说成最终净利润。",
+    formula: "题设毛利 = 对应销售收入 − 对应销售成本", questionIds: ["acc-02-v1"], relatedIds: ["lesson-acc-01"],
+  },
+  {
+    ...source, id: "lesson-aud-01", subject: "audit", title: "让结论有证据支撑", chapter: "基础认知 · 证据意识", minutes: 18,
+    summary: "判断一个陈述时，把需要证明的内容与已经取得的资料对应起来，识别其中尚未核实的部分。",
+    points: ["先把待核实的陈述说清楚。", "分别记录已取得的资料及其能支持的内容。", "资料不足时保留不确定性，按照具体任务要求继续核实。"],
+    example: "自编基础示例：要核对一项库存记录，可将记录数量与可核实的出入库资料逐项对照；资料无法对应的部分需要进一步了解。",
+    pitfall: "不要因为一份资料看起来合理，就假定它能证明所有相关陈述。",
+    questionIds: ["aud-01-v1"], relatedIds: ["lesson-aud-02"],
+  },
+  {
+    ...source, id: "lesson-aud-02", subject: "audit", title: "结论与检查范围", chapter: "基础认知 · 范围表达", minutes: 18,
+    summary: "描述检查结果时，应同时说明检查了什么和没有检查什么，避免把有限观察扩大为无条件结论。",
+    points: ["区分检查对象总体与实际检查范围。", "记录观察到的具体结果。", "对未检查部分作推断需要额外的方法与条件。"],
+    example: "自编基础示例：六张清单中核对了三张，三张均与对应记录一致；此观察直接描述的是已核对的范围。",
+    pitfall: "部分观察无异常，不自动证明所有未观察对象均无异常。",
+    questionIds: ["aud-02-v1"], relatedIds: ["lesson-aud-01"],
+  },
+  {
+    ...source, id: "lesson-fin-01", subject: "finance", title: "理解单位边际贡献", chapter: "基础认知 · 本量利", minutes: 22,
+    summary: "在题目给定的简化模型下，先计算每单位销售额扣除单位变动成本后的余额，再结合固定成本理解盈亏平衡。",
+    points: ["区分单位金额与总金额。", "单位边际贡献为正时，才能在此简化模型中用固定成本除以它。", "结果的适用性依赖题设假设，现实情境可能有更多条件。"],
+    example: "自编基础示例：每件售价 80 元、单位变动成本 30 元，单位边际贡献为 50 元；若固定成本为 3,500 元，按简化模型计算为 70 件。",
+    pitfall: "不要把单位变动成本直接当成单位边际贡献，也不要忽略模型的假设。",
+    formula: "单位边际贡献 = 售价 − 单位变动成本；简化盈亏平衡量 = 固定成本 ÷ 单位边际贡献", questionIds: ["fin-01-v1"], relatedIds: ["lesson-fin-02"],
+  },
+  {
+    ...source, id: "lesson-fin-02", subject: "finance", title: "单期现值的直觉", chapter: "基础认知 · 资金时间价值", minutes: 20,
+    summary: "单期折现将未来某一时点的金额，按题设折现率换算为当前的等值金额。",
+    points: ["先确认现金流发生在一个期间之后。", "折现率应使用题设条件，不自行猜测。", "该简单计算不自动包含其他期间、税费或风险调整。"],
+    example: "自编基础示例：假设一年后的金额为 1,260 元，题设折现率为 5%，单期现值为 1,260 ÷ 1.05 = 1,200 元。",
+    pitfall: "折现时按题设除以增长因子，不要将未来金额再乘以该因子。",
+    formula: "单期现值 = 一期后金额 ÷ (1 + 题设折现率)", questionIds: ["fin-02-v1"], relatedIds: ["lesson-fin-01"],
+  },
+  {
+    ...source, id: "lesson-str-01", subject: "strategy", title: "区分分析对象与环境", chapter: "基础认知 · 情境分类", minutes: 18,
+    summary: "做情境分析时先确定观察对象，再根据题设定义区分对象自身条件和外部环境变化。",
+    points: ["明确题目分析的是哪个组织或项目。", "结合题目给出的分类定义，而非只凭词语印象。", "同一事实的分析角度变化时，分类也可能需要重新判断。"],
+    example: "自编基础示例：以一家咖啡店为分析对象，店内设备状态可作为自身条件；附近交通线路调整可作为外部环境变化。",
+    pitfall: "不要脱离指定的分析对象，直接把一类因素固定为内部或外部。",
+    questionIds: ["str-01-v1"], relatedIds: ["lesson-str-02"],
+  },
+  {
+    ...source, id: "lesson-str-02", subject: "strategy", title: "用简化模型比较风险", chapter: "基础认知 · 风险评估", minutes: 20,
+    summary: "练习比较风险时，可以在题设允许的简化模型中同时考虑发生可能性和潜在影响。",
+    points: ["先确认比较对象、数值单位与模型定义。", "按题设将每种情境的可能性与影响相乘。", "计算结果只是该简化模型下的比较，不替代完整风险判断。"],
+    example: "自编基础示例：假设事件甲发生概率 40%、损失 55 万元，按题设模型得到 22 万元的比较值；仍需结合其他因素分析。",
+    pitfall: "不能只看损失大小或只看概率，也不能把简化结果当作所有情境下的唯一决策依据。",
+    formula: "题设比较值 = 发生概率 × 潜在损失", questionIds: ["str-02-v1"], relatedIds: ["lesson-str-01"],
+  },
+  {
+    ...source, id: "lesson-law-01", subject: "law", title: "确认规则的适用范围", chapter: "基础认知 · 规则检索", minutes: 18,
+    summary: "面对不同版本的资料，先识别问题要求的时间和适用范围，再核对资料来源与具体条件。",
+    points: ["先明确问题涉及的时间和对象。", "记录所用资料的版本、来源及其适用范围。", "具体法律问题应查证有效且适用的权威资料。"],
+    example: "自编基础示例：一份内部手册分别提供旧流程和新流程；处理某项流程练习时，先看练习指定的版本和对象，再选择对应资料。",
+    pitfall: "资料更新较新不等于一定适用于任何时间和对象。",
+    questionIds: ["law-01-v1"], relatedIds: ["lesson-law-02"],
+  },
+  {
+    ...source, id: "lesson-law-02", subject: "law", title: "逐项检查必要条件", chapter: "基础认知 · 条件分析", minutes: 18,
+    summary: "当题设要求多个条件同时成立时，应逐项列出已满足、未满足和尚未核实的条件。",
+    points: ["将复合条件拆解为可以分别核对的条目。", "区分尚未核实与已经证实不满足。", "仅在全部必要条件均得到支持后，才按题设推导结论。"],
+    example: "自编基础示例：虚构活动要求报名表和预约凭证齐全；已有报名表、凭证状态未知时，应继续核对凭证状态。",
+    pitfall: "不要把一个条件成立，误认为所有条件均已成立。",
+    questionIds: ["law-02-v1"], relatedIds: ["lesson-law-01"],
+  },
+  {
+    ...source, id: "lesson-tax-01", subject: "tax", title: "按题设做比例计算", chapter: "基础认知 · 比例运算", minutes: 18,
+    summary: "比例计算要先确认基数与题目指定的比例，再根据题设运算；示例不提供现实税率。",
+    points: ["标明题设基数及其单位。", "比例未知时应保留变量或补齐信息，不自行设定。", "题设数字只能用于该虚构示例，现实问题需要核验适用规则。"],
+    example: "自编基础示例：虚构情境给出基数 B 和系数 k，可将结果写为 B × k；若 k 未给出，先保留表达式。",
+    pitfall: "不要把其他练习中的假设比例用于真实纳税情境。",
+    formula: "题设结果 = 给定基数 × 题设系数", questionIds: ["tax-01-v1"], relatedIds: ["lesson-tax-02"],
+  },
+  {
+    ...source, id: "lesson-tax-02", subject: "tax", title: "识别计算前的缺失信息", chapter: "基础认知 · 信息完整性", minutes: 18,
+    summary: "税务问题可能依赖多项事实与适用规则；已知金额不代表其他必要条件也已确定。",
+    points: ["先列出题设明确要求的信息。", "标记已知项和待补充项。", "涉及现实业务时查证适用期间、事实及权威规则。"],
+    example: "自编基础示例：某练习需要事项类别、所属期间和计算基础；目前只知道期间，应先补充另外两项再继续分析。",
+    pitfall: "不要用缺失的信息自行补出一个看似完整的计算结果。",
+    questionIds: ["tax-02-v1"], relatedIds: ["lesson-tax-01"],
+  },
+];

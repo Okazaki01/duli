@@ -1,0 +1,19 @@
+services:
+  duli-rag:
+    image: duli-internal-rag:1.0.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    user: "${DULI_RAG_UID:?set DULI_RAG_UID}:${DULI_RAG_GID:?set DULI_RAG_GID}"
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 48
+    cpus: 0.50
+    mem_limit: 192m
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: ${DULI_RAG_SOCKET_DIR:?set DULI_RAG_SOCKET_DIR}
+        target: /run/duli-rag

@@ -1,0 +1,108 @@
+appId: cn.zhiheng.cpa
+productName: 独砺
+copyright: Copyright 2026 独砺
+asar: true
+npmRebuild: false
+electronVersion: 45.2.1
+afterPack: ./desktop/verify-package.cjs
+directories:
+  output: ../../软件本体（成品）/独砺-0.71.2-DSH工作台
+  buildResources: desktop/assets
+files:
+  - from: .desktop
+    to: .
+    filter: [main.cjs, pdf.worker.mjs]
+  - from: dist
+    to: dist
+  - from: desktop/assets
+    to: assets
+  - package.json
+  - '!node_modules/**'
+extraMetadata:
+  main: main.cjs
+  type: commonjs
+  dependencies: {}
+extraResources:
+  - from: ../../services/knowledge/private-runtime
+    to: private-runtime
+    filter: [launch.mjs]
+  - from: .desktop/private-knowledge/weknora-lite-0.9.0
+    to: private-runtime/weknora-lite-0.9.0
+  - from: .desktop/private-knowledge/bge-m3
+    to: bge-m3
+  - from: .desktop/dli
+    to: dli
+    filter: [dli.exe]
+  - from: desktop
+    to: wiki
+    filter: [wiki-laya.py, wiki-laya-setup.ps1]
+  - from: desktop
+    to: classroom
+    filter: [classroom-engine.py, classroom-engine-manifest.json, classroom-setup.ps1]
+  - from: .desktop/program-update
+    to: program-update
+    filter: [Duli.ProgramUpdate.exe]
+  - from: code-component
+    to: code-component
+    filter: [Dockerfile, .dockerignore, package.json, package-lock.json, load.mjs, compile.mjs, validate.mjs, README.md]
+  - from: .desktop/code-host
+    to: code-host
+    filter: [supervisor.cjs]
+  - from: .desktop/writeback-helper
+    to: writeback-helper
+    filter: [Duli.Writeback.exe, manifest.json]
+  - from: native/Writeback/runtime-notices
+    to: writeback-helper
+    filter: [LICENSE.TXT, THIRD-PARTY-NOTICES.TXT]
+  - from: .desktop/developer-bridge
+    to: developer-bridge
+    filter: [client.cjs]
+  - from: harness-component
+    to: harness-component
+    filter: [Dockerfile, package.json, package-lock.json, runner.mjs, cordis.patch.yml, duli-native-tools.mjs, bind-mcp-call-id.mjs, README.md]
+  - from: .desktop/harness-host
+    to: harness-host
+    filter: [supervisor.cjs]
+  - from: .desktop/embedding-runtime
+    to: embedding-runtime
+    filter: [package.json]
+  - from: .desktop/embedding-runtime/node_modules/onnxruntime-node
+    to: embedding-runtime/node_modules/onnxruntime-node
+    filter: ["**/*"]
+  - from: .desktop/embedding-runtime/node_modules/onnxruntime-common
+    to: embedding-runtime/node_modules/onnxruntime-common
+    filter: ["**/*"]
+  - from: ../../assets/models/bge-small-zh-v1.5
+    to: embedding-model
+  - from: .desktop/scheduler-security
+    to: scheduler-security
+    filter: ["worker.mjs", "windows-process.exe", "windows-process.ps1"]
+  - from: .desktop/protected-runtime
+    to: protected-runtime
+    filter: ["*.exe", "*.dll", "*.runtimeconfig.json", "*.deps.json"]
+  - from: ../../packages/scheduler/windows-file-gate.ps1
+    to: scheduler-security/windows-file-gate.ps1
+  - from: THIRD_PARTY_NOTICES.txt
+    to: THIRD_PARTY_NOTICES.txt
+win:
+  signExecutable: false
+  icon: desktop/assets/duli-six.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  installerIcon: desktop/assets/duli-six.ico
+  uninstallerIcon: desktop/assets/duli-six.ico
+  artifactName: Duli-${version}-Setup.${ext}
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  deleteAppDataOnUninstall: false
+  installerLanguages: [zh_CN, en_US]
+portable:
+  artifactName: Duli-${version}-Portable.${ext}

@@ -1,0 +1,630 @@
+/* Module surfaces share the workbench palette while keeping each task distinct. */
+.app-shell .learning-core {
+  --lc-line: #344455;
+  --lc-muted: #a6b6c1;
+  --lc-accent: #a8c9c4;
+  color: #e1e9ec;
+}
+
+.app-shell .learning-core .lc-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #455f68;
+  border-radius: 14px;
+  background:
+    linear-gradient(100deg, transparent 62%, #a5c4b607 62%, transparent 85%),
+    radial-gradient(ellipse at 88% 5%, #9a76562e, transparent 39%),
+    radial-gradient(ellipse at 64% 110%, #4b7d7c38, transparent 54%),
+    linear-gradient(115deg, #1b2a35, #15212a 72%, #18272d);
+  box-shadow: inset 0 1px #d0e4dc12, 0 14px 35px #050c1260;
+}
+
+.app-shell .learning-core .lc-hero .eyebrow {
+  color: #c8a77f;
+}
+
+.app-shell .learning-core .lc-hero h1 {
+  color: #eef2ee;
+  letter-spacing: .03em;
+}
+
+.app-shell .learning-core .lc-hero p {
+  max-width: 720px;
+  color: #bdc9cd;
+}
+
+.app-shell .learning-core .lc-hero-mark {
+  color: #b9d5ca;
+  border-left-color: #bd9b7455;
+}
+
+.app-shell .learning-core .lc-hero-mark svg {
+  filter: drop-shadow(0 0 13px #8fc7bb60);
+}
+
+.app-shell .learning-core .lc-step-guide {
+  border: 1px solid #354552;
+  border-left: 3px solid #a37d5c;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #25323b, #18232d);
+  color: #aebfc6;
+}
+
+.app-shell .learning-core .lc-step-guide strong {
+  color: #e1c4a0;
+}
+
+.app-shell .learning-core .lc-step-guide i {
+  color: #789f9a;
+}
+
+.app-shell .learning-core .lc-nav-row {
+  padding: 4px 0 10px;
+  border-bottom: 1px solid #33424e;
+}
+
+.app-shell .learning-core .lc-tabs,
+.app-shell .learning-core .lc-segment {
+  gap: 4px;
+}
+
+.app-shell .learning-core :is(.lc-tabs, .lc-segment) button {
+  border-color: transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #9aadb9;
+}
+
+.app-shell .learning-core :is(.lc-tabs, .lc-segment) button:hover:not(:disabled) {
+  background: #253540;
+  color: #e3ece9;
+}
+
+.app-shell .learning-core .lc-tabs button[aria-selected="true"],
+.app-shell .learning-core .lc-segment button.selected {
+  border-color: #55746e;
+  background: linear-gradient(135deg, #2b4749, #22353d);
+  color: #e5f0eb;
+  box-shadow: inset 0 -2px #a5c8b5;
+}
+
+.app-shell .learning-core :is(.lc-panel, .lc-list, .lc-book-content) {
+  border-color: #354653;
+  background: linear-gradient(145deg, #1b2934, #151f29 78%);
+  box-shadow: inset 0 1px #b7d1d00b, 0 12px 30px #050b1140;
+}
+
+.app-shell .learning-core :is(.lc-source-banner, .lc-material, .lc-reference) {
+  border-color: #856d55;
+  border-left: 3px solid #c49a70;
+  background: linear-gradient(105deg, #3a332d, #222a2c 70%, #1b2730);
+}
+
+.app-shell .learning-core :is(.lc-source-banner h2, .lc-material strong, .lc-reference strong) {
+  color: #e8d5ba;
+}
+
+.app-shell .learning-core :is(.lc-question-list, .lc-chapter-list, .lc-history-list, .lc-exam-results) button {
+  border-color: #344550;
+  background: #192631;
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.app-shell .learning-core :is(.lc-question-list, .lc-chapter-list, .lc-history-list, .lc-exam-results) button:hover:not(:disabled) {
+  border-color: #607d7b;
+  background: #233740;
+}
+
+.app-shell .learning-core :is(.lc-question-list, .lc-chapter-list, .lc-history-list, .lc-exam-results) button.selected {
+  border-color: #85aaa2;
+  background: linear-gradient(100deg, #2d4a49, #22343d);
+  box-shadow: inset 3px 0 #bbd5c4;
+}
+
+.app-shell .learning-core .lc-book-content {
+  border-top: 3px solid #ac8969;
+}
+
+.app-shell .learning-core .lc-book-content :is(p, li) {
+  color: #cad6d8;
+  line-height: 1.9;
+}
+
+.app-shell .learning-core .lc-part,
+.app-shell .learning-core .lc-unit-options {
+  border-color: #405563;
+  background: #111e28a6;
+}
+
+.app-shell .learning-core .lc-options label {
+  border-color: #394b59;
+  background: #1a2933;
+}
+
+.app-shell .learning-core .lc-options label:has(input:checked) {
+  border-color: #8ebcb0;
+  background: #2a4847;
+  box-shadow: inset 3px 0 #b6d6c7;
+}
+
+.app-shell .learning-core :is(.lc-plan-items article, .lc-task-list article) {
+  border-color: #394b55;
+  background: linear-gradient(100deg, #25333c, #192630);
+}
+
+.app-shell .learning-core .lc-metrics > div {
+  border-color: #41525b;
+  background: linear-gradient(145deg, #253640, #1a2932);
+  box-shadow: inset 0 2px #afc7b438;
+}
+
+.app-shell .learning-core .lc-metrics > div:nth-child(2n) {
+  box-shadow: inset 0 2px #caa27b58;
+}
+
+.app-shell .learning-core .lc-score {
+  border-color: #8e795f;
+  background: linear-gradient(145deg, #40372f, #28343a);
+}
+
+.app-shell .learning-core .lc-pdf {
+  border-color: #465b66;
+  background: #101922;
+}
+
+/* Workflow keeps its canvas and node geometry; color distinguishes editing layers. */
+.app-shell .flows-center {
+  color: #dfe9e9;
+}
+
+.app-shell .flows-center .flows-eyebrow {
+  color: #cba47a;
+}
+
+.app-shell .flows-center .flows-heading h1 {
+  color: #ecf1ee;
+  letter-spacing: .035em;
+}
+
+.app-shell .flows-center .flows-layout {
+  border-color: #435767;
+  border-radius: 12px;
+  background: #111b26;
+  box-shadow: 0 20px 50px #030a1166, inset 0 1px #c2d8d617;
+}
+
+.app-shell .flows-center .flows-layout.immersive {
+  border-radius: 0;
+}
+
+.app-shell .flows-center .flows-library {
+  border-color: #354958;
+  background: linear-gradient(180deg, #1d2b37, #17232d);
+}
+
+.app-shell .flows-center .flows-main {
+  background: #17232e;
+}
+
+.app-shell .flows-center .flows-inspector {
+  border-color: #3a4e5b;
+  background: linear-gradient(180deg, #202f3a, #192630);
+}
+
+.app-shell .flows-center :is(.flows-side-head, .flows-inspector-title) {
+  color: #e1e9e7;
+}
+
+.app-shell .flows-center :is(.flows-side-section, .flows-detail-block) {
+  border-color: #3a4d59;
+}
+
+.app-shell .flows-center .flows-list-item {
+  border-color: #354955;
+  background: #202f39;
+}
+
+.app-shell .flows-center .flows-list-item:hover:not(:disabled) {
+  border-color: #6c9290;
+  background: #2b4047;
+}
+
+.app-shell .flows-center .flows-list-item.selected {
+  border-color: #90b8aa;
+  background: #2a4646;
+  box-shadow: inset 3px 0 #b0d0ba;
+}
+
+.app-shell .flows-center .flows-tabs {
+  border-color: #3a505a;
+  background: #14232e;
+}
+
+.app-shell .flows-center .flows-tabs button.active {
+  background: #345451;
+  color: #ecf4ef;
+  box-shadow: inset 0 -2px #b1cfbe;
+}
+
+.app-shell .flows-center .flows-canvas {
+  border-color: #40515d;
+  background-color: #111d27;
+  background-image:
+    radial-gradient(circle, #4a6068 1px, transparent 1.2px),
+    radial-gradient(ellipse at 52% 46%, #243c4355, transparent 66%);
+  background-size: 18px 18px, 100% 100%;
+}
+
+.app-shell .flows-center .flows-node {
+  border-color: #66807d;
+  background: linear-gradient(145deg, #273e46, #1d303a);
+  box-shadow: 0 8px 20px #020a0f99, inset 0 1px #c0d9d11f;
+}
+
+.app-shell .flows-center .flows-node.selected {
+  border-color: #c4d9ca;
+  box-shadow: 0 0 0 2px #9bc9b437, 0 12px 28px #030b1199;
+}
+
+.app-shell .flows-center .flows-node-top {
+  background: linear-gradient(90deg, #40625d, #304c4c);
+  color: #d5eee0;
+}
+
+.app-shell .flows-center .flows-node.human .flows-node-top {
+  background: linear-gradient(90deg, #755842, #51423a);
+  color: #f2ddc5;
+}
+
+.app-shell .flows-center .flows-canvas-tools,
+.app-shell .flows-center .flows-canvas-menu {
+  border-color: #50636b;
+  background: #202e37;
+  box-shadow: 0 10px 25px #03080e80;
+}
+
+.app-shell .flows-center :is(.flows-button, .flows-icon-button, .flows-add-flow) {
+  border-color: #4a606a;
+  background: #273a44;
+  color: #d5e3e1;
+}
+
+.app-shell .flows-center .flows-primary {
+  border-color: #b0cdbd;
+  background: linear-gradient(120deg, #b0d0c0, #83ada5);
+  color: #132727;
+}
+
+/* The console has its own work surface, with conversation and trace kept separate. */
+.app-shell .harness-console {
+  --hc-bg: #111a23;
+  --hc-panel: #182632;
+  --hc-raised: #253743;
+  --hc-border: #364a57;
+  --hc-text: #e3ecea;
+  --hc-subtle: #a4b8bd;
+  background: var(--hc-bg);
+  color: var(--hc-text);
+}
+
+.app-shell .harness-console .hc-sidebar {
+  border-color: #354a56;
+  background: linear-gradient(180deg, #1c2b37, #17232d 65%, #141f29);
+}
+
+.app-shell .harness-console .hc-brand-mark {
+  border-color: #a88662;
+  background: linear-gradient(145deg, #5c5947, #334f50);
+  color: #f0e4cc;
+  box-shadow: inset 0 1px #e8d8b930, 0 0 20px #b49b7720;
+}
+
+.app-shell .harness-console .hc-new-chat {
+  border-color: #64847c;
+  background: linear-gradient(120deg, #365650, #294247);
+  color: #e2f0e8;
+}
+
+.app-shell .harness-console .hc-new-chat:hover:not(:disabled) {
+  background: #456963;
+}
+
+.app-shell .harness-console .hc-chat-link.active {
+  background: #304c4c;
+  box-shadow: inset 2px 0 #a8cbbb;
+}
+
+.app-shell .harness-console .hc-main {
+  background: radial-gradient(ellipse at 65% 0, #2840473d, transparent 48%), #111a23;
+}
+
+.app-shell .harness-console .hc-top {
+  border-color: #344653;
+  background: #182631;
+}
+
+.app-shell .harness-console .hc-view-tabs {
+  border-color: #354954;
+  background: #1a2933;
+}
+
+.app-shell .harness-console .hc-view-tabs button[aria-selected="true"] {
+  color: #e6f1e9;
+}
+
+.app-shell .harness-console .hc-view-tabs button[aria-selected="true"]::after {
+  background: #d5a478;
+}
+
+.app-shell .harness-console .hc-user-bubble {
+  border-color: #56736f;
+  background: linear-gradient(130deg, #34524f, #263e43);
+  box-shadow: 0 7px 20px #030b1040;
+}
+
+.app-shell .harness-console .hc-bot-icon {
+  border: 1px solid #9c7e60;
+  background: #544a3a;
+  color: #f0d9b7;
+}
+
+.app-shell .harness-console .hc-activity {
+  border-color: #3b4d56;
+  background: linear-gradient(100deg, #1d2b35, #19252f);
+}
+
+.app-shell .harness-console .hc-activity summary:hover {
+  background: #283c44;
+}
+
+.app-shell .harness-console .hc-tool-part pre {
+  border-color: #354955;
+  background: #111d26;
+}
+
+.app-shell .harness-console .hc-composer {
+  border-color: #536b70;
+  background: linear-gradient(145deg, #233640, #1b2b36);
+  box-shadow: inset 0 1px #b6d7cf12, 0 14px 35px #02091070;
+}
+
+.app-shell .harness-console .hc-composer:focus-within {
+  border-color: #a1c2b4;
+  box-shadow: 0 0 0 2px #8ab7aa25, 0 14px 35px #02091070;
+}
+
+.app-shell .harness-console .hc-send {
+  background: #accbbb;
+  color: #122829;
+}
+
+.app-shell .harness-console .trace-panel {
+  background: #151f29;
+}
+
+.app-shell .harness-console :is(.trace-toolbar, .trace-group, .trace-list-caption) {
+  border-color: #3b4d59;
+  background: #1e2e38;
+}
+
+.app-shell .harness-console .trace-row {
+  border-bottom-color: #30414e;
+}
+
+.app-shell .harness-console .trace-row:hover {
+  background: #263b42;
+}
+
+.app-shell .harness-console .trace-row.is-selected {
+  border-left-color: #d5a478;
+  background: #304a4b;
+}
+
+.app-shell .harness-console .trace-row.is-error {
+  border-left-color: #d87f79;
+}
+
+.app-shell .harness-console .trace-inspector {
+  border-color: #52636a;
+  background: #21313b;
+}
+
+.app-shell .harness-console .trace-detail-tabs button[aria-selected="true"]::after {
+  background: #d5a478;
+}
+
+.app-shell .harness-console .trace-content {
+  border-color: #435763;
+  background: #14212b;
+}
+
+/* Tutor, governance and utilities use warmer callouts and quieter detail surfaces. */
+.app-shell .at-workspace .at-banner,
+.app-shell .governance-center .gc-intro,
+.app-shell .developer-bridge .db-hero,
+.app-shell .local-tools .lt-intro,
+.app-shell .learning-bridge .lb-hero {
+  border-color: #526a6c;
+  background:
+    radial-gradient(ellipse at 90% 0, #8e71513b, transparent 45%),
+    linear-gradient(115deg, #263e46, #1a2b34 72%, #1d2a32);
+  box-shadow: inset 0 1px #c0dfd018, 0 12px 30px #050d1350;
+}
+
+.app-shell .at-workspace :is(.at-panel, .at-result, .at-history),
+.app-shell .governance-center .gc-panel,
+.app-shell .developer-bridge .db-panel,
+.app-shell .local-tools .lt-panel,
+.app-shell .learning-bridge .lb-card {
+  border-color: #394d59;
+  background: linear-gradient(145deg, #1d2d38, #17232d 78%);
+  box-shadow: inset 0 1px #c2d6d00d, 0 12px 26px #060e1442;
+}
+
+.app-shell .at-workspace .at-modes button,
+.app-shell .at-workspace .at-history-list button {
+  border-color: #405560;
+  background: #1b2c37;
+}
+
+.app-shell .at-workspace .at-modes button.selected {
+  border-color: #8db6aa;
+  background: linear-gradient(110deg, #355550, #263c43);
+  box-shadow: inset 0 -2px #aacbbb;
+}
+
+.app-shell .at-workspace :is(.at-evidence-list article, .at-sources article, .at-preview-meta, .at-plan-items article),
+.app-shell .learning-bridge :is(.lb-source, .lb-preview, .lb-target, .lb-section) {
+  border-color: #41555e;
+  background: #1a2933;
+}
+
+.app-shell .at-workspace .at-citation {
+  border-left-color: #c7a37f;
+  background: #30312f;
+}
+
+.app-shell .governance-center .gc-intro-icon,
+.app-shell .developer-bridge :is(.db-hero-icon, .db-side-icon),
+.app-shell .local-tools .lt-intro-icon {
+  border-color: #718f83;
+  background: #344f4d;
+  color: #d8e9dd;
+}
+
+.app-shell .governance-center :is(.gc-stats > div, .gc-links button, .gc-details, .gc-probe),
+.app-shell .developer-bridge :is(.db-option, .db-preview, .db-connection, .db-history-item),
+.app-shell .local-tools :is(.lt-scope, .lt-history-item, .lt-preview) {
+  border-color: #3d5260;
+  background: #192a35;
+}
+
+.app-shell .governance-center .gc-stats > div {
+  box-shadow: inset 0 2px #b8cfc044;
+}
+
+.app-shell .governance-center .gc-stats > div:nth-child(even) {
+  box-shadow: inset 0 2px #c6a17a66;
+}
+
+.app-shell .governance-center .gc-primary,
+.app-shell .learning-bridge button.lb-primary {
+  border-color: #aecbbf;
+  background: linear-gradient(120deg, #b4d2c1, #85ada5);
+  color: #152b2b;
+}
+
+.app-shell .account-connection,
+.app-shell :is(.account-status, .account-intro, .account-summary, .provider-card) {
+  border-color: #435762;
+  background: linear-gradient(135deg, #21343d, #192630 76%);
+  box-shadow: inset 0 1px #c2d6d00d, 0 12px 26px #060e1442;
+}
+
+.app-shell .account-connection {
+  border-left: 3px solid #b49370;
+}
+
+.app-shell :is(.account-status-icon, .provider-icon) {
+  border: 1px solid #698c82;
+  background: #344e4b;
+  color: #d3e7db;
+}
+
+.app-shell .account-tabs button.selected {
+  border-color: #86aea0;
+  background: #304e4a;
+  color: #e4efe8;
+  box-shadow: inset 0 -2px #bad4c1;
+}
+
+.app-shell .at-provider-form .at-fieldset {
+  border-color: #445a65;
+  background: #15242e80;
+}
+
+.app-shell .at-provider-form .at-fieldset legend {
+  color: #dabd9b;
+}
+
+.app-shell .ac :is(.ac-intake, .ac-detail, article) {
+  border-color: #3d5260;
+  background: linear-gradient(145deg, #1d2f3a, #182630);
+  box-shadow: inset 0 1px #c2d6d00d;
+}
+
+.app-shell .ac button.sel {
+  border-color: #8fb6a9;
+  background: #304d49;
+  color: #e2f0e7;
+}
+
+.app-shell .ac .ac-drop {
+  border-color: #7c9c8e;
+  background: #1e3436;
+}
+
+.app-shell .workforce-center :is(.wf-list-panel, .wf-detail, .wf-agent),
+.app-shell .task-center .tc-panel,
+.app-shell .diagnostics-center :is(.dc-section, .dc-panel, .dc-metric) {
+  border-color: #3c505d;
+  background: linear-gradient(145deg, #1d2d38, #17232d);
+  box-shadow: inset 0 1px #bdd6cf0d, 0 12px 26px #030b1144;
+}
+
+.app-shell .workforce-center .wf-item,
+.app-shell .task-center .tc-row {
+  border-color: #3b505a;
+  background: #1a2b35;
+}
+
+.app-shell .workforce-center .wf-item.selected,
+.app-shell .task-center .tc-row.selected {
+  border-color: #86aca0;
+  background: #2a4545;
+  box-shadow: inset 3px 0 #a8cbbb;
+}
+
+.app-shell .workforce-center .wf-tabs button.active {
+  color: #e0eee5;
+  border-color: #c9a079;
+}
+
+.app-shell .workforce-center .wf-primary,
+.app-shell .task-center .tc-primary {
+  border-color: #abcbbd;
+  background: linear-gradient(120deg, #b1d0c0, #82ada5);
+  color: #142b2b;
+}
+
+.app-shell .p2-catalog,
+.app-shell .p2-reading,
+.app-shell .p2-enrollment {
+  border-color: #3c515e;
+  background: linear-gradient(145deg, #1e2e39, #17242d);
+}
+
+.app-shell .p2-pack.selected {
+  border-color: #9cbbad;
+  background: #304a49;
+}
+
+@media (max-width: 760px) {
+  .app-shell .learning-core .lc-nav-row {
+    min-width: 0;
+  }
+
+  .app-shell .learning-core .lc-tabs {
+    min-width: 0;
+  }
+
+  .app-shell .flows-center .flows-layout:not(.immersive) {
+    border-radius: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .learning-core :is(.lc-question-list, .lc-chapter-list, .lc-history-list, .lc-exam-results) button {
+    transition: none;
+  }
+}

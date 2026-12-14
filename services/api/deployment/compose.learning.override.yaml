@@ -1,0 +1,10 @@
+services:
+  api:
+    environment:
+      DULI_CONTROL_SCOPE: account-learning
+      DULI_SYNC_GENERATION_FILE: /run/duli-recovery/generation
+    volumes:
+      - type: bind
+        source: /srv/duli/control/nonprod/recovery-control
+        target: /run/duli-recovery
+        read_only: true

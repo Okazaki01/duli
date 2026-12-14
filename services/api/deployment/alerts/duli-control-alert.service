@@ -1,0 +1,19 @@
+[Unit]
+Description=Publish bounded DULI health state to the external monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/python3 /opt/duli-alert/alert_exporter.py send
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/duli-alert
+CPUQuota=10%
+MemoryMax=64M
+LimitCORE=0
+TimeoutStartSec=55s

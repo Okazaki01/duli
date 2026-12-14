@@ -1,0 +1,1220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  /* DULI is dark-only: :root and .dark share the graphite circuit palette */
+  :root,
+  .dark {
+    --font-display: "General Sans", "HarmonyOS Sans SC", "PingFang SC",
+      "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+    --font-body: "Satoshi", "HarmonyOS Sans SC", "PingFang SC",
+      "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+    --font-mono: "Geist Mono", "Sarasa Mono SC", ui-monospace, monospace;
+    --radius: 0.5rem;
+
+    /* warm graphite near-black — hue 60–75, chroma kept tiny (no green/cyan) */
+    --background: 0.155 0.005 65;
+    --foreground: 0.94 0.006 85;
+    --card: 0.185 0.006 65;
+    --card-foreground: 0.94 0.006 85;
+    --popover: 0.205 0.007 65;
+    --popover-foreground: 0.94 0.006 85;
+
+    /* champagne gold — traces, active state, links */
+    --primary: 0.83 0.068 82;
+    --primary-foreground: 0.16 0.01 70;
+
+    --secondary: 0.225 0.007 65;
+    --secondary-foreground: 0.9 0.006 85;
+    --muted: 0.2 0.006 65;
+    --muted-foreground: 0.74 0.012 78;
+
+    /* metallic copper-gold — sparing solder-point emphasis */
+    --accent: 0.72 0.095 58;
+    --accent-foreground: 0.16 0.015 55;
+
+    --destructive: 0.64 0.16 28;
+    --destructive-foreground: 0.15 0.01 28;
+
+    --success: 0.8 0.085 78;
+    --success-foreground: 0.16 0.015 70;
+    --warning: 0.76 0.12 62;
+    --warning-foreground: 0.17 0.02 60;
+
+    --border: 0.28 0.008 68;
+    --input: 0.3 0.009 68;
+    --ring: 0.83 0.068 82;
+
+    --chart-1: 0.83 0.068 82;
+    --chart-2: 0.72 0.095 58;
+    --chart-3: 0.9 0.008 85;
+    --chart-4: 0.62 0.05 70;
+    --chart-5: 0.5 0.04 55;
+
+    --sidebar: 0.185 0.006 65;
+    --sidebar-foreground: 0.94 0.006 85;
+    --sidebar-primary: 0.83 0.068 82;
+    --sidebar-primary-foreground: 0.16 0.01 70;
+    --sidebar-accent: 0.225 0.007 65;
+    --sidebar-accent-foreground: 0.9 0.006 85;
+    --sidebar-border: 0.28 0.008 68;
+    --sidebar-ring: 0.83 0.068 82;
+
+    /* platinum highlight + circuit tokens */
+    --platinum: 0.92 0.006 85;
+    --trace-idle: 0.34 0.012 70;
+    --trace-dim: 0.25 0.007 65;
+    --trace-lit: 0.88 0.055 85;
+
+    /* 3D tilt defaults (components set --tilt-x/--tilt-y/--sheen-x via JS) */
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --sheen-x: 50%;
+    --sheen-y: 0%;
+
+    /* pointer-follow light (JS sets on a scene/card, in % of element) */
+    --light-x: 50%;
+    --light-y: 30%;
+    --light-strength: 1;
+    /* scroll depth-push progress 0..1 (JS sets per section) */
+    --scroll-depth: 0;
+
+    /* metal edge + deeper layering */
+    --metal-hi: 0.97 0.012 88;
+    --metal-lo: 0.42 0.02 70;
+    --gold-deep: 0.6 0.085 62;
+
+    /* floating light-core circuit (hero): core / halo ring / glow */
+    --core-hot: 0.96 0.035 88;
+    --halo-idle: 0.52 0.04 75;
+    --halo-glow: 0.86 0.075 84;
+
+    /* admin data-viz 3D faces (bars, progress cylinders, rings) */
+    --viz-face-hi: 0.9 0.06 86;
+    --viz-face-lo: 0.62 0.08 66;
+    --viz-side: 0.42 0.05 62;
+    --viz-top: 0.96 0.03 88;
+    --viz-floor: 0.3 0.01 68;
+    --viz-well: 0.13 0.005 65;
+
+    --gradient-flow: linear-gradient(
+      90deg,
+      oklch(var(--primary) / 0) 0%,
+      oklch(var(--platinum) / 0.85) 55%,
+      oklch(var(--accent) / 0.95) 100%
+    );
+    --gradient-copper: linear-gradient(
+      135deg,
+      oklch(0.86 0.07 85) 0%,
+      oklch(0.76 0.09 70) 45%,
+      oklch(0.66 0.095 55) 100%
+    );
+    --gradient-champagne: linear-gradient(
+      100deg,
+      oklch(0.95 0.02 88) 0%,
+      oklch(0.84 0.07 82) 40%,
+      oklch(0.7 0.08 62) 100%
+    );
+    --gradient-surface: linear-gradient(
+      180deg,
+      oklch(var(--card) / 0.92) 0%,
+      oklch(var(--background) / 0.6) 100%
+    );
+    --gradient-sheen: linear-gradient(
+      115deg,
+      transparent 30%,
+      oklch(var(--platinum) / 0.1) 46%,
+      oklch(var(--primary) / 0.16) 50%,
+      oklch(var(--platinum) / 0.08) 54%,
+      transparent 70%
+    );
+    --gradient-metal-edge: linear-gradient(
+      160deg,
+      oklch(var(--metal-hi) / 0.55) 0%,
+      oklch(var(--primary) / 0.28) 22%,
+      oklch(var(--border) / 0.9) 50%,
+      oklch(var(--metal-lo) / 0.5) 100%
+    );
+    --gradient-platinum: linear-gradient(
+      100deg,
+      oklch(0.98 0.005 88) 0%,
+      oklch(0.86 0.01 80) 45%,
+      oklch(0.95 0.02 86) 60%,
+      oklch(0.74 0.015 72) 100%
+    );
+    --gradient-light-sweep: linear-gradient(
+      90deg,
+      transparent 0%,
+      oklch(var(--primary) / 0) 35%,
+      oklch(var(--platinum) / 0.9) 50%,
+      oklch(var(--primary) / 0) 65%,
+      transparent 100%
+    );
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "ss01", "cv11";
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  ::selection {
+    background: oklch(var(--primary) / 0.28);
+    color: oklch(var(--foreground));
+  }
+  :focus-visible {
+    outline: 2px solid oklch(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition-property: color, background-color, border-color,
+      text-decoration-color, fill, stroke, outline-color, opacity, box-shadow,
+      transform, filter, backdrop-filter;
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .transition-snap {
+    transition-property: color, background-color, border-color, fill, stroke,
+      opacity, box-shadow, transform, filter, stroke-dashoffset;
+    transition-duration: 0.18s;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* faint hex lattice for hero / section atmosphere */
+  .bg-hex-grid {
+    background-image: radial-gradient(
+        circle at 1px 1px,
+        oklch(var(--primary) / 0.09) 1px,
+        transparent 0
+      ),
+      linear-gradient(
+        60deg,
+        transparent 49.6%,
+        oklch(var(--border) / 0.35) 50%,
+        transparent 50.4%
+      ),
+      linear-gradient(
+        -60deg,
+        transparent 49.6%,
+        oklch(var(--border) / 0.35) 50%,
+        transparent 50.4%
+      );
+    background-size: 28px 28px, 56px 97px, 56px 97px;
+  }
+  .bg-surface-gradient {
+    background-image: var(--gradient-surface);
+  }
+  .bg-copper {
+    background-image: var(--gradient-copper);
+  }
+  .bg-flow {
+    background-image: var(--gradient-flow);
+  }
+  .text-copper {
+    background-image: var(--gradient-copper);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glass-nav {
+    background-color: oklch(var(--background) / 0.72);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+  .glass-panel {
+    background-color: oklch(var(--card) / 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .stroke-trace-idle {
+    stroke: oklch(var(--trace-idle));
+  }
+  .stroke-trace-dim {
+    stroke: oklch(var(--trace-dim));
+  }
+  .stroke-trace-lit {
+    stroke: oklch(var(--trace-lit));
+  }
+  .stroke-copper {
+    stroke: oklch(var(--accent));
+  }
+  /* corner-bracket frame for capability cards */
+  .corner-frame {
+    position: relative;
+  }
+  .corner-frame::before,
+  .corner-frame::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: oklch(var(--primary) / 0.55);
+    pointer-events: none;
+  }
+  .corner-frame::before {
+    top: -1px;
+    left: -1px;
+    border-top-width: 1px;
+    border-left-width: 1px;
+  }
+  .corner-frame::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+  }
+  .reading {
+    max-width: 38rem;
+    color: oklch(var(--muted-foreground));
+    line-height: 1.85;
+  }
+
+  /* champagne metallic text for display accents */
+  .text-champagne {
+    background-image: var(--gradient-champagne);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .stroke-platinum {
+    stroke: oklch(var(--platinum));
+  }
+  .text-platinum {
+    color: oklch(var(--platinum));
+  }
+  /* brushed-metal hairline (top edge highlight on cards / window) */
+  .edge-metal {
+    box-shadow: inset 0 1px 0 0 oklch(var(--platinum) / 0.08);
+  }
+  /* soft warm vignette behind hero 3D scene — not a full-page gradient */
+  .bg-hero-vignette {
+    background-image: radial-gradient(
+      ellipse 60% 55% at 35% 45%,
+      oklch(var(--primary) / 0.07) 0%,
+      transparent 70%
+    );
+  }
+
+  /* ---- 3D primitives ---- */
+  .perspective-scene {
+    perspective: 1400px;
+    perspective-origin: 50% 40%;
+  }
+  .perspective-near {
+    perspective: 900px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  /* product window resting perspective tilt */
+  .window-tilt {
+    transform: rotateY(-9deg) rotateX(4deg) translateZ(0);
+    transform-style: preserve-3d;
+  }
+  /* pointer-driven tilt card: JS sets --tilt-x / --tilt-y / --sheen-x */
+  .tilt-card {
+    position: relative;
+    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(0);
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), border-color
+      0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s
+      cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+  }
+  .sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--gradient-sheen);
+    background-size: 250% 100%;
+    background-position: 120% 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, background-position 0.9s
+      cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .sheen:hover::after,
+  .sheen:focus-within::after {
+    opacity: 1;
+    background-position: -20% 0;
+  }
+  /* section depth reveal: add .is-visible via IntersectionObserver */
+  .depth-reveal {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 24px, -60px) rotateX(6deg);
+    filter: blur(4px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.9s
+      cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .depth-reveal.is-visible {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg);
+    filter: blur(0);
+  }
+
+  /* ---- v2: light, metal, depth ---- */
+  /* pointer-follow warm light: put on a positioned container; JS sets --light-x/--light-y */
+  .pointer-light {
+    position: relative;
+    isolation: isolate;
+  }
+  .pointer-light::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--light-strength);
+    background-image: radial-gradient(
+      circle 420px at var(--light-x) var(--light-y),
+      oklch(var(--primary) / 0.1) 0%,
+      oklch(var(--accent) / 0.04) 40%,
+      transparent 70%
+    );
+    transition: opacity 0.4s ease;
+  }
+  /* card-scale pointer light as a child span (use when pseudo-elements are taken) */
+  .light-spot {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image: radial-gradient(
+      circle 220px at var(--light-x) var(--light-y),
+      oklch(var(--platinum) / 0.07) 0%,
+      oklch(var(--primary) / 0.05) 35%,
+      transparent 70%
+    );
+  }
+  /* gradient metal bevel border (1px), no pseudo-elements used */
+  .metal-border {
+    border: 1px solid transparent;
+    background: linear-gradient(oklch(var(--card)), oklch(var(--card)))
+      padding-box, var(--gradient-metal-edge) border-box;
+  }
+  .edge-metal-strong {
+    box-shadow: inset 0 1px 0 0 oklch(var(--metal-hi) / 0.14), inset 0 -1px 0 0
+      oklch(0 0 0 / 0.35), inset 1px 0 0 0 oklch(var(--platinum) / 0.04);
+  }
+  .text-platinum-metal {
+    background-image: var(--gradient-platinum);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* layered depth planes inside .preserve-3d parents */
+  .depth-1 {
+    transform: translateZ(20px);
+  }
+  .depth-2 {
+    transform: translateZ(48px);
+  }
+  .depth-3 {
+    transform: translateZ(90px);
+  }
+  .depth-back {
+    transform: translateZ(-80px) scale(1.08);
+  }
+  /* scroll depth-push: JS sets --scroll-depth 0→1 as section enters/leaves */
+  .scroll-push {
+    transform: perspective(1400px)
+      translate3d(
+        0,
+        calc(var(--scroll-depth) * -28px),
+        calc(var(--scroll-depth) * -120px)
+      )
+      rotateX(calc(var(--scroll-depth) * 4deg));
+    opacity: calc(1 - var(--scroll-depth) * 0.35);
+    will-change: transform, opacity;
+  }
+  /* new page header band (开源说明 / 反馈) */
+  .page-header {
+    position: relative;
+    overflow: hidden;
+    background-color: oklch(var(--card) / 0.5);
+    border-bottom: 1px solid oklch(var(--border));
+    background-image: radial-gradient(
+        ellipse 55% 70% at 78% 40%,
+        oklch(var(--primary) / 0.09) 0%,
+        transparent 70%
+      ),
+      linear-gradient(
+        180deg,
+        oklch(var(--background) / 0) 60%,
+        oklch(var(--background)) 100%
+      );
+  }
+  .page-header-rule {
+    position: relative;
+    height: 1px;
+    background: oklch(var(--border));
+    overflow: hidden;
+  }
+  .page-header-rule::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--gradient-light-sweep);
+    background-size: 40% 100%;
+    background-repeat: no-repeat;
+    animation: light-sweep 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  /* nav link with active indicator: set aria-current="page" on the active link */
+  .nav-link {
+    position: relative;
+    color: oklch(var(--muted-foreground));
+    transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .nav-link:hover {
+    color: oklch(var(--foreground));
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -0.55rem;
+    width: 100%;
+    height: 1px;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      oklch(var(--primary)) 30%,
+      oklch(var(--platinum)) 50%,
+      oklch(var(--primary)) 70%,
+      transparent
+    );
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .nav-link[aria-current="page"] {
+    color: oklch(var(--foreground));
+  }
+  .nav-link[aria-current="page"]::after {
+    transform: translateX(-50%) scaleX(1);
+  }
+  /* mobile drawer variant: left gold bar instead of underline */
+  .nav-link-mobile {
+    position: relative;
+    color: oklch(var(--muted-foreground));
+    border-left: 2px solid transparent;
+  }
+  .nav-link-mobile[aria-current="page"] {
+    color: oklch(var(--foreground));
+    border-left-color: oklch(var(--primary));
+    background-color: oklch(var(--primary) / 0.06);
+  }
+  /* top-bar page tab group (开源说明 / 反馈): separate from home anchors, visible on mobile */
+  .page-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 0.375rem;
+    border: 1px solid oklch(var(--border));
+    background-color: oklch(var(--card) / 0.6);
+    box-shadow: inset 0 1px 0 0 oklch(var(--platinum) / 0.05);
+  }
+  .page-tab {
+    display: inline-flex;
+    align-items: center;
+    height: 1.75rem;
+    padding: 0 0.625rem;
+    border-radius: 0.25rem;
+    font-size: 0.8125rem;
+    line-height: 1;
+    white-space: nowrap;
+    color: oklch(var(--muted-foreground));
+    transition-property: color, background-color, box-shadow;
+    transition-duration: 0.25s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .page-tab:hover {
+    color: oklch(var(--foreground));
+    background-color: oklch(var(--secondary));
+  }
+  .page-tab[aria-current="page"] {
+    color: oklch(var(--foreground));
+    background-color: oklch(var(--primary) / 0.1);
+    box-shadow: inset 0 0 0 1px oklch(var(--primary) / 0.4), inset 0 -1px 0 0
+      oklch(var(--primary) / 0.9);
+  }
+  /* divider between home anchors and page tab group */
+  .nav-divider {
+    width: 1px;
+    height: 1rem;
+    background-color: oklch(var(--border));
+  }
+
+  /* floating light-core circuit (SVG fallback): no plates, no raised buttons */
+  .glow-core {
+    filter: drop-shadow(0 0 6px oklch(var(--halo-glow) / 0.55))
+      drop-shadow(0 0 18px oklch(var(--primary) / 0.25));
+  }
+  .glow-halo {
+    filter: drop-shadow(0 0 4px oklch(var(--halo-glow) / 0.35));
+  }
+  .glow-halo-lit {
+    filter: drop-shadow(0 0 8px oklch(var(--halo-glow) / 0.7))
+      drop-shadow(0 0 20px oklch(var(--primary) / 0.3));
+  }
+  .stroke-halo-idle {
+    stroke: oklch(var(--halo-idle));
+  }
+  .fill-core {
+    fill: oklch(var(--core-hot));
+  }
+  /* WebGL canvas host: transparent, fills parent */
+  .scene-canvas {
+    position: absolute;
+    inset: 0;
+    touch-action: pan-y;
+  }
+  .scene-canvas.is-dragging {
+    cursor: grabbing;
+  }
+
+  /* ================= ADMIN PANEL (后台) ================= */
+  .admin-shell {
+    background-color: oklch(var(--background));
+    background-image: radial-gradient(
+        ellipse 70% 50% at 70% -10%,
+        oklch(var(--primary) / 0.06) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 50% 40% at 0% 100%,
+        oklch(var(--accent) / 0.035) 0%,
+        transparent 70%
+      );
+  }
+  .admin-sidebar {
+    background-image: linear-gradient(
+      180deg,
+      oklch(var(--sidebar)) 0%,
+      oklch(var(--background)) 100%
+    );
+    box-shadow: inset -1px 0 0 0 oklch(var(--sidebar-border)), inset -2px 0 0 0
+      oklch(var(--platinum) / 0.025);
+  }
+  .admin-topbar {
+    position: relative;
+    background-color: oklch(var(--background) / 0.78);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid oklch(var(--border));
+  }
+  .admin-topbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background-image: var(--gradient-light-sweep);
+    background-size: 30% 100%;
+    background-repeat: no-repeat;
+    animation: light-sweep 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    pointer-events: none;
+  }
+  /* sidebar item: set aria-current="page" on the active link */
+  .admin-nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    color: oklch(var(--muted-foreground));
+    transition-property: color, background-color, box-shadow;
+    transition-duration: 0.25s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .admin-nav-item:hover {
+    color: oklch(var(--foreground));
+    background-color: oklch(var(--sidebar-accent));
+  }
+  .admin-nav-item::before {
+    content: "";
+    position: absolute;
+    left: -0.75rem;
+    top: 20%;
+    bottom: 20%;
+    width: 2px;
+    border-radius: 2px;
+    background-image: linear-gradient(
+      180deg,
+      oklch(var(--primary) / 0),
+      oklch(var(--trace-lit)) 50%,
+      oklch(var(--primary) / 0)
+    );
+    opacity: 0;
+    transform: scaleY(0.3);
+    transition: opacity 0.3s ease, transform 0.35s
+      cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .admin-nav-item[aria-current="page"] {
+    color: oklch(var(--foreground));
+    background-image: linear-gradient(
+      90deg,
+      oklch(var(--primary) / 0.12) 0%,
+      oklch(var(--primary) / 0.02) 100%
+    );
+    box-shadow: inset 0 0 0 1px oklch(var(--primary) / 0.18), inset 0 1px 0 0
+      oklch(var(--platinum) / 0.06);
+  }
+  .admin-nav-item[aria-current="page"]::before {
+    opacity: 1;
+    transform: scaleY(1);
+    filter: drop-shadow(0 0 4px oklch(var(--halo-glow) / 0.6));
+  }
+  .admin-nav-item[aria-current="page"] svg {
+    color: oklch(var(--primary));
+  }
+  /* 示例数据 tag: hatched champagne chip */
+  .sample-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 1.375rem;
+    padding: 0 0.5rem;
+    border-radius: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: oklch(var(--primary));
+    border: 1px solid oklch(var(--primary) / 0.35);
+    background-image: repeating-linear-gradient(
+      135deg,
+      oklch(var(--primary) / 0.1) 0 4px,
+      transparent 4px 8px
+    );
+  }
+  /* KPI / data card shell: pair with tilt-card + child light-spot */
+  .data-card {
+    position: relative;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    background: linear-gradient(
+        160deg,
+        oklch(var(--popover)) 0%,
+        oklch(var(--card)) 45%,
+        oklch(var(--background)) 100%
+      )
+      padding-box, var(--gradient-metal-edge) border-box;
+  }
+  .stat-number {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum", "ss01";
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  /* chart panel with receding perspective floor grid behind the plot */
+  .chart-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .chart-floor {
+    position: absolute;
+    left: -20%;
+    right: -20%;
+    bottom: -30%;
+    height: 75%;
+    z-index: -1;
+    pointer-events: none;
+    transform: perspective(520px) rotateX(64deg);
+    transform-origin: 50% 100%;
+    background-image: linear-gradient(
+        oklch(var(--viz-floor) / 0.55) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        oklch(var(--viz-floor) / 0.55) 1px,
+        transparent 1px
+      );
+    background-size: 36px 36px;
+    -webkit-mask-image: linear-gradient(0deg, black 0%, transparent 85%);
+    mask-image: linear-gradient(0deg, black 0%, transparent 85%);
+  }
+  /* SVG glow for chart lines / rings (drop-shadow, warm, not neon) */
+  .viz-glow {
+    filter: drop-shadow(0 0 6px oklch(var(--primary) / 0.35))
+      drop-shadow(0 8px 14px oklch(0 0 0 / 0.5));
+  }
+  .viz-shadow {
+    filter: drop-shadow(0 10px 16px oklch(0 0 0 / 0.55));
+  }
+  /* CSS 3D bar (distribution charts): front face + top & side facets */
+  .bar-3d {
+    position: relative;
+    background-image: linear-gradient(
+      90deg,
+      oklch(var(--viz-face-lo)) 0%,
+      oklch(var(--viz-face-hi)) 45%,
+      oklch(var(--viz-face-lo)) 100%
+    );
+    border-radius: 2px 2px 0 0;
+    box-shadow: inset 0 1px 0 0 oklch(var(--viz-top) / 0.7), 0 12px 18px -8px
+      oklch(0 0 0 / 0.6);
+    transform-origin: 50% 100%;
+  }
+  .bar-3d::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: -6px;
+    top: -6px;
+    height: 6px;
+    background: oklch(var(--viz-top) / 0.85);
+    transform: skewX(-45deg);
+    transform-origin: 0 100%;
+  }
+  .bar-3d::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    bottom: 0;
+    width: 6px;
+    background: oklch(var(--viz-side));
+    transform: skewY(-45deg);
+    transform-origin: 0 0;
+  }
+  .bar-3d-muted {
+    filter: saturate(0.2) brightness(0.7);
+  }
+  /* cylindrical progress (学员列表) */
+  .progress-3d {
+    position: relative;
+    height: 0.5rem;
+    border-radius: 9999px;
+    overflow: hidden;
+    background-color: oklch(var(--viz-well));
+    box-shadow: inset 0 1px 2px 0 oklch(0 0 0 / 0.7), 0 1px 0 0
+      oklch(var(--platinum) / 0.05);
+  }
+  .progress-3d-fill {
+    height: 100%;
+    border-radius: inherit;
+    background-image: linear-gradient(
+      180deg,
+      oklch(var(--viz-top)) 0%,
+      oklch(var(--viz-face-hi)) 30%,
+      oklch(var(--viz-face-lo)) 100%
+    );
+    box-shadow: 0 0 8px -1px oklch(var(--primary) / 0.45);
+    transform-origin: 0 50%;
+  }
+  /* glass chart tooltip */
+  .chart-tooltip {
+    border-radius: 0.375rem;
+    border: 1px solid oklch(var(--primary) / 0.3);
+    background-color: oklch(var(--popover) / 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 0 oklch(var(--platinum) / 0.1), 0 16px 32px -12px
+      oklch(0 0 0 / 0.7);
+  }
+  /* feedback status dots */
+  .status-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background: currentColor;
+    box-shadow: 0 0 6px 0 currentColor;
+  }
+  /* data table row light */
+  .data-row {
+    transition: background-color 0.2s ease;
+  }
+  .data-row:hover {
+    background-image: linear-gradient(
+      90deg,
+      oklch(var(--primary) / 0.06),
+      transparent 70%
+    );
+  }
+  /* inset well for empty states / chart wells */
+  .inset-well {
+    background-color: oklch(var(--viz-well));
+    box-shadow: inset 0 2px 6px 0 oklch(0 0 0 / 0.6), inset 0 -1px 0 0
+      oklch(var(--platinum) / 0.04);
+  }
+
+  /* ---- v3 admin sections: overview entries, dev zone, server gauges ---- */
+  /* 总览 section entry card: hover lifts + gold arrow trace slides */
+  .entry-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    background: linear-gradient(
+        160deg,
+        oklch(var(--popover)) 0%,
+        oklch(var(--card)) 55%,
+        oklch(var(--background)) 100%
+      )
+      padding-box, var(--gradient-metal-edge) border-box;
+    transition-property: transform, box-shadow;
+    transition-duration: 0.35s;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .entry-card:hover,
+  .entry-card:focus-visible {
+    transform: translateY(-3px);
+  }
+  .entry-card .entry-arrow {
+    color: oklch(var(--muted-foreground));
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.25s ease;
+  }
+  .entry-card:hover .entry-arrow,
+  .entry-card:focus-visible .entry-arrow {
+    color: oklch(var(--primary));
+    transform: translateX(4px);
+  }
+  .entry-rule {
+    height: 1px;
+    background-image: linear-gradient(
+      90deg,
+      oklch(var(--primary) / 0.5),
+      oklch(var(--border)) 40%,
+      transparent
+    );
+  }
+  /* hex icon plate (six-direction motif) for entry cards & section headers */
+  .hex-plate {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.75rem;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background-image: linear-gradient(
+      160deg,
+      oklch(var(--metal-hi) / 0.22),
+      oklch(var(--primary) / 0.14) 45%,
+      oklch(var(--viz-well)) 100%
+    );
+    color: oklch(var(--primary));
+  }
+
+  /* 超级账户区块: developer-only zone — copper hatched frame, distinct but in-palette */
+  .dev-zone {
+    position: relative;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    background: linear-gradient(
+        165deg,
+        oklch(var(--dev-surface)) 0%,
+        oklch(var(--card)) 60%,
+        oklch(var(--background)) 100%
+      )
+      padding-box, var(--gradient-dev-edge) border-box;
+  }
+  .dev-zone-band {
+    background-image: repeating-linear-gradient(
+      135deg,
+      oklch(var(--accent) / 0.14) 0 6px,
+      transparent 6px 12px
+    );
+    border-bottom: 1px solid oklch(var(--accent) / 0.35);
+  }
+  /* 开发者专属 badge: copper, stronger than sample-tag */
+  .dev-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 1.5rem;
+    padding: 0 0.625rem;
+    border-radius: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: oklch(var(--accent-foreground));
+    background-image: var(--gradient-copper);
+    box-shadow: inset 0 1px 0 0 oklch(var(--metal-hi) / 0.4), 0 0 0 1px
+      oklch(var(--accent) / 0.5);
+  }
+  /* 即将开放 chip + disabled entry button */
+  .soon-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 1.375rem;
+    padding: 0 0.5rem;
+    border-radius: 9999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: oklch(var(--muted-foreground));
+    border: 1px dashed oklch(var(--metal-lo));
+  }
+
+  /* 资源管理: 3D radial gauge (SVG ring, pathLength=1) + server plate */
+  .server-plate {
+    position: relative;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    background: linear-gradient(
+        170deg,
+        oklch(var(--popover)) 0%,
+        oklch(var(--card)) 50%,
+        oklch(var(--viz-well)) 100%
+      )
+      padding-box, var(--gradient-metal-edge) border-box;
+  }
+  .gauge-track {
+    stroke: oklch(var(--viz-well));
+    filter: drop-shadow(0 1px 0 oklch(var(--platinum) / 0.05));
+  }
+  .gauge-value {
+    stroke: oklch(var(--gauge-ok));
+    filter: drop-shadow(0 0 5px oklch(var(--primary) / 0.4))
+      drop-shadow(0 6px 10px oklch(0 0 0 / 0.55));
+  }
+  .gauge-value[data-level="high"] {
+    stroke: oklch(var(--gauge-high));
+    filter: drop-shadow(0 0 5px oklch(var(--accent) / 0.45))
+      drop-shadow(0 6px 10px oklch(0 0 0 / 0.55));
+  }
+  .gauge-value[data-level="critical"] {
+    stroke: oklch(var(--destructive));
+    filter: drop-shadow(0 0 5px oklch(var(--destructive) / 0.45));
+  }
+  /* gauge hub: domed metal center behind the % number */
+  .gauge-hub {
+    border-radius: 9999px;
+    background-image: radial-gradient(
+      circle at 35% 30%,
+      oklch(var(--metal-hi) / 0.16) 0%,
+      oklch(var(--card)) 45%,
+      oklch(var(--viz-well)) 100%
+    );
+    box-shadow: inset 0 1px 0 0 oklch(var(--metal-hi) / 0.12), inset 0 -2px 4px
+      0 oklch(0 0 0 / 0.5), 0 8px 16px -8px oklch(0 0 0 / 0.7);
+  }
+  /* storage capacity: segmented cylinder cells */
+  .capacity-cells {
+    display: grid;
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .capacity-cell {
+    height: 0.75rem;
+    border-radius: 1px;
+    background-color: oklch(var(--viz-well));
+    box-shadow: inset 0 1px 1px 0 oklch(0 0 0 / 0.6);
+  }
+  .capacity-cell[data-on="true"] {
+    background-image: linear-gradient(
+      180deg,
+      oklch(var(--viz-top)) 0%,
+      oklch(var(--viz-face-hi)) 35%,
+      oklch(var(--viz-face-lo)) 100%
+    );
+    box-shadow: 0 0 6px -1px oklch(var(--primary) / 0.45);
+  }
+  /* 运行状态 online: breathing warm dot ring */
+  .status-ring {
+    position: relative;
+  }
+  .status-ring::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    border: 1px solid currentColor;
+    opacity: 0.5;
+    animation: status-ring 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+}
+
+@layer base {
+  :root,
+  .dark {
+    /* v3 admin extensions (hues 55–90) */
+    --dev-surface: 0.21 0.018 58;
+    --gauge-ok: 0.83 0.068 82;
+    --gauge-high: 0.72 0.095 58;
+    --gradient-dev-edge: linear-gradient(
+      150deg,
+      oklch(0.86 0.07 85 / 0.7) 0%,
+      oklch(var(--accent) / 0.55) 30%,
+      oklch(var(--border)) 60%,
+      oklch(var(--gold-deep) / 0.5) 100%
+    );
+  }
+}
+
+@keyframes status-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* in-app 设置 switches: set on <html> or admin root */
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+[data-depth="flat"] .tilt-card,
+[data-depth="flat"] .chart-floor,
+[data-depth="flat"] .depth-1,
+[data-depth="flat"] .depth-2,
+[data-depth="flat"] .depth-3 {
+  transform: none !important;
+}
+[data-depth="flat"] .bar-3d::before,
+[data-depth="flat"] .bar-3d::after,
+[data-depth="flat"] .light-spot,
+[data-depth="flat"] .chart-floor {
+  display: none;
+}
+[data-depth="flat"] .entry-card:hover,
+[data-depth="flat"] .entry-card:focus-visible {
+  transform: none;
+}
+[data-depth="flat"] .gauge-value,
+[data-depth="flat"] .gauge-track {
+  filter: none;
+}
+[data-motion="reduced"] .status-ring::after {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-ring::after {
+    display: none;
+  }
+  .entry-card:hover,
+  .entry-card:focus-visible {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .tilt-card,
+  .window-tilt {
+    transform: none !important;
+  }
+  .depth-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .sheen::after,
+  .page-header-rule::after {
+    display: none;
+    animation: none !important;
+  }
+  .scroll-push,
+  .depth-1,
+  .depth-2,
+  .depth-3,
+  .depth-back {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .pointer-light::before {
+    background-image: radial-gradient(
+      circle 420px at 50% 30%,
+      oklch(var(--primary) / 0.08) 0%,
+      transparent 70%
+    );
+  }
+  .light-spot {
+    display: none;
+  }
+  .nav-link::after {
+    transition: none;
+  }
+  .glow-halo-lit {
+    filter: drop-shadow(0 0 6px oklch(var(--halo-glow) / 0.6));
+  }
+  .admin-topbar::after {
+    display: none;
+  }
+}
+
+@keyframes light-sweep {
+  0% {
+    background-position: -40% 0;
+  }
+  100% {
+    background-position: 140% 0;
+  }
+}
+
+@layer components {
+ .panel-input { @apply min-h-10 rounded-md border border-border bg-background px-3 text-foreground focus:outline-primary; }
+ .panel-primary { @apply min-h-10 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground disabled:opacity-50; }
+}
+

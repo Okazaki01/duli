@@ -1,0 +1,30 @@
+{
+  "version": "0.33.0",
+  "requestJson": "{\"operationId\":\"11111111-1111-4111-8111-111111111111\",\"expectedRevision\":7,\"kind\":\"save\",\"document\":{\"formatVersion\":1,\"profile\":{\"displayName\":\"旧版兼容样本\",\"targetYear\":2027,\"dailyMinutes\":60,\"stage\":\"professional\",\"subjects\":[\"accounting\"],\"systemId\":\"CN_CPA\"},\"setup\":{\"completed\":false}}}",
+  "requestHash": "82a7ebc9b674c13723eaee8851abf907e95dd36c0309c0c8506016accbdc3e44",
+  "pending": {
+    "request": {
+      "operationId": "11111111-1111-4111-8111-111111111111",
+      "expectedRevision": 7,
+      "kind": "save",
+      "document": {
+        "formatVersion": 1,
+        "profile": {
+          "displayName": "旧版兼容样本",
+          "targetYear": 2027,
+          "dailyMinutes": 60,
+          "stage": "professional",
+          "subjects": [
+            "accounting"
+          ],
+          "systemId": "CN_CPA"
+        },
+        "setup": {
+          "completed": false
+        }
+      }
+    },
+    "confirmationHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "createdAt": "2026-11-09T09:00:00.000Z"
+  }
+}

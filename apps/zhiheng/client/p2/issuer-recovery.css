@@ -1,0 +1,9 @@
+.issuer-recovery>details { margin: 13px 0; padding: 13px 0; border-top: 1px solid #35474e; }
+.issuer-recovery .p2-fieldset { display: grid; gap: 12px; }
+.issuer-recovery-mode { display: flex; gap: 18px; flex-wrap: wrap; }
+.issuer-recovery-mode .p2-check { display: flex; flex-direction: row; align-items: center; gap: 7px; margin: 0; }
+.issuer-recovery-passwords { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.issuer-recovery button.secondary { width: fit-content; min-height: 28px; padding: 5px 10px; font-size: 12px; }
+.issuer-recovery li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; }
+.issuer-recovery .p2-modal { max-height: calc(100vh - 60px); overflow-y: auto; }
+@media(max-width:680px){.issuer-recovery-passwords{grid-template-columns:minmax(0,1fr);}.issuer-recovery li{align-items:flex-start;flex-direction:column;}}

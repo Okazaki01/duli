@@ -1,0 +1,11 @@
+[Unit]
+Description=Check DULI API certificate renewal twice daily
+
+[Timer]
+OnCalendar=*-*-* 01,13:10:00 Asia/Shanghai
+RandomizedDelaySec=25m
+Persistent=true
+Unit=duli-cert-renew.service
+
+[Install]
+WantedBy=timers.target

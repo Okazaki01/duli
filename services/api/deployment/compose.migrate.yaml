@@ -1,0 +1,34 @@
+name: duli-account-pilot
+services:
+  migrate:
+    profiles: [migrate]
+    image: ${DULI_ACCOUNT_IMAGE:?Set the tested account image by immutable digest}
+    entrypoint: [node, /app/deployment/migrate.mjs]
+    environment:
+      DULI_MIGRATION_URL_FILE: /run/secrets/migration_url
+    secrets: [migration_url]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 0.5
+    mem_limit: 256m
+    mem_reservation: 64m
+    memswap_limit: 256m
+    pids_limit: 64
+    restart: "no"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+        compress: "true"
+    networks: [account, egress]
+networks:
+  account:
+    internal: true
+  egress:
+secrets:
+  migration_url:
+    file: ${DULI_MIGRATION_URL_FILE:?Set the private migration database URL file}

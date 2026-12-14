@@ -1,0 +1,20 @@
+{
+  "version": "wiki-laya-v1",
+  "frozenBeforeInference": true,
+  "pagesSha256Lf": "44deb10da777dbe3defa766a0b99891938b767041c833932070f0b96238099d7",
+  "goldSha256Lf": "4a2da74e8c0a7d55cf6e002e9c4fd46990cc35a92ada730ece17e9f9c7d608d0",
+  "checkpoint": "convaiinnovations/laya-multilingual",
+  "revision": "7888aeecb5e80bfde9952292c18de28e974eabc4",
+  "weightsSha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "sdk": "0.5.2",
+  "method": "wiki-laya-choice-v1",
+  "state": "cited source title/locator/document date/effective date/text, then page business date, page title, section and scope, then claim",
+  "options": [
+    "supported",
+    "contradicted",
+    "not_stated"
+  ],
+  "supportThreshold": 0.8,
+  "routing": "exact citation AND predicted supported AND support score >= 0.80 gives routine editorial review; all others receive priority review",
+  "sample": "8 original challenge drafts, 6 claims each, 48 total; no refit. Separately report naturally generated pages, if available."
+}

@@ -1,0 +1,13 @@
+import {z} from 'zod';
+import type {FeedbackSnapshot} from './feedback';
+import {sourceScopeSchema,type SourceScope,type SourceSnapshot} from './source-candidates';
+export const bridgeFields=['runtime','models','executions'] as const;
+export const bridgeInputSchema=z.strictObject({workspaceId:z.union([z.literal('local'),z.string().uuid()]),purpose:z.string().trim().min(2).max(200),clientName:z.string().trim().min(2).max(80),fields:z.array(z.enum(bridgeFields)).min(1).max(3).refine(a=>new Set(a).size===a.length),ttlMinutes:z.number().int().min(1).max(30),maxReads:z.number().int().min(1).max(30),feedback:z.strictObject({ticketId:z.string().uuid(),revision:z.number().int().positive(),allowProposal:z.literal(true)}).optional(),source:sourceScopeSchema.optional()}).refine(input=>!input.source||input.workspaceId==='local'&&!input.feedback);
+export type BridgeInput=z.infer<typeof bridgeInputSchema>;
+export type BridgeDocument={format:'duli-diagnostics-v1';capturedAt:string;scope:'local'|'project';data:Record<string,unknown>;notice:string};
+export type BridgePreview={id:string;payloadHash:string;expiresAt:string;input:BridgeInput;workspaceName:string;document:BridgeDocument;documentJson:string;sourceDigest:string;redactionNotes:string[];feedback?:FeedbackSnapshot;source?:SourceSnapshot};
+export type BridgeGrant={id:string;revision:number;status:'active'|'revoked'|'expired'|'closed'|'source-changed';createdAt:string;expiresAt:string;workspaceName:string;clientName:string;purpose:string;fields:BridgeInput['fields'];maxReads:number;readsUsed:number;currentSession:boolean;documentHash:string;feedback?:{ticketId:string;revision:number;maxProposals:3};source?:SourceScope&{maxCandidates:3}};
+export type BridgeAudit={id:string;grantId:string;at:string;action:'read'|'denied'|'revoked'|'issued'|'proposal'|'source-candidate';outcome:string;clientName:string};
+export type BridgeConnection={mcpServers:{duli_diagnostics:{command:string;args:string[];env:Record<string,string>}}};
+export type BridgeState={workspaces:{id:string;name:string;kind:'local'|'project'}[];grants:BridgeGrant[];audits:BridgeAudit[];connector:{available:boolean;transport:'stdio';message:string}};
+export const bridgeIssueSchema=z.strictObject({previewId:z.string().uuid(),payloadHash:z.string().regex(/^[a-f0-9]{64}$/),operationId:z.string().uuid(),acknowledge:z.literal(true)});

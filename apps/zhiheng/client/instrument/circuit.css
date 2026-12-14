@@ -1,0 +1,135 @@
+.circuit-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none !important;
+  z-index: 7;
+  overflow: hidden;
+  contain: strict;
+  --charge: 0;
+}
+.circuit-overlay *,
+.circuit-overlay *::before,
+.circuit-overlay *::after {
+  pointer-events: none !important;
+}
+.circuit-overlay[data-fullscreen="true"] {
+  z-index: 9;
+}
+.circuit-overlay > canvas,
+.circuit-particles {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.circuit-overlay > canvas {
+  opacity: 0.9;
+}
+.circuit-overlay > canvas.circuit-power {
+  opacity: calc(var(--charge) * 0.68);
+  transition: opacity 100ms ease;
+  will-change: opacity;
+}
+.circuit-carrier {
+  --copper: 255, 165, 109;
+  --core: 255, 235, 201;
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: calc(17px + var(--charge) * 15px);
+  height: 1.8px;
+  border-radius: 85% 2px 2px 85%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(var(--copper), 0.16) 30%,
+    rgba(var(--copper), 0.73) 77%,
+    rgb(var(--core))
+  );
+  offset-anchor: 100% 50%;
+  offset-rotate: auto;
+  will-change: offset-distance;
+  opacity: calc(0.78 + var(--charge) * 0.22);
+  filter: drop-shadow(0 0 2px rgba(var(--copper), 0.85));
+}
+.circuit-carrier.cool {
+  --copper: 108, 197, 212;
+  --core: 207, 247, 245;
+}
+.circuit-carrier[hidden] {
+  display: none;
+}
+.circuit-carrier::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translate(45%, -50%);
+  width: calc(2.8px + var(--charge) * 2px);
+  height: calc(2.8px + var(--charge) * 2px);
+  border-radius: 50%;
+  background: rgb(var(--core));
+  box-shadow: 0 0 calc(3px + var(--charge) * 7px) rgba(var(--copper), 0.92);
+}
+.circuit-carrier.charge {
+  width: calc(15px + var(--charge) * 30px);
+  height: calc(1.4px + var(--charge) * 1.35px);
+  opacity: var(--charge);
+  filter: drop-shadow(0 0 3px rgb(var(--copper)));
+}
+.circuit-carrier.click {
+  --copper: 255, 150, 78;
+  --core: 255, 245, 218;
+  width: 44px;
+  height: 2.5px;
+  opacity: 1;
+  z-index: 2;
+  filter: drop-shadow(0 0 4px #ff9856);
+}
+.circuit-carrier.click::after {
+  height: 4.8px;
+  width: 4.8px;
+  box-shadow: 0 0 7px #ffd9af;
+}
+.circuit-impact {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #ffcd99;
+  border-radius: 50%;
+  box-shadow: 0 0 9px #ff995a99;
+}
+html[data-motion="on"] .circuit-impact {
+  animation: circuit-contact 0.63s ease-out both;
+}
+@keyframes circuit-contact {
+  from {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.28);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.8);
+  }
+}
+html[data-motion="off"] .circuit-carrier,
+html[data-motion="off"] .circuit-impact {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .circuit-carrier,
+  .circuit-impact {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .circuit-carrier {
+    height: 1.5px;
+  }
+  .circuit-overlay > canvas {
+    opacity: 0.78;
+  }
+}

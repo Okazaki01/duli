@@ -1,0 +1,19 @@
+FROM golang:1.26-bookworm AS builder
+RUN apt-get update && apt-get install -y --no-install-recommends libsqlite3-dev curl xz-utils \
+    && rm -rf /var/lib/apt/lists/*
+RUN curl -fL --retry 2 -o /tmp/llvm-mingw.tar.xz https://github.com/mstorsjo/llvm-mingw/releases/download/20261202/llvm-mingw-20261202-ucrt-ubuntu-22.04-x86_64.tar.xz \
+    && echo 'a6e2251b0e80035795726afe6b8f5be7c095826ff28434188ce18c4b82f0802b  /tmp/llvm-mingw.tar.xz' | sha256sum -c - \
+    && mkdir -p /opt/llvm-mingw && tar -xf /tmp/llvm-mingw.tar.xz -C /opt/llvm-mingw --strip-components=1 \
+    && cp /usr/include/sqlite3.h /usr/include/sqlite3ext.h /opt/llvm-mingw/x86_64-w64-mingw32/include/ \
+    && rm /tmp/llvm-mingw.tar.xz
+WORKDIR /src
+COPY . .
+RUN mkdir -p /opt/duckdb && cp duckdb.lib /opt/duckdb/libduckdb.a
+RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build \
+    PATH="/opt/llvm-mingw/bin:$PATH" GOMAXPROCS=3 CGO_ENABLED=1 GOOS=windows GOARCH=amd64 \
+    CC=x86_64-w64-mingw32-clang CXX=x86_64-w64-mingw32-clang++ CGO_LDFLAGS="-static -L/opt/duckdb" \
+    go build -p 3 -buildvcs=false -tags "sqlite_fts5 duckdb_use_lib" \
+    -ldflags="-w -s -X github.com/Tencent/WeKnora/internal/handler.Edition=lite -X github.com/Tencent/WeKnora/internal/handler.Version=v0.9.0-duli-local -X google.golang.org/protobuf/reflect/protoregistry.conflictPolicy=warn" \
+    -o /out/WeKnora-lite.exe ./cmd/server
+FROM scratch
+COPY --from=builder /out/WeKnora-lite.exe /

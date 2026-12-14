@@ -1,0 +1,207 @@
+#!/usr/bin/python3
+"""Fixed, read-only host collector. Install root-owned; invoke through sudoers."""
+import datetime as dt
+import json
+import os
+import re
+import selectors
+import signal
+import socket
+import ssl
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+project_file = Path('/etc/duli-control-admin/compose-project')
+PROJECT = project_file.read_text(encoding='ascii').strip() if project_file.exists() else 'duli-control-nonprod'
+CONTAINERS = {name: f'{PROJECT}-{name}-1' for name in ('api', 'edge', 'database')}
+LIMIT = 65536
+LINES = 150
+
+
+def redact(text):
+    text = re.sub(r'-----BEGIN [^-]*PRIVATE KEY-----[\s\S]*?(?:-----END [^-]*PRIVATE KEY-----|\Z)',
+                  '[REDACTED PRIVATE KEY]', text, flags=re.I)
+    text = re.sub(r'(?i)([a-z][a-z0-9+.-]*://[^\s/:@]+:)[^\s/@]+@', r'\1[REDACTED]@', text)
+    text = re.sub(r'(?i)\bBearer\s+[A-Za-z0-9._~+\-/=]+', 'Bearer [REDACTED]', text)
+    text = re.sub(r'''(?ix)(["']?(?:password|passwd|pwd|secret|token|authorization|api[_-]?key|access[_-]?key|client[_-]?secret|private[_-]?key|cookie|set-cookie)["']?\s*[:=]\s*)("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^\s,;&]+)''', r'\1[REDACTED]', text)
+    return text
+
+
+def run_bounded(args, limit=LIMIT, timeout=12):
+    """Never buffer unbounded child output, even for a giant single log line."""
+    proc = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, start_new_session=True,
+                            env={'PATH': '/usr/sbin:/usr/bin:/sbin:/bin', 'LANG': 'C.UTF-8'})
+    sel = selectors.DefaultSelector()
+    sel.register(proc.stdout, selectors.EVENT_READ)
+    chunks, size, deadline, truncated = [], 0, time.monotonic() + timeout, False
+    try:
+        while time.monotonic() < deadline:
+            events = sel.select(max(0, min(0.2, deadline - time.monotonic())))
+            if not events:
+                if proc.poll() is not None:
+                    break
+                continue
+            block = os.read(proc.stdout.fileno(), min(8192, limit + 1 - size))
+            if not block:
+                break
+            chunks.append(block)
+            size += len(block)
+            if size > limit:
+                truncated = True
+                break
+        else:
+            truncated = True
+    finally:
+        if proc.poll() is None:
+            os.killpg(proc.pid, signal.SIGKILL)
+        proc.wait(timeout=2)
+        sel.close()
+        proc.stdout.close()
+    data = b''.join(chunks)[:limit]
+    return proc.returncode, data.decode('utf-8', errors='replace'), truncated
+
+
+def verified(name):
+    expected = CONTAINERS[name]
+    fmt = '{{.Name}}|{{index .Config.Labels "com.docker.compose.project"}}|{{index .Config.Labels "com.docker.compose.service"}}|{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}'
+    rc, output, cut = run_bounded(['/usr/bin/docker', 'inspect', '--format', fmt, expected], 4096, 5)
+    values = output.strip().split('|')
+    if rc != 0 or cut or len(values) != 5 or values[:3] != ['/' + expected, PROJECT, name]:
+        return None
+    status = values[3] if values[3] in ('created', 'running', 'paused', 'restarting', 'removing', 'exited', 'dead') else 'unknown'
+    health = values[4] if values[4] in ('none', 'starting', 'healthy', 'unhealthy') else 'unknown'
+    return {'name': expected, 'status': status, 'health': health}
+
+
+def resources():
+    def cpu_ticks():
+        with open('/proc/stat', encoding='ascii') as f:
+            parts = f.readline().split()
+        values = [int(x) for x in parts[1:9]]
+        return sum(values), values[3] + values[4]
+    total_before, idle_before = cpu_ticks()
+    time.sleep(0.2)
+    total_after, idle_after = cpu_ticks()
+    total_delta = total_after - total_before
+    cpu_percent = round(100 * (1 - (idle_after - idle_before) / total_delta), 1) if total_delta > 0 else None
+    mem = {}
+    with open('/proc/meminfo', encoding='ascii') as f:
+        for line in f:
+            if line.startswith(('MemTotal:', 'MemAvailable:')):
+                parts = line.split()
+                mem[parts[0][:-1]] = int(parts[1]) * 1024
+    with open('/proc/loadavg', encoding='ascii') as f:
+        load = [float(x) for x in f.read(128).split()[:3]]
+    with open('/proc/uptime', encoding='ascii') as f:
+        uptime = float(f.read(128).split()[0])
+    disk = os.statvfs('/')
+    volumes = {}
+    if PROJECT == 'duli-hk-account':
+        data_disk = os.statvfs('/var/lib/docker')
+        volumes = {'dataDiskTotalBytes': data_disk.f_blocks * data_disk.f_frsize,
+                   'dataDiskAvailableBytes': data_disk.f_bavail * data_disk.f_frsize}
+    return {'cpuPercent': cpu_percent, 'memoryTotalBytes': mem.get('MemTotal'), 'memoryAvailableBytes': mem.get('MemAvailable'),
+            'load': load, 'uptimeSeconds': uptime, 'cpuCount': os.cpu_count(),
+            'diskTotalBytes': disk.f_blocks * disk.f_frsize, 'diskAvailableBytes': disk.f_bavail * disk.f_frsize,
+            **volumes}
+
+
+def hong_kong_certificate():
+    domain = 'api.duli-ai.cn'
+    checked = dt.datetime.now(dt.timezone.utc)
+    certificate = {'domain': domain, 'checkedAtUtc': checked.isoformat(), 'renewal': {'manager': 'caddy'}}
+    try:
+        with socket.create_connection(('127.0.0.1', 443), timeout=3) as tcp:
+            with ssl.create_default_context().wrap_socket(tcp, server_hostname=domain) as tls:
+                expires = dt.datetime.fromtimestamp(ssl.cert_time_to_seconds(tls.getpeercert()['notAfter']), dt.timezone.utc)
+        remaining = (expires - checked).days
+        certificate.update(expiresAtUtc=expires.isoformat(), daysRemaining=remaining,
+                           status='WARNING' if remaining < 7 else 'OK', issues=[])
+    except OSError:
+        certificate.update(status='CRITICAL', issues=['CERTIFICATE_METADATA_UNAVAILABLE'])
+    return {'certificate': certificate}
+
+
+def maintenance():
+    if PROJECT == 'duli-hk-account':
+        return hong_kong_certificate()
+    try:
+        with open('/var/lib/duli-maintenance/status.json', encoding='utf-8') as f:
+            value = json.load(f)
+        issues = value.get('issues', [])
+        certificate = value.get('certificate', {})
+        renewal = certificate.get('renewal', {})
+        publication = certificate.get('publication', {})
+        projection = {key: certificate.get(key) for key in ('domain','checkedAtUtc','expiresAtUtc','daysRemaining','status','dnsCredentialConfigured','timerActive')}
+        projection['issues'] = [s for s in certificate.get('issues', [])[:30] if isinstance(s,str) and re.fullmatch(r'[A-Z0-9_]{1,100}',s)]
+        projection['renewal'] = {key: renewal.get(key) for key in ('mode','state','result','updatedAtUtc')}
+        projection['lastRenewedAtUtc'] = certificate.get('last-renewed', {}).get('updatedAtUtc')
+        projection['publication'] = {key: publication.get(key) for key in ('state','result','updatedAtUtc')}
+        projection['pendingDnsCount'] = len(certificate.get('pendingDns', []))
+        recovered = value.get('incidents', {}).get('recentlyRecovered', [])
+        recovered_projection = [{key: item.get(key) for key in ('code','firstSeenAtUtc','lastSeenAtUtc','recoveredAtUtc')}
+                                for item in recovered[-10:] if isinstance(item,dict) and re.fullmatch(r'[A-Z0-9_]{1,100}',str(item.get('code','')))]
+        return {'atUtc': str(value.get('atUtc', ''))[:50],
+                'status': value.get('status') if value.get('status') in ('OK', 'WARNING', 'CRITICAL') else 'UNKNOWN',
+                'issues': [s for s in issues[:30] if isinstance(s, str) and re.fullmatch(r'[A-Z0-9_]{1,100}', s)],
+                'certificate': projection, 'recentlyRecovered': recovered_projection}
+    except (OSError, ValueError, TypeError, AttributeError):
+        return {'status': 'UNKNOWN', 'issues': []}
+
+
+def snapshot():
+    containers = []
+    for name in CONTAINERS:
+        item = verified(name)
+        if item is None:
+            containers.append({'name': CONTAINERS[name], 'status': 'unavailable', 'health': 'unknown'})
+            continue
+        rc, output, cut = run_bounded(['/usr/bin/docker', 'stats', '--no-stream', '--format',
+                                       '{{json .}}', CONTAINERS[name]], 8192, 8)
+        if rc == 0 and not cut:
+            try:
+                stats = json.loads(output)
+                item['stats'] = {key: str(stats.get(key, ''))[:100] for key in ('CPUPerc', 'MemUsage', 'MemPerc', 'PIDs')}
+            except (ValueError, TypeError, AttributeError):
+                pass
+        containers.append(item)
+    return {'resources': resources(), 'containers': containers, 'maintenance': maintenance()}
+
+
+def logs(name):
+    if name in CONTAINERS:
+        if not verified(name):
+            raise RuntimeError('container identity unavailable')
+        args = ['/usr/bin/docker', 'logs', '--tail', str(LINES), CONTAINERS[name]]
+    elif name in ('check', 'backup'):
+        args = ['/usr/bin/journalctl', '--no-pager', '-n', str(LINES), '-o', 'cat', '-u', f'duli-control-{name}.service']
+    else:
+        raise ValueError('invalid source')
+    rc, output, truncated = run_bounded(args)
+    # Final clipping is after redaction as well; escape occurs at the HTML textContent sink.
+    cleaned = '\n'.join(redact(output).splitlines()[-LINES:])
+    cleaned = cleaned.encode('utf-8')[:LIMIT].decode('utf-8', errors='ignore')
+    return {'source': name, 'text': cleaned, 'truncated': truncated, 'ok': rc == 0 or truncated}
+
+
+def main():
+    if os.geteuid() != 0:
+        raise SystemExit('root required')
+    if sys.argv[1:] == ['snapshot']:
+        result = snapshot()
+    elif len(sys.argv) == 3 and sys.argv[1] == 'logs' and sys.argv[2] in (*CONTAINERS, 'check', 'backup'):
+        result = logs(sys.argv[2])
+    else:
+        raise SystemExit('invalid command')
+    print(json.dumps(result, ensure_ascii=False, separators=(',', ':')))
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+        print('{"error":"COLLECTION_FAILED"}')
+        raise SystemExit(1)

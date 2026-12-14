@@ -1,0 +1,92 @@
+.local-tools {
+  color: #d3dfe2;
+  min-width: 0;
+  --lt-muted: #9aadb4;
+  --lt-line: #3c5057;
+}
+.local-tools .page-heading { margin-bottom: 20px; }
+.lt-intro {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  border: 1px solid #516a73;
+  border-radius: 14px;
+  background: linear-gradient(115deg, #26363b, #1c272b);
+}
+.lt-intro-icon { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border: 1px solid #607b85; border-radius: 12px; color: #c5d8de; background: #34474d; }
+.lt-intro strong { color: #e0ebed; font-size: 14px; }
+.lt-intro p { color: #adc0c7; font-size: 12px; line-height: 1.8; margin: 5px 0 0; }
+.lt-panel { min-width: 0; margin: 14px 0; padding: 22px; border: 1px solid var(--lt-line); border-radius: 14px; background: #1d272b; }
+.lt-panel h2 { margin: 5px 0 10px; font-size: 19px; color: #e0eaed; }
+.lt-panel h3 { margin: 0; color: #e0eaed; }
+.lt-panel p, .lt-panel li { line-height: 1.75; font-size: 12px; }
+.lt-panel ul { padding-left: 20px; }
+.lt-section-head, .lt-history-title, .lt-excerpt-head, .lt-row, .lt-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lt-section-head > svg { color: #98b4be; }
+.lt-step { font-size: 10px; letter-spacing: 1.2px; color: #90aab3; }
+.lt-muted { color: var(--lt-muted) !important; font-size: 12px; line-height: 1.7; }
+.lt-fields { display: grid; gap: 17px; padding: 0; margin: 18px 0; border: 0; min-width: 0; }
+.lt-fields label:not(.lt-check), .lt-limits label { display: grid; gap: 7px; font-size: 12px; color: #c1d1d6; min-width: 0; }
+.lt-fields label span { color: #8ea4ac; }
+.local-tools input:not([type="checkbox"]), .local-tools select {
+  display: block; width: 100%; min-width: 0; min-height: 39px; padding: 9px 10px;
+  color: #e1eaed; border: 1px solid #4b6068; border-radius: 8px; background: #172125;
+}
+.local-tools input[readonly] { color: #a3b4ba; background: #222d31; }
+.local-tools input[type="checkbox"] { width: 16px; height: 16px; flex: 0 0 16px; accent-color: #98b6c0; }
+.local-tools input::placeholder { color: #80939b; }
+.lt-grid-two, .lt-limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.lt-year-hint { align-self: end; padding: 9px 0; color: var(--lt-muted); font-size: 12px; line-height: 1.5; }
+.lt-scope-list, .lt-history { display: grid; gap: 10px; }
+.lt-scope, .lt-history-item, .lt-excerpt { padding: 14px; border: 1px solid #3c4f56; border-radius: 10px; background: #182226; }
+.lt-scope-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12px; }
+.lt-scope-grid { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(180px, 1.6fr) minmax(75px, .55fr) minmax(75px, .55fr); gap: 10px; }
+.lt-scope small { display: inline-block; margin-top: 8px; color: #8ea3ab; }
+.lt-row { justify-content: flex-start; flex-wrap: wrap; }
+.lt-actions { justify-content: flex-start; flex-wrap: wrap; margin-top: 16px; }
+.lt-actions button, .lt-panel > button, .lt-history-item > button { flex: 0 0 auto; }
+.lt-label-title { display: block; margin-bottom: 8px; color: #c7d6da; font-size: 12px; }
+.lt-check-row { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.local-tools .lt-check { display: inline-flex; align-items: flex-start; gap: 9px; color: #c8d7db; font-size: 12px; line-height: 1.6; }
+.lt-check input { margin: 1px 0 0; }
+.lt-consent { display: flex !important; padding: 13px; margin: 14px 0; border: 1px solid #60767e; border-radius: 9px; background: #29393e; }
+.lt-details { min-width: 0; color: #aabdc4; font-size: 12px; }
+.lt-details summary { padding: 7px 0; cursor: pointer; color: #bed1d7; }
+.lt-details .lt-limits { margin: 8px 0; }
+.lt-details p { overflow-wrap: anywhere; }
+.lt-preview { border-color: #657e87; background: #253338; }
+.lt-inline-warning, .lt-invalid { color: #dfc59e !important; font-size: 12px; line-height: 1.7; }
+.lt-scope .lt-inline-warning { margin: 8px 0 0; }
+.lt-error, .lt-notice { padding: 12px 14px; margin: 12px 0; border-radius: 9px; font-size: 12px; line-height: 1.7; }
+.lt-error { color: #ecc6be; background: #3a2d2c; border: 1px solid #805e59; }
+.lt-notice { color: #d8d3ba; background: #30332d; border: 1px solid #686b56; }
+.lt-error button, .lt-notice button, .lt-text-button { padding: 2px 4px; color: #bed7df; background: transparent; text-decoration: underline; text-underline-offset: 3px; font-size: 12px; }
+.lt-tabs { display: flex; gap: 8px; margin: 18px 0 5px; overflow-x: auto; }
+.lt-tabs button { flex: 0 0 auto; padding: 9px 13px; border: 1px solid #42575e; border-radius: 8px; background: #182226; color: #aabdc4; }
+.lt-tabs button[aria-selected="true"] { background: #344a51; border-color: #809ba4; color: #edf4f5; }
+.lt-result { margin-top: 22px; padding-top: 19px; border-top: 1px solid #405258; }
+.lt-result .lt-section-head > span { color: #9fb4bc; font-size: 11px; }
+.lt-excerpt { margin: 10px 0; }
+.lt-excerpt-head { flex-wrap: wrap; }
+.lt-excerpt-head > div { display: flex; gap: 8px; align-items: center; font-size: 12px; }
+.lt-excerpt-head svg { color: #abc3cb; }
+.lt-excerpt-text { color: #d3dfe2; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lt-empty { padding: 18px; border: 1px dashed #475a60; border-radius: 9px; color: #9aadb4; text-align: center; }
+.lt-history-item p { margin: 7px 0; color: #aebfc5; overflow-wrap: anywhere; }
+.lt-history-title { flex-wrap: wrap; font-size: 12px; }
+.lt-history-title span { color: #bdd0d6; }
+.lt-history-item > button { margin: 5px 0; }
+.lt-call { display: grid; gap: 3px; padding: 9px 0; border-top: 1px solid #36494f; color: #aec0c6; }
+@media (max-width: 760px) {
+  .lt-scope-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lt-panel { padding: 17px; }
+}
+@media (max-width: 480px) {
+  .lt-grid-two, .lt-limits { grid-template-columns: 1fr; }
+  .lt-intro { padding: 16px; gap: 12px; }
+  .lt-intro-icon { flex-basis: 36px; height: 36px; }
+  .lt-section-head { align-items: flex-start; flex-wrap: wrap; }
+  .lt-history-title { align-items: flex-start; }
+}

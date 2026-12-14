@@ -1,0 +1,44 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+out/
+.desktop/
+apps/zhiheng/client/public/pdfjs/
+__pycache__/
+*.pyc
+bin/
+obj/
+
+# Local runtime, databases & secrets
+.local/
+.env
+.env.*
+!.env.example
+!*.env.example
+secrets/
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.dpapi
+*.key
+*.pem
+*.pass
+vault.key
+
+# Private study materials, textbooks & model weights
+data/raw/
+data/private/
+data/textbooks/
+assets/models/**/*.onnx
+官方资产库/
+
+# Local workspace outputs, releases & backups
+work/
+workspaces/
+软件本体（成品）/
+文件备份区/
+.DS_Store
+Thumbs.db

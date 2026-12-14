@@ -1,0 +1,194 @@
+.app-shell.harness-mode .harness-console {
+  --hc-bg: #14191d;
+  --hc-panel: #1c242a;
+  --hc-raised: #263138;
+  --hc-border: #34434b;
+  --hc-text: #e5ebed;
+  --hc-subtle: #91a0a8;
+  font-family: Inter, 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+}
+.app-shell.harness-mode .harness-console .hc-sidebar { flex-basis: 244px; padding: 25px 15px 15px; border-color: #303b42; background: linear-gradient(165deg, #222c32, #192127 58%, #182026); }
+.app-shell.harness-mode .harness-console .hc-brand { gap: 12px; padding: 0 5px 26px; }
+.app-shell.harness-mode .harness-console .hc-brand-mark { width: 35px; height: 39px; border: 1px solid #88745f; border-radius: 5px 11px 5px 11px; background: linear-gradient(145deg, #554a3c, #2b3439); box-shadow: inset 0 1px #cbb39135; color: #e2c6a4; font-family: 'STKaiti', 'KaiTi', serif; font-size: 24px; }
+.app-shell.harness-mode .harness-console .hc-brand strong { color: #ecedef; font-size: 14px; letter-spacing: .5px; }
+.app-shell.harness-mode .harness-console .hc-brand small { margin-top: 5px; color: #8d9ca4; font-size: 10px; letter-spacing: .5px; }
+.app-shell.harness-mode .harness-console .hc-new-chat { gap: 10px; min-height: 43px; padding: 11px 14px; border-color: #6f6457; border-radius: 8px; background: linear-gradient(115deg, #494238, #343b3c); color: #ecdfce; box-shadow: inset 0 1px #d3bd9b16; font-size: 12px; }
+.app-shell.harness-mode .harness-console .hc-new-chat:hover:not(:disabled) { border-color: #b89a75; background: #514a3f; }
+.app-shell.harness-mode .harness-console .hc-section-title { padding: 12px 7px 9px; color: #82939d; font-size: 10px; letter-spacing: .8px; }
+.app-shell.harness-mode .harness-console .hc-project { margin-bottom: 15px; }
+.app-shell.harness-mode .harness-console .hc-project-title { gap: 8px; padding: 8px 7px; color: #b8c5cc; font-size: 11px; }
+.app-shell.harness-mode .harness-console .hc-project-title > svg { color: #8c9da5; }
+.app-shell.harness-mode .harness-console .hc-chat-link { margin: 2px 0; padding: 10px 12px; border-radius: 6px; color: #9fadb5; font-size: 11px; }
+.app-shell.harness-mode .harness-console .hc-chat-link:hover { background: #2b363d; color: #e1e8eb; }
+.app-shell.harness-mode .harness-console .hc-chat-link.active { background: #33414a; box-shadow: inset 2px 0 #cfac81, inset 0 1px #8097a311; color: #edf0f1; }
+.app-shell.harness-mode .harness-console .hc-add-project-chat { margin-top: 4px; color: #8498a3 !important; font-size: 10px !important; }
+.app-shell.harness-mode .harness-console .hc-sidebar-footer { gap: 5px; border-color: #34414a; }
+.app-shell.harness-mode .harness-console .hc-sidebar-footer button { color: #9baeb8; font-size: 11px; }
+.app-shell.harness-mode .harness-console .hc-main { background: radial-gradient(ellipse at 65% 0, #32434d26, transparent 55%), #151c21; }
+.app-shell.harness-mode .harness-console .hc-top { gap: 15px; flex-basis: 65px; border-color: #303d45; background: #1b242b; padding-left: 28px; }
+.app-shell.harness-mode .harness-console .hc-top-title { gap: 12px; }
+.app-shell.harness-mode .harness-console .hc-top-title strong { font-size: 13px; letter-spacing: .2px; }
+.app-shell.harness-mode .harness-console .hc-top-label { max-width: 150px; overflow: hidden; color: #81939d; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.app-shell.harness-mode .harness-console .hc-pill { padding: 4px 7px; border-color: #465763; border-radius: 4px; color: #a7bfcb; font-size: 9px; letter-spacing: .3px; }
+.app-shell.harness-mode .harness-console .hc-tabs-row { display: flex; flex: 0 0 47px; align-items: center; gap: 20px; min-width: 0; padding: 0 28px; border-bottom: 1px solid #303e46; background: #1a2228; }
+.app-shell.harness-mode .harness-console .hc-view-tabs { flex: 0 0 auto; align-self: stretch; gap: 25px; padding: 0; border: 0; background: transparent; }
+.app-shell.harness-mode .harness-console .hc-view-tabs button { display: flex; align-items: center; gap: 7px; padding: 0 1px; color: #7e939f; font-size: 11px; }
+.app-shell.harness-mode .harness-console .hc-view-tabs button[aria-selected='true'] { color: #e2d4c2; }
+.app-shell.harness-mode .harness-console .hc-view-tabs button[aria-selected='true']::after { bottom: 0; height: 2px; background: #c6a178; }
+.app-shell.harness-mode .harness-console .hc-top-workspace { display: flex; align-items: center; gap: 7px; min-width: 0; margin-left: auto; padding: 6px 0 6px 15px; border-left: 1px solid #36454e; color: #899eaa; font: 10px/1.6 'Cascadia Code', Consolas, 'Microsoft YaHei', monospace; }
+.app-shell.harness-mode .harness-console .hc-top-workspace > svg { flex: 0 0 auto; color: #a28d73; }
+.app-shell.harness-mode .harness-console .hc-top-workspace > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-shell.harness-mode .harness-console .hc-thread { width: min(880px, calc(100% - 96px)); padding: 34px 0 22px; }
+.app-shell.harness-mode .harness-console .hc-welcome { align-items: stretch; justify-content: center; min-height: min(47vh, 450px); max-width: 690px; margin: 0 auto; text-align: left; }
+.app-shell.harness-mode .harness-console .hc-welcome-heading { display: flex; gap: 17px; align-items: center; }
+.app-shell.harness-mode .harness-console .hc-welcome-mark { flex: 0 0 46px; height: 49px; margin: 0; border-color: #786c5d; border-radius: 11px; background: linear-gradient(145deg, #514b40, #283740); color: #d4b68f; box-shadow: 0 8px 24px #0002; }
+.app-shell.harness-mode .harness-console .hc-welcome-heading > div > span { color: #98a9b2; font-size: 11px; letter-spacing: 1px; }
+.app-shell.harness-mode .harness-console .hc-welcome h1 { margin: 8px 0 0; color: #e8ecec; font-size: clamp(22px, 2.1vw, 30px); font-weight: 500; letter-spacing: .2px; line-height: 1.4; }
+.app-shell.harness-mode .harness-console .hc-welcome > p { margin: 19px 0 25px 63px; color: #879da9; font-size: 12px; line-height: 1.8; }
+.app-shell.harness-mode .harness-console .hc-start-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-left: 63px; }
+.app-shell.harness-mode .harness-console .hc-start-actions button { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 16px 14px; border: 1px solid #3a4952; border-radius: 9px; background: linear-gradient(135deg, #25333c, #202b33); text-align: left; transition: border-color .15s, background .15s; }
+.app-shell.harness-mode .harness-console .hc-start-actions button > svg:first-child { flex: 0 0 auto; color: #ad997d; }
+.app-shell.harness-mode .harness-console .hc-start-actions button > svg:last-child { flex: 0 0 auto; margin-left: auto; color: #7f97a4; }
+.app-shell.harness-mode .harness-console .hc-start-actions button:hover { border-color: #8a7a65; background: #2a3942; }
+.app-shell.harness-mode .harness-console .hc-start-actions button span { display: grid; gap: 7px; }
+.app-shell.harness-mode .harness-console .hc-start-actions strong { color: #cfdbe1; font-size: 12px; font-weight: 500; }
+.app-shell.harness-mode .harness-console .hc-start-actions small { color: #7f96a3; font-size: 10px; line-height: 1.5; }
+.app-shell.harness-mode .harness-console .hc-connect-note { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: 20px 0 0 63px; color: #91a4ad; font-size: 10px; }
+.app-shell.harness-mode .harness-console .hc-connect-note button { display: flex; align-items: center; gap: 4px; padding: 5px 0; background: transparent; color: #c3ad8c; font-size: 11px; }
+.app-shell.harness-mode .harness-console .hc-user-message { width: min(82%, 720px); }
+.app-shell.harness-mode .harness-console .hc-user-label { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-bottom: 8px; color: #b2c0c8; font-size: 11px; }
+.app-shell.harness-mode .harness-console .hc-user-label time { color: #6e8694; font-size: 9px; }
+.app-shell.harness-mode .harness-console .hc-user-bubble { max-width: 100%; padding: 17px 21px; border-color: #3c5361; border-radius: 12px 12px 3px 12px; background: linear-gradient(130deg, #2b3c47, #25343e); color: #dbe6ec; box-shadow: 0 5px 16px #0002; font-size: 13px; line-height: 1.85; }
+.app-shell.harness-mode .harness-console .hc-turn { margin-bottom: 44px; }
+.app-shell.harness-mode .harness-console .hc-turn-meta { display: flex; align-items: center; gap: 10px; margin: 23px 0 12px; text-align: left; color: #7893a3; font-size: 10px; }
+.app-shell.harness-mode .harness-console .hc-turn-status { margin-left: auto; color: #a69c87; }
+.app-shell.harness-mode .harness-console .hc-turn-status.is-complete { color: #81aba3; }
+.app-shell.harness-mode .harness-console .hc-answer { margin: 0 0 25px; padding: 16px 0 5px; }
+.app-shell.harness-mode .harness-console .hc-answer-head { margin-bottom: 15px; }
+.app-shell.harness-mode .harness-console .hc-answer-head strong { color: #d4dce1; font-size: 12px; font-weight: 500; }
+.app-shell.harness-mode .harness-console .hc-bot-icon { width: 28px; height: 28px; border-color: #746751; border-radius: 7px; background: #3d3b31; color: #cab28f; }
+.app-shell.harness-mode .harness-console .hc-prose { color: #c9d5dc; font-size: 14px; line-height: 1.9; letter-spacing: .1px; }
+.app-shell.harness-mode .harness-console .hc-activity { border-color: #354650; border-radius: 7px; background: #1d2931; }
+.app-shell.harness-mode .harness-console .hc-activity summary { padding: 10px 13px; color: #99aeba; font-size: 11px; font-weight: 400; }
+.app-shell.harness-mode .harness-console .hc-activity summary:hover { background: #263640; }
+.app-shell.harness-mode .harness-console .hc-tool-symbol { width: 22px; height: 22px; border: 0; background: #2a3b44; color: #8ba8b8; }
+.app-shell.harness-mode .harness-console .hc-tool-part pre { border-color: #344650; background: #162128; color: #a9bfcc; }
+.app-shell.harness-mode .harness-console .hc-compose-area { width: min(880px, calc(100% - 96px)); padding-bottom: 17px; }
+.app-shell.harness-mode .harness-console .hc-composer { overflow: visible; border: 1px solid #465e6c; border-radius: 13px; background: linear-gradient(140deg, #26343f, #202c36); box-shadow: inset 0 1px #aec5d20b, 0 12px 40px #050c123b; }
+.app-shell.harness-mode .harness-console .hc-composer:focus-within { border-color: #849fae; box-shadow: 0 0 0 2px #7496a514, 0 12px 40px #050c123b; }
+.app-shell.harness-mode .harness-console .hc-composer .hc-composer-input textarea[aria-label], .app-shell.harness-mode .harness-console .hc-input-mirror { min-height: 85px; padding: 18px 20px 8px; font-size: 13px; line-height: 1.75; }
+.app-shell.harness-mode .harness-console .hc-composer-bar { min-height: 45px; padding: 7px 12px 10px; }
+.app-shell.harness-mode .harness-console .hc-select-label select { max-width: 230px; min-height: 29px; padding: 5px 9px; border: 1px solid #425764; background: #21313c; color: #b9cbd6; font-size: 10px; }
+.app-shell.harness-mode .harness-console .hc-send { width: 32px; height: 32px; border: 1px solid #cab395; border-radius: 9px; background: linear-gradient(140deg, #d4bb98, #ad9069); color: #272c2b !important; box-shadow: inset 0 1px #fff3; }
+.app-shell.harness-mode .harness-console .hc-send:disabled { opacity: .36; }
+.app-shell.harness-mode .harness-console .hc-compose-foot { padding: 11px 2px 0; color: #647f90; font-size: 9px; }
+.app-shell.harness-mode .harness-console .hc-compose-foot .hc-link { color: #9d998a !important; font-size: 10px !important; }
+.app-shell.harness-mode .harness-console .hc-bound-resource { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin: 0 17px 6px; color: #a8bdc8; font-size: 10px; }
+.app-shell.harness-mode .harness-console .hc-review { margin-bottom: 12px; border-color: #586454; border-radius: 9px; background: #202c2f; }
+.app-shell.harness-mode .harness-console .hc-review > details > summary { padding: 15px 16px; color: #d0c1aa; }
+.app-shell.harness-mode .harness-console .hc-review .hc-primary { margin-top: 5px; }
+.app-shell.harness-mode .harness-console .hc-primary { border: 1px solid #b39a79; border-radius: 7px; background: #c2a783; color: #232c30 !important; font-weight: 600; }
+.app-shell.harness-mode .harness-console .hc-primary:hover:not(:disabled) { background: #d2b895; }
+.app-shell.harness-mode .harness-console .hc-mention-panel { border-color: #4b6473; background: #202d36; box-shadow: 0 16px 50px #0007; }
+.app-shell.harness-mode .harness-console .hc-mention-tabs { border-color: #3d515f; }
+.app-shell.harness-mode .harness-console .hc-mention-tabs button[aria-selected='true'], .app-shell.harness-mode .harness-console .hc-mention-item.is-active { background: #364c5a; }
+.app-shell.harness-mode .harness-console .hc-mention-notice { color: #b1a38d; font-size: 10px; }
+.app-shell.harness-mode .harness-console .trace-panel { background: #182129; }
+.app-shell.harness-mode .harness-console .trace-toolbar, .app-shell.harness-mode .harness-console .trace-timeline { border-color: #344954; background: #1e2b34; }
+.app-shell.harness-mode .harness-console .trace-row.is-selected { background: #304553; border-left-color: #cfac81; }
+.app-shell.harness-mode .harness-console .trace-detail { border-color: #3d5361; background: #1b2932; }
+
+.app-shell.harness-mode .harness-console .hc-modal-backdrop { padding: 24px; background: #080e14bf; backdrop-filter: blur(9px); }
+.app-shell.harness-mode .harness-console .hc-modal { width: min(690px, 100%); max-height: min(88dvh, 850px); border-color: #53626a; border-radius: 15px; background: #202a32; box-shadow: 0 30px 100px #0009, inset 0 1px #a3b7c21a; }
+.app-shell.harness-mode .harness-console .hc-dialog-settings { width: min(920px, 100%); }
+.app-shell.harness-mode .harness-console .hc-dialog-project { width: min(790px, 100%); }
+.app-shell.harness-mode .harness-console .hc-dialog-assistant { width: min(650px, 100%); }
+.hc-assistant-form textarea { width:100%; min-height:110px; resize:vertical; padding:10px 12px; border:1px solid #485e6b; border-radius:7px; background:#16232d; color:#dce6ed; font:inherit; line-height:1.6; }
+.hc-assistant-form p { font-size:12px; color:#aabdc8; line-height:1.6; }
+.hc-assistant-return { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; padding:6px 10px; border:1px solid #477273; border-radius:6px; color:#b7d8d2; font-size:12px; }
+.hc-assistant-return button { padding:3px 9px; font-size:12px; }
+.app-shell.harness-mode .harness-console .hc-modal-head { flex: 0 0 auto; gap: 15px; padding: 25px 27px 22px; border-color: #3b4d58; background: linear-gradient(115deg, #2a3740, #202b33); }
+.app-shell.harness-mode .harness-console .hc-modal-heading { display: flex; align-items: center; gap: 15px; min-width: 0; }
+.app-shell.harness-mode .harness-console .hc-modal-symbol { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border: 1px solid #70695c; border-radius: 10px; background: #3a3e3b; color: #c8ad89; }
+.app-shell.harness-mode .harness-console .hc-modal-heading h2 { margin: 0; color: #e5e9eb; font-size: 18px; font-weight: 500; letter-spacing: .3px; line-height: 1.5; }
+.app-shell.harness-mode .harness-console .hc-modal-heading p { margin: 6px 0 0; color: #92a7b4; font-size: 11px; line-height: 1.6; }
+.app-shell.harness-mode .harness-console .hc-modal-head > .hc-icon-button { flex: 0 0 32px; align-self: flex-start; color: #91a6b1; }
+.app-shell.harness-mode .harness-console .hc-dialog-form { padding: 22px 28px 25px; }
+.app-shell.harness-mode .harness-console .hc-dialog-form > label { gap: 9px; margin: 0 0 20px; color: #aabdc8; font-size: 11px; }
+.app-shell.harness-mode .harness-console .hc-dialog-form input:not([type='radio']), .app-shell.harness-mode .harness-console .hc-dialog-form select, .app-shell.harness-mode .harness-console .hc-settings input:not([type='checkbox']), .app-shell.harness-mode .harness-console .hc-settings select { min-height: 41px; padding: 10px 12px; border: 1px solid #485e6b; border-radius: 7px; background: #16232d; color: #dce6ed; font-size: 12px; box-shadow: inset 0 2px 4px #0002; }
+.app-shell.harness-mode .harness-console .hc-dialog-form input:focus-visible, .app-shell.harness-mode .harness-console .hc-dialog-form select:focus-visible { border-color: #91afbe; outline: 2px solid #719ca222; outline-offset: 1px; }
+.app-shell.harness-mode .harness-console .hc-engine-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 22px; padding: 0; border: 0; }
+.app-shell.harness-mode .harness-console .hc-engine-choices legend { margin-bottom: 10px; color: #9fb4c0; font-size: 11px; }
+.app-shell.harness-mode .harness-console .hc-engine-choices label { display: flex; align-items: center; gap: 10px; margin: 0; padding: 14px; border: 1px solid #465a66; border-radius: 8px; background: #24333d; cursor: pointer; }
+.app-shell.harness-mode .harness-console .hc-engine-choices label.is-selected { border-color: #ab9474; background: linear-gradient(110deg, #383e3e, #293b43); }
+.app-shell.harness-mode .harness-console .hc-engine-choices label span { display: grid; gap: 7px; }
+.app-shell.harness-mode .harness-console .hc-engine-choices label strong { color: #d7e3e9; font-size: 13px; font-weight: 500; }
+.app-shell.harness-mode .harness-console .hc-engine-choices label small { color: #889fab; font-size: 10px; }
+.app-shell.harness-mode .harness-console .hc-engine-choices label > svg { margin-left: auto; color: #c4ab87; }
+.app-shell.harness-mode .harness-console .hc-engine-choices input[type='radio'] { width: 14px; height: 14px; min-height: 0; padding: 0; margin: 0; accent-color: #c7a77d; }
+.app-shell.harness-mode .harness-console .hc-workspace-choices { display: grid; grid-template-columns: .9fr 1.1fr; gap: 14px; margin-bottom: 22px; }
+.app-shell.harness-mode .harness-console .hc-workspace-option { gap: 12px; margin: 0; padding: 17px; border-color: #465c68; border-radius: 9px; background: #24313a; }
+.app-shell.harness-mode .harness-console .hc-workspace-option.is-selected { border-color: #a48c6c; background: linear-gradient(125deg, #373d3b, #263942); }
+.app-shell.harness-mode .harness-console .hc-workspace-option label { color: #d3dfe6; font-size: 12px; }
+.app-shell.harness-mode .harness-console .hc-workspace-option input[type='radio'] { accent-color: #c8ab84; }
+.app-shell.harness-mode .harness-console .hc-workspace-option p { margin-left: 0; color: #90a7b4; font-size: 10px; line-height: 1.9; }
+.app-shell.harness-mode .harness-console .hc-workspace-option:first-child > p { padding: 11px; border: 1px solid #4b5a5d; border-radius: 6px; background: #17242b; color: #adbec8; font-family: 'Cascadia Code', Consolas, 'Microsoft YaHei', monospace; }
+.app-shell.harness-mode .harness-console .hc-custom-location { display: grid; grid-template-columns: 1fr; gap: 8px; margin-left: 0; }
+.app-shell.harness-mode .harness-console .hc-custom-location button { justify-self: start; border-color: #5a6e79; background: #334754; color: #c9dbe5; font-size: 11px; }
+.app-shell.harness-mode .harness-console .hc-dialog-actions { flex: 0 0 auto; gap: 10px; margin: 0; padding: 17px 28px; border-top: 1px solid #3d4e59; background: #1a252e; }
+.app-shell.harness-mode .harness-console .hc-dialog-actions button { min-height: 36px; padding: 9px 17px; }
+.app-shell.harness-mode .harness-console .hc-dialog-actions > button:not(.hc-primary) { border-color: #485d6b; background: #273843; color: #b5c7d3; }
+.app-shell.harness-mode .harness-console .hc-settings { display: grid; grid-template-columns: minmax(190px, .8fr) minmax(290px, 1.4fr); align-items: start; gap: 28px; padding: 25px 28px 28px; }
+.app-shell.harness-mode .harness-console .hc-settings > section + section { margin: 0; padding: 0; border: 0; }
+.app-shell.harness-mode .harness-console .hc-settings h3 { margin: 0 0 16px; color: #beced7; font-size: 12px; font-weight: 500; }
+.app-shell.harness-mode .harness-console .hc-environment-card { padding: 17px; border: 1px solid #3f5663; border-radius: 10px; background: #1b2b35; }
+.app-shell.harness-mode .harness-console .hc-environment-name { display: flex; align-items: center; gap: 13px; margin: 22px 0 18px; color: #bca584; }
+.app-shell.harness-mode .harness-console .hc-environment-name > div { display: grid; gap: 8px; }
+.app-shell.harness-mode .harness-console .hc-environment-name strong { color: #d9e6ed; font-size: 19px; font-weight: 500; }
+.app-shell.harness-mode .harness-console .hc-environment-name span { color: #94a8b3; font-size: 10px; }
+.app-shell.harness-mode .harness-console .hc-component-detail { margin-top: 12px; color: #8ba2af; font-size: 10px; }
+.app-shell.harness-mode .harness-console .hc-component-detail summary { cursor: pointer; }
+.app-shell.harness-mode .harness-console .hc-component-detail code { display: block; margin-top: 9px; overflow-wrap: anywhere; color: #b7a48b; font-size: 10px; line-height: 1.8; }
+.app-shell.harness-mode .harness-console .hc-settings p { color: #8fa7b5; font-size: 11px; line-height: 1.85; }
+.app-shell.harness-mode .harness-console .hc-setting-actions { flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+.app-shell.harness-mode .harness-console .hc-setting-actions button { padding: 8px 10px; border-color: #516976; background: #2b424f; color: #c0d7e4; font-size: 10px; }
+.app-shell.harness-mode .harness-console .hc-settings-fields > label:not(.hc-check) { gap: 9px; color: #bacbd5; font-size: 11px; }
+.app-shell.harness-mode .harness-console .hc-settings .hc-check { gap: 10px; margin-top: 23px; padding-top: 17px; border-top: 1px solid #3d515e; color: #ccdce5; line-height: 1.75; }
+.app-shell.harness-mode .harness-console .hc-settings .hc-check input { accent-color: #c4a67e; }
+.app-shell.harness-mode .harness-console .hc-extension { margin-top: 23px; border-color: #3d535f; background: #1b2b34; }
+.app-shell.harness-mode .harness-console .hc-extension summary { color: #a9bcc9; font-size: 10px; }
+.app-shell.harness-mode .harness-console .hc-candidate { padding: 24px 28px; }
+.app-shell.harness-mode .harness-console .hc-candidate pre { margin: 18px 0 22px; padding: 19px; border-color: #3e5664; background: #172731; color: #c4d6e0; font-size: 12px; line-height: 1.85; }
+@media (max-width: 1000px) {
+  .app-shell.harness-mode .harness-console .hc-sidebar { flex-basis: 220px; }
+  .app-shell.harness-mode .harness-console .hc-top-label { display: none; }
+  .app-shell.harness-mode .harness-console .hc-top-title .hc-separator { display: none; }
+  .app-shell.harness-mode .harness-console .hc-thread, .app-shell.harness-mode .harness-console .hc-compose-area { width: calc(100% - 50px); }
+  .app-shell.harness-mode .harness-console .hc-start-actions { margin-left: 0; }
+}
+@media (max-width: 760px) {
+  .app-shell.harness-mode .harness-console .hc-tabs-row { padding: 0 17px; gap: 15px; }
+  .app-shell.harness-mode .harness-console .hc-settings, .app-shell.harness-mode .harness-console .hc-workspace-choices { grid-template-columns: 1fr; }
+  .app-shell.harness-mode .harness-console .hc-settings { gap: 24px; }
+  .app-shell.harness-mode .harness-console .hc-welcome-heading { gap: 12px; }
+  .app-shell.harness-mode .harness-console .hc-welcome > p, .app-shell.harness-mode .harness-console .hc-connect-note { margin-left: 0; }
+  .app-shell.harness-mode .harness-console .hc-start-actions { grid-template-columns: 1fr; }
+  .app-shell.harness-mode .harness-console .hc-start-actions button { padding: 13px; }
+}
+@media (max-width: 560px) {
+  .app-shell.harness-mode .harness-console .hc-top { padding-left: 16px; }
+  .app-shell.harness-mode .harness-console .hc-top-workspace { max-width: 45%; font-size: 9px; }
+  .app-shell.harness-mode .harness-console .hc-view-tabs { gap: 15px; }
+  .app-shell.harness-mode .harness-console .hc-thread, .app-shell.harness-mode .harness-console .hc-compose-area { width: calc(100% - 32px); }
+  .app-shell.harness-mode .harness-console .hc-welcome-heading { align-items: flex-start; }
+  .app-shell.harness-mode .harness-console .hc-welcome-mark { flex-basis: 35px; height: 38px; }
+  .app-shell.harness-mode .harness-console .hc-welcome h1 { font-size: 20px; }
+  .app-shell.harness-mode .harness-console .hc-modal-head { padding: 20px; }
+  .app-shell.harness-mode .harness-console .hc-modal-heading { gap: 11px; }
+  .app-shell.harness-mode .harness-console .hc-modal-heading p { font-size: 10px; }
+  .app-shell.harness-mode .harness-console .hc-modal-symbol { flex-basis: 34px; height: 36px; }
+  .app-shell.harness-mode .harness-console .hc-engine-choices { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell.harness-mode .harness-console .hc-start-actions button { transition: none; }
+}

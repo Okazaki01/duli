@@ -1,0 +1,36 @@
+services:
+  frontend:
+    ports: !override
+      - 127.0.0.1:19091:80
+    restart: unless-stopped
+  app:
+    image: ${DULI_WEKNORA_APP_IMAGE:-wechatopenai/weknora-app:v0.9.0}
+    ports: !override
+      - 127.0.0.1:19092:8080
+    restart: unless-stopped
+    networks:
+      WeKnora-network:
+      duli-knowledge-api:
+        aliases: [weknora-api]
+  docreader:
+    restart: unless-stopped
+  postgres:
+    restart: unless-stopped
+  redis:
+    restart: unless-stopped
+  duli-embedding:
+    image: duli-knowledge-embedding:20261123-bge-m3
+    volumes:
+      - ./model:/model:ro
+    networks: [WeKnora-network]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:8087/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 4s
+      retries: 5
+      start_period: 40s
+
+networks:
+  duli-knowledge-api:
+    external: true

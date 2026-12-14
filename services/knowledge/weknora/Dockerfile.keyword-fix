@@ -1,0 +1,23 @@
+# Tencent/WeKnora v0.9.0 and the PostgreSQL-only change from PR #5611.
+FROM golang:1.26-bookworm AS builder
+WORKDIR /app
+ENV GOMAXPROCS=4 CARGO_BUILD_JOBS=4
+ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo
+ENV PATH=/usr/local/cargo/bin:$PATH
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential libsqlite3-dev curl
+COPY go.mod go.sum ./
+COPY third_party/anydoc-go/go.mod third_party/anydoc-go/go.mod
+RUN --mount=type=cache,target=/go/pkg/mod go mod download
+RUN curl -fsSL https://sh.rustup.rs -o /tmp/rustup-init.sh && \
+    sh /tmp/rustup-init.sh -y --profile minimal --default-toolchain stable
+COPY . .
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    --mount=type=cache,target=/usr/local/cargo/git \
+    ./scripts/build-anydoc-lib.sh
+RUN objcopy --remove-section=.llvmbc --remove-section=.llvmcmd \
+    third_party/anydoc-go/lib/linux_amd64_gnu/libanydoc_go.a
+RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build \
+    VERSION=v0.9.0-duli.1 COMMIT_ID=f17ee8a8d make build-prod GO_BUILD_TAGS=anydoc
+
+FROM wechatopenai/weknora-app@sha256:25b20959b7456f7842ef55ed4feff3694dbd0c6f8af4117c1fb3c5dec6bdf14d
+COPY --from=builder --chown=appuser:appuser /app/WeKnora /app/WeKnora

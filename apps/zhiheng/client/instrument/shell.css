@@ -1,0 +1,628 @@
+.app-shell.duli-instrument {
+  --bg: #101217;
+  --deep: #0a0d12;
+  --panel: #191e26;
+  --panel2: #262d36;
+  --panel-soft: #222831;
+  --line: #3a424e;
+  --line-hi: #637483;
+  --border: var(--line);
+  --text: #ecedf0;
+  --muted: #acb5c2;
+  --subtle: var(--muted);
+  --gold: #edc186;
+  --signal: #ffa379;
+  --orange: #ff966e;
+  --cyan: #a9dce0;
+  --warm: #ffd4b8;
+  --ice: #acdadb;
+  --green: #94baac;
+  --accent: #b1ced0;
+  --accent-strong: #8ab2bb;
+  --copper: #e3a783;
+  --surface: var(--panel);
+  --sans: "Instrument Sans", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+  --radius: 5px;
+  --reveal: cubic-bezier(0.18, 0.76, 0.25, 1);
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 46% -18%, #2c2b3488, transparent 60%), var(--bg);
+}
+.duli-instrument .instrument-rail {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 80px;
+  z-index: 34;
+  overflow: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: linear-gradient(100deg, #20252c, #10141b 80%, #232830);
+  border-right: 1px solid #686365;
+  box-shadow:
+    inset -2px 0 #080b0f,
+    5px 0 16px #03050944;
+}
+.duli-instrument .instrument-rail button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 55px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 6px 4px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #bfccd4;
+  font: 11px/1.25 var(--sans);
+  cursor: pointer;
+}
+.duli-instrument .instrument-rail button:hover,
+.duli-instrument .instrument-rail button:focus-visible {
+  color: #ffdac2;
+  background: #2e2c2e;
+}
+.duli-instrument .instrument-rail button[aria-current="page"] {
+  color: #ffbf9c;
+  background: linear-gradient(100deg, #623b2ca6, #24242b);
+  box-shadow:
+    inset 3px 0 var(--signal),
+    inset 0 -1px #6f504388;
+}
+.duli-instrument .instrument-rail button[aria-current="page"] svg {
+  filter: drop-shadow(0 0 calc(2px + 5px * var(--circuit-energy, 0)) #ff9f6c60);
+}
+.duli-instrument .instrument-rail .rail-brand {
+  height: 61px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #454651;
+}
+.duli-instrument .rail-profile {
+  margin-top: auto !important;
+}
+.duli-instrument .duli-mark,
+.duli-instrument .duli-brand img {
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.app-shell.duli-instrument:not(.harness-mode) > .main-shell {
+  margin-left: 80px;
+}
+.app-shell.duli-instrument:not(.harness-mode) > .sidebar {
+  width: 225px;
+  inset: 0 auto 0 0;
+  position: fixed;
+  transform: translateX(-102%);
+  visibility: hidden;
+  transition:
+    transform 0.18s ease,
+    visibility 0.18s;
+  z-index: 55;
+  background: #141b23;
+}
+.app-shell.duli-instrument:not(.harness-mode) > .sidebar.open {
+  visibility: visible;
+  transform: translateX(0);
+}
+.app-shell.duli-instrument .sidebar-backdrop {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: #070b1290;
+  z-index: 54;
+}
+.app-shell.duli-instrument .sidebar .brand > div,
+.app-shell.duli-instrument .sidebar .nav-item > span,
+.app-shell.duli-instrument .sidebar .nav-branch > span,
+.app-shell.duli-instrument .sidebar .workspace-tag {
+  display: initial;
+}
+.app-shell.duli-instrument .topbar {
+  background: linear-gradient(110deg, #20242b, #15191f 70%, #20242c);
+  border-bottom-color: #494e58;
+  gap: 12px;
+  min-width: 0;
+}
+.app-shell.duli-instrument:not(.harness-mode) .topbar .mobile-toggle {
+  display: inline-grid;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  place-items: center;
+}
+.duli-instrument .duli-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #efe9df;
+  font: 600 16px var(--sans);
+  white-space: nowrap;
+  -webkit-app-region: no-drag;
+}
+.duli-brand img {
+  display: block;
+}
+.duli-instrument .context-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 0 clamp(12px, 2.4vw, 34px);
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  background: #181e26;
+}
+.duli-instrument .section-nav {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: thin;
+}
+.duli-instrument .section-nav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  min-height: 33px;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid transparent;
+  font-size: 12px;
+  color: var(--muted);
+  background: none;
+}
+.duli-instrument .section-nav button[aria-current="page"],
+.duli-instrument .section-nav button:hover {
+  color: #ffddc2;
+  border-bottom-color: #ffae84;
+  background: linear-gradient(0deg, #48352f99, transparent);
+}
+.duli-instrument .motion-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  margin: 0;
+  border: 1px solid #484e58;
+  border-radius: 4px;
+  background: #1a2028;
+  color: #bed4d9;
+  white-space: nowrap;
+  -webkit-app-region: no-drag;
+}
+.app-shell.duli-instrument .motion-control select {
+  margin: 0;
+  padding: 3px 0;
+  min-height: 25px;
+  width: auto;
+  background: transparent;
+  border: 0;
+  outline-offset: -2px;
+  font: 11px var(--sans);
+  color: #d4dce5;
+}
+.motion-control option {
+  background: #1a2028;
+  color: #ddd;
+}
+.duli-instrument .topbar-right {
+  gap: 7px;
+  flex-shrink: 0;
+}
+.duli-instrument .motion-control svg {
+  margin: 0;
+  flex-shrink: 0;
+}
+.app-shell.duli-instrument.layout-v2
+  .main-shell
+  > main:not([data-route="harness"]) {
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 25px clamp(16px, 2.3vw, 35px) 34px;
+  min-width: 0;
+}
+.app-shell.duli-instrument .navigation-directory {
+  max-width: none;
+  margin: 0;
+}
+.duli-instrument .navigation-directory-items.directory-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border: 1px solid #444b55;
+  background: #1a2028;
+}
+.duli-instrument .navigation-directory-items.directory-grid > button {
+  min-height: 64px;
+  padding: 12px 15px;
+  border: 0;
+  border-bottom: 1px solid #424853;
+  border-radius: 0;
+  background: linear-gradient(115deg, #252a31, #1a2028);
+  color: #e1e9ed;
+}
+.duli-instrument
+  .navigation-directory-items.directory-grid
+  > button:last-child {
+  border-bottom: 0;
+}
+.duli-instrument [data-circuit-zone][data-circuit-focused] {
+  border-color: #a07a68;
+}
+.duli-instrument [data-circuit-zone][data-circuit-arrived="true"] {
+  border-color: #efb38d;
+  box-shadow:
+    inset 0 1px #ffe5c433,
+    0 0 12px #ff945c24;
+}
+.duli-instrument .circuit-overlay {
+  z-index: 40;
+}
+.duli-instrument:has(.sidebar.nav-open) .circuit-overlay {
+  z-index: 56;
+}
+.duli-instrument:has(
+    [aria-modal="true"],
+    dialog[open],
+    .modal-backdrop,
+    .hc-modal-backdrop,
+    .flows-modal-backdrop,
+    .mc-dialog-backdrop,
+    .search-overlay
+  )
+  .circuit-overlay {
+  visibility: hidden;
+}
+.menu-voltage-line,
+.menu-voltage-head {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+}
+.menu-voltage-line {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.menu-voltage-line[hidden],
+.menu-voltage-head[hidden] {
+  display: none;
+}
+.menu-voltage-head {
+  left: 0;
+  top: 0;
+  offset-anchor: 100% 50%;
+  offset-rotate: auto;
+  width: 65px;
+  height: 5px;
+  border-radius: 75% 4px 4px 75%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff855f66 30%,
+    #ff9e58 72%,
+    #fff5d9 95%
+  );
+  filter: drop-shadow(0 0 4px #ff844b);
+}
+.menu-voltage-head::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: #fff6de;
+  box-shadow: 0 0 8px #ffad6e;
+}
+.app-shell.duli-instrument
+  :is(
+    .directory-grid > button,
+    .sidebar button,
+    .section-nav button,
+    .hc-view-tabs button,
+    .lc-tabs button,
+    .flows-tabs button
+  )[data-surge-focus] {
+  background: linear-gradient(95deg, #4a312b, #282c34 64%, #202832);
+  color: #ffe1ca;
+  box-shadow:
+    inset 2px 0 #ffbd91,
+    inset 0 -1px #fc976c6b;
+  transition: none;
+}
+.duli-instrument
+  .navigation-directory-items
+  > button[data-surge-focus]
+  > svg:first-child {
+  color: #ffd8ad;
+  filter: drop-shadow(0 0 4px #ffa26e88);
+}
+.app-shell.duli-instrument
+  :is(
+    .lc-chapters,
+    .lc-reading-page,
+    .lc-reading-tools,
+    .lc-panel,
+    .manuscript,
+    .note-index,
+    .mc-directory,
+    .mc-supplier-detail,
+    .at-panel,
+    .teacher-directory,
+    .teacher-editor,
+    .wf-list-panel,
+    .wf-detail,
+    .flows-inspector,
+    .ac-detail,
+    .ext-sidebar,
+    .ext-main,
+    .gc-panel,
+    .tc-panel,
+    .db-panel,
+    .release-current,
+    .release-updates
+  ) {
+  border-color: #444b55;
+  background: linear-gradient(135deg, #242a33, #1b222b 66%);
+  box-shadow:
+    inset 0 1px #e2e8f112,
+    0 6px 16px #05070b25;
+}
+.app-shell.duli-instrument
+  :is(
+    .flows-canvas,
+    .flows-library,
+    .hc-sidebar,
+    .hc-top,
+    .hc-tabs-row,
+    .trace-toolbar,
+    .trace-inspector,
+    .hc-tool-directory-head
+  ) {
+  border-color: #4b535e;
+  background-color: #202630;
+}
+.app-shell.duli-instrument .flows-canvas {
+  background:
+    radial-gradient(circle, #72808b85 1px, transparent 1px) 0 0/19px 19px,
+    radial-gradient(ellipse at 44% 34%, #303844, #171d25 72%);
+}
+.duli-instrument .flows-edges g.is-connected .flows-edge-line {
+  stroke: #f8a47f;
+  stroke-width: 2.5px;
+}
+.live-trace-scale {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.live-trace-track {
+  position: absolute;
+  inset: 0 5px;
+  pointer-events: none;
+}
+.live-trace-track span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: #ffe0b8;
+  box-shadow: 0 0 6px #ff9a6f;
+}
+.live-trace-track span[hidden] {
+  display: none;
+}
+.live-replay {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 11px;
+  padding: 4px 11px;
+  color: #c8d0d8;
+  border-bottom: 1px solid #3f4651;
+  background: #1a2028;
+}
+.live-replay time {
+  font-family: var(--mono);
+}
+.live-replay button {
+  min-height: 25px;
+  display: grid;
+  place-items: center;
+  padding: 3px 6px;
+  color: #f0bf9e;
+  border: 1px solid #786050;
+  border-radius: 4px;
+  background: #302a29;
+}
+.live-replay button:disabled {
+  opacity: 0.5;
+}
+.flows-energy {
+  fill: none;
+  stroke: #ffe2b9;
+  stroke-width: 3.7;
+  pointer-events: none;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px #ff925e);
+  opacity: 0;
+}
+html[data-motion="on"] .duli-instrument .flows-energy {
+  stroke-dasharray: 0.12 1.08;
+  animation: duli-edge-current 850ms ease-out both;
+}
+@keyframes duli-edge-current {
+  0% {
+    stroke-dashoffset: 0.12;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+.app-shell.duli-instrument .hc-view-tabs button[aria-selected="true"] {
+  color: #ffc7a4;
+  border-color: #f7aa81;
+}
+.app-shell.duli-instrument .hc-tool-card[open],
+.app-shell.duli-instrument .flows-node.selected {
+  border-color: #d39c7e;
+  background: #332c2b;
+}
+html[data-motion="on"]
+  .duli-instrument
+  :is(
+    .trace-inspector,
+    .asset-preview,
+    .teacher-editor,
+    .lc-reading-page,
+    .mc-supplier-detail
+  ) {
+  animation: duli-seat 0.25s var(--reveal) both;
+}
+@keyframes duli-seat {
+  from {
+    opacity: 0.78;
+    translate: 0 3px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+html[data-motion="off"] .duli-instrument *,
+html[data-motion="off"] .duli-instrument *::before,
+html[data-motion="off"] .duli-instrument *::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+@media (max-width: 1160px) {
+  .app-shell.duli-instrument .topbar {
+    gap: 8px;
+  }
+  .duli-instrument .local-indicator,
+  .duli-instrument .duli-brand strong {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .duli-instrument .instrument-rail {
+    display: none;
+  }
+  .app-shell.duli-instrument:not(.harness-mode) > .main-shell {
+    margin-left: 0;
+  }
+  .app-shell.duli-instrument.layout-v2
+    .main-shell
+    > main:not([data-route="harness"]) {
+    padding: 19px 13px 28px;
+  }
+  .app-shell.duli-instrument .global-search-trigger {
+    min-width: 30px;
+  }
+  .duli-instrument .context-bar {
+    padding: 0 8px;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 790px) {
+  .app-shell.duli-instrument .topbar {
+    gap: 5px;
+  }
+  .app-shell.duli-instrument .motion-control svg,
+  .app-shell.duli-instrument .topbar .duli-brand {
+    display: none;
+  }
+  .app-shell.duli-instrument .topbar-right {
+    gap: 3px;
+  }
+}
+@media (min-width: 901px) {
+  .app-shell.duli-instrument .topbar .duli-brand img {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (max-width: 1160px) {
+  .app-shell.duli-instrument .topbar .duli-brand {
+    display: none;
+  }
+}
+.duli-instrument .hc-live-brand-icon {
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.duli-instrument .hc-tool-list {
+  display: block;
+  border-top: 1px solid #455765;
+}
+.duli-instrument .hc-tool-card {
+  border: 0;
+  border-bottom: 1px solid #394957;
+  border-radius: 0;
+  background: #1b2630;
+}
+.duli-instrument .hc-tool-card:nth-child(even) {
+  background: #17212a;
+}
+.duli-instrument .hc-tool-card summary {
+  min-height: 35px;
+  padding: 6px 10px;
+}
+.duli-instrument .hc-tool-card-name {
+  display: grid;
+  grid-template-columns: minmax(85px, 0.7fr) minmax(135px, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.duli-instrument .hc-tool-card-name code {
+  margin-top: 0;
+  color: #adc9d3;
+}
+.duli-instrument .hc-tool-card summary:hover {
+  background: #302d2d;
+}
+@media (max-width: 900px) {
+  .duli-instrument .hc-tool-card-name {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  .duli-instrument .hc-tool-card summary {
+    min-height: 45px;
+  }
+}
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-book-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(205px,270px);grid-template-rows:auto minmax(0,1fr);height:max(720px,calc(100dvh - 210px));gap:1px;border-color:#46515c;background:#333b45}
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-book-layout:has(.lc-reading-tools:not([open])){grid-template-columns:minmax(0,1fr) 51px}
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-chapters{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(175px,260px) 1fr;align-items:center;gap:4px 12px;padding:6px 10px;max-height:none;border:0;background:#1b242e}
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-chapters .lc-column-heading{gap:5px;margin:0}.app-shell.duli-instrument .learning-core[data-learning-view] .lc-chapters label{display:flex;align-items:center;gap:5px}.duli-instrument .lc-chapters .lc-field-caption{white-space:nowrap}
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-chapters .lc-edition{font-size:10px;margin:0;text-align:right}
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-chapter-list{grid-column:1/-1;display:flex;flex-flow:row nowrap;overflow:auto;align-items:stretch;gap:3px;max-height:none;scrollbar-width:thin}
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-chapter-list button{display:grid;align-content:start;flex:0 0 auto;gap:2px;width:auto;max-width:200px;min-width:94px;padding:5px 8px;text-align:left;background:#151e27;border:1px solid #394550;border-radius:4px}
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-chapter-list button.selected{background:#382e2b;border-color:#ac806a;box-shadow:inset 0 -2px #efab87}
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-chapter-list button :is(strong,small){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-reading-tools{grid-column:auto;border-left:1px solid #424d57}
+@media(max-width:860px){.app-shell.duli-instrument .learning-core[data-learning-view] .lc-book-layout,.app-shell.duli-instrument .learning-core[data-learning-view] .lc-book-layout:has(.lc-reading-tools:not([open])){grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;height:auto}.app-shell.duli-instrument .learning-core[data-learning-view] .lc-reading-tools{grid-column:1}.app-shell.duli-instrument .learning-core[data-learning-view] .lc-reading-page{min-height:360px}}

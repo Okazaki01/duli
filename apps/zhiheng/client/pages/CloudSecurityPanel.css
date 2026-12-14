@@ -1,0 +1,33 @@
+.cloud-security { margin: 20px 0; }
+.cloud-security .section-title h2 { margin: 0; color: var(--text); font-size: 16px; }
+.cloud-security p, .cloud-security dl, .cloud-security label { color: var(--subtle); font-size: 12px; line-height: 1.7; }
+.cloud-security-status { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; margin: 16px 0; }
+.cloud-security-status > div, .cloud-security-form, .cloud-security-pending, .cloud-security-receipt { padding: 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.cloud-security-status span, .cloud-security-status strong, .cloud-security-status small { display: block; }
+.cloud-security-status span, .cloud-security-status small { color: var(--subtle); font-size: 12px; }
+.cloud-security-status strong { margin: 5px 0; color: var(--text); font-size: 14px; }
+.cloud-security-form { margin-top: 14px; }
+.cloud-security-form h3, .cloud-security-target h4 { margin: 0 0 8px; color: var(--text); font-size: 14px; }
+.cloud-security-form > p { margin: 8px 0 12px; }
+.cloud-security-form label:not(.cloud-security-check) { display: grid; gap: 5px; max-width: 520px; margin: 12px 0; }
+.cloud-security-form input:not([type='checkbox']), .cloud-security-form select, .cloud-security-form textarea { width: 100%; }
+.cloud-security-form textarea { min-height: 70px; resize: vertical; }
+.cloud-security-check { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0; }
+.cloud-security-check input { flex: 0 0 auto; width: auto; margin: 4px 0 0; }
+.cloud-security-target { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--line); }
+.cloud-security dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 10px 0; }
+.cloud-security dl > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px; }
+.cloud-security dt { color: var(--subtle); }
+.cloud-security dd { min-width: 0; margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.cloud-security code { overflow-wrap: anywhere; }
+.cloud-security-pending { margin-top: 12px; }
+.cloud-security-receipt { margin: 12px 0; background: var(--panel); }
+.cloud-security-receipt strong { color: var(--accent); font-size: 13px; }
+.cloud-security-receipt p { margin: 4px 0; }
+.cloud-security-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.cloud-security .cloud-security-error { color: #e8aaa3; }
+.cloud-security .cloud-security-notice { color: var(--accent); }
+.cloud-security-audit article { display: grid; gap: 3px; padding: 10px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.cloud-security-audit strong { color: var(--text); font-size: 12px; }
+.cloud-security-audit small { color: var(--subtle); line-height: 1.6; }
+@media (max-width: 600px) { .cloud-security dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }

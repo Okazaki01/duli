@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>独砺服务器管理</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header><div><div class="brand">DULI CONTROL</div><h1>服务器管理</h1></div><div><a href="#" id="knowledge-console" class="panel-link" hidden>知识库管理</a><button id="logout" class="quiet" hidden>退出面板</button></div></header>
+  <main>
+    <section id="login" class="panel notice login-panel">
+      <form id="sign-in" hidden>
+        <h2>超级账号登录</h2>
+        <label for="login-name">独砺超级账号</label><input id="login-name" name="username" autocomplete="username" required>
+        <label for="login-password">密码</label><input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        <button id="sign-in-button">登录面板</button>
+      </form>
+      <p id="login-status" role="status">正在连接管理面板……</p>
+    </section>
+    <div id="app" hidden>
+      <nav aria-label="管理页面">
+        <button data-page="overview" class="active">资源与服务</button><button data-page="logs">运行日志</button><button data-page="accounts" hidden>用户管理</button><button data-page="admins">超级账号</button>
+        <button data-page="feedback" hidden>用户反馈</button>
+      </nav>
+      <section id="feedback" class="page" hidden>
+        <div class="section-head"><div><h2>用户反馈</h2><p>官网留言和用户从软件主动提交的在线反馈，按收到时间排列。</p></div><button id="feedback-refresh" class="quiet">刷新</button></div>
+        <div class="toolbar"><label for="feedback-source">来源</label><select id="feedback-source"><option value="all">全部来源</option><option value="website">官网</option><option value="software">独砺软件</option></select></div>
+        <p id="feedback-hint" role="status"></p><div id="feedback-items"></div>
+        <div class="toolbar"><button id="feedback-prev" class="quiet" disabled>上一页</button><button id="feedback-next" class="quiet" disabled>下一页</button></div>
+      </section>
+      <section id="overview" class="page"><div class="section-head"><div><h2>资源与服务</h2><p>查看服务器是否正常运行</p></div><button id="refresh-snapshot" class="quiet">刷新</button></div><div id="overview-content" class="panel muted">正在读取……</div></section>
+      <section id="logs" class="page" hidden><div class="section-head"><div><h2>运行日志</h2><p>选择服务，查看最近的运行记录。常见密钥字段会隐藏。</p></div></div><div class="toolbar"><label for="source">日志来源</label><select id="source"><option value="api">账号服务</option><option value="edge">网络入口</option><option value="database">数据库</option><option value="check">健康检查</option><option value="backup">备份</option></select><button id="refresh-log">读取日志</button></div><pre id="log-content" class="panel">选择来源后读取日志。</pre></section>
+      <section id="accounts" class="page" hidden>
+        <div class="section-head"><div><h2>用户管理</h2><p>查看注册账号和有效登录会话。</p></div><button id="refresh-accounts" class="quiet">刷新</button></div>
+        <div class="panel access-panel">
+          <div><span id="client-access-state" class="badge">正在读取</span><p>开启维护会让所有客户端下线，并暂停登录和注册。用户仍可在本机学习。</p></div>
+          <div class="toolbar">
+            <button id="disconnect-accounts" class="quiet" disabled>一键下线</button>
+            <button id="toggle-maintenance" class="access-button" disabled>开启维护</button>
+          </div>
+          <p id="account-action-status" role="status"></p>
+        </div>
+        <div class="panel account-list">
+          <div class="account-table"><table><thead><tr><th>账号</th><th>邮箱 / 登录名</th><th>注册时间</th><th>有效登录</th></tr></thead><tbody id="account-rows"></tbody></table></div>
+          <p id="account-empty"></p>
+          <div class="toolbar account-pager"><button id="accounts-previous" class="quiet" disabled>上一页</button><button id="accounts-next" class="quiet" disabled>下一页</button></div>
+        </div>
+      </section>
+      <section id="admins" class="page" hidden><div class="section-head"><div><h2>超级账号验证码</h2><p>在独砺客户端登录时填写当前验证码，使用后或到期会自动换码。</p></div><span id="enforced" class="badge">正在检查</span></div><p id="admin-status" class="muted">正在连接平台服务……</p><div id="admin-list" class="admin-list"></div></section>
+    </div>
+  </main>
+</body>
+</html>

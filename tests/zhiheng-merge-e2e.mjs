@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {randomBytes,randomUUID,createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+import {chromium} from 'playwright';
+import {startDatabase,freePort} from '../scripts/database-runtime.mjs';
+import {createApp} from '../apps/zhiheng/server/app.ts';
+const require=createRequire(import.meta.url);
+const run='merge-'+Date.now(),dir=resolve('work/tasks/zhiheng-merge/tmp/'+run),evidence=resolve('work/tasks/zhiheng-merge/evidence');await mkdir(dir,{recursive:true});await mkdir(evidence,{recursive:true});
+const database=await startDatabase({directory:join(dir,'account-service')});const port=await freePort(),accountOrigin=`http://127.0.0.1:${port}`;
+Object.assign(process.env,database.env,{PUBLIC_ORIGIN:accountOrigin,NODE_ENV:'test'});
+const {createApplication}=require('../work/tasks/p1-implementation/cache/server/services/api/src/main.js');
+let account,local,browser;const results=[];const passed=n=>{results.push(n);console.log('PASS '+n);};
+try{
+ account=await createApplication();await account.app.listen(port,'127.0.0.1');
+ local=await createApp({dataPath:join(dir,'study.db'),vaultKey:randomBytes(32),port:0,staticDir:resolve('apps/zhiheng/dist'),accountBaseUrl:accountOrigin});
+ const origin=await local.listen({host:'127.0.0.1',port:0});
+ let expectedAccountId;
+ const call=async(path,method='GET',body,expected=expectedAccountId)=>{const response=await fetch(origin+'/api'+path,{method,headers:{Origin:origin,...(expected?{'X-Account-Id':expected}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body===undefined?undefined:JSON.stringify(body)});const data=await response.json();if(response.ok&&['/account/register','/account/login'].includes(path))expectedAccountId=data.user.id;return {status:response.status,data};};
+ const password='Merge-'+randomUUID(),email='merge-'+randomUUID()+'@example.test';
+ const registration=await call('/account/register','POST',{email,password,displayName:'合并验证'});assert.equal(registration.status,200);assert.equal('csrfToken' in registration.data,false);assert.equal(JSON.stringify(registration.data).includes('cpa_session'),false);passed('Account credentials stay on backend; registration integrated');
+ const seed=(await call('/account/notes','POST',{title:'原P1账号笔记',body:'保留原来的账号内容',operationId:randomUUID()})).data.item;
+ let imported=await call('/account/import-note','POST',{cloudId:seed.id,expectedRevision:1});assert.equal(imported.status,200);const localId=imported.data.note.id;
+ const again=await call('/account/import-note','POST',{cloudId:seed.id,expectedRevision:1});assert.equal(again.data.created,false);assert.equal(again.data.note.id,localId);passed('Existing P1 note transfers into Zhiheng without duplicate import');
+ await call('/notes/'+localId,'PUT',{title:'本机独立修改',content:'不许覆盖这份内容',subject:'audit',revision:1});
+ await call('/account/notes/'+seed.id,'PUT',{title:'账号新版本',body:'账号更新',revision:1});
+ const newCopy=await call('/account/import-note','POST',{cloudId:seed.id,expectedRevision:2});assert.equal(newCopy.status,200);assert.notEqual(newCopy.data.note.id,localId);
+ const state=(await call('/state')).data;assert.equal(state.notes.find(n=>n.id===localId).content,'不许覆盖这份内容');passed('New remote revision adds a copy and preserves locally edited original');
+ const exported=await call('/account/export-note','POST',{localId,revision:2});assert.equal(exported.status,200);const repeated=await call('/account/export-note','POST',{localId,revision:2});assert.equal(repeated.data.item.id,exported.data.item.id);passed('Local note export uses durable account-scoped idempotency');
+ const staleOwner=expectedAccountId;await call('/account/logout','POST',{});const otherEmail='other-'+randomUUID()+'@example.test';await call('/account/register','POST',{email:otherEmail,password,displayName:'另一账号'});assert.equal((await call('/account/notes')).data.items.length,0);assert.equal((await call('/account/notes','POST',{title:'不得串账号',body:'private',operationId:randomUUID()},staleOwner)).status,409);assert.equal((await call('/account/export-note','POST',{localId,revision:2},staleOwner)).status,409);passed('Stale account view cannot write or upload into a switched account');assert.equal((await call('/account/import-note','POST',{cloudId:seed.id,expectedRevision:2})).status,404);passed('Account switch cannot read or copy another account note');await call('/account/logout','POST',{});
+ browser=await chromium.launch({channel:'msedge',headless:true});const page=await browser.newPage({viewport:{width:1380,height:930}});const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());await page.goto(origin);
+ await page.getByRole('button',{name:'开始今日练习',exact:true}).waitFor();assert.ok((await page.title()).includes('知衡'));await page.screenshot({path:join(evidence,'知衡首页.png'),fullPage:true});passed('Original Zhiheng dashboard and deep-green navigation retained');
+ await page.getByRole('button',{name:'题库练习',exact:true}).click();await page.locator('.answer-option').nth(0).click();await page.getByRole('button',{name:'提交答案',exact:true}).click();await page.locator('.explanation').waitFor();passed('Original practice submits and shows explanation');
+ await page.getByRole('button',{name:'学习计划',exact:true}).click();await page.locator('input[name=title]').fill('合并后学习任务');await page.getByRole('button',{name:'添加任务',exact:true}).click();await page.getByText('合并后学习任务',{exact:true}).waitFor();passed('Original study-plan flow remains usable');
+ await page.getByRole('button',{name:'我的知识库',exact:true}).click();await page.locator('input[name=title]').fill('界面创建笔记');await page.locator('textarea[name=content]').fill('新旧能力在同一界面。');await page.getByRole('button',{name:'保存笔记',exact:true}).click();await page.getByRole('heading',{name:'界面创建笔记',exact:true}).waitFor();passed('Merged local note editor saves real data');
+ let releaseState, signalState;const stateGate=new Promise(r=>releaseState=r),stateStarted=new Promise(r=>signalState=r);
+ await page.route('**/api/state',async route=>{signalState();await stateGate;await route.continue();});
+ await page.locator('input[name=title]').fill('保存锁验证');await page.locator('textarea[name=content]').fill('保存过程中不得被旧页面响应清空新草稿。');await page.getByRole('button',{name:'保存笔记',exact:true}).click();await stateStarted;
+ assert.equal(await page.getByRole('button',{name:'学习中心',exact:true}).isDisabled(),true);
+ assert.equal(await page.locator('input[name=title]').isDisabled(),true);releaseState();await page.getByRole('heading',{name:'保存锁验证',exact:true}).waitFor();await page.unroute('**/api/state');passed('Global mutation lock prevents navigation and stale-page draft overwrite');
+
+ await page.getByRole('button',{name:'账号与设备',exact:true}).click();await page.locator('input[name=email]').fill(email);await page.locator('input[name=password]').fill(password);await page.locator('form').getByRole('button',{name:'登录',exact:true}).click();await page.getByRole('heading',{name:'合并验证',exact:true}).waitFor();await page.getByRole('heading',{name:'账号新版本',exact:true}).waitFor();await page.screenshot({path:join(evidence,'知衡账号合并.png'),fullPage:true});passed('Account page uses original visual system and loads prior P1 notes');
+ await page.getByRole('button',{name:'退出登录',exact:true}).click();await page.locator('input[name=email]').waitFor();await page.getByRole('button',{name:'学习中心',exact:true}).click();await page.getByRole('button',{name:'开始今日练习',exact:true}).waitFor();passed('Account logout does not block local learning');
+ assert.deepEqual(errors,[]);
+ const backup=(await call('/export')).data;assert.ok(!JSON.stringify(backup).includes(password));assert.ok(!JSON.stringify(backup).includes('cpa_session'));passed('Learning backup excludes account passwords and session tokens');
+ await writeFile(join(evidence,'merge-integration.json'),JSON.stringify({results,at:new Date().toISOString(),scope:'isolated PostgreSQL and SQLite; no user-data mutation'},null,2));
+}finally{if(browser)await browser.close();if(local)await local.close();if(account)await account.close();await database.stop();}

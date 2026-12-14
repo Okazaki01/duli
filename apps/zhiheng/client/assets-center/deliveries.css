@@ -1,0 +1,12 @@
+.ac-deliveries {margin:12px 0 16px}
+.ac-deliveries > div {margin-top:8px;padding:14px 16px;border:1px solid #34454a;border-radius:7px;background:#172024;max-height:330px;overflow:auto;scrollbar-width:thin}
+.ac-deliveries > div > p {margin:0 0 8px;color:#a5b8bb}
+.ac-deliveries button[data-task] {width:100%;display:flex;gap:8px;align-items:center;justify-content:flex-start;margin-top:5px;border-color:#2b3a40;text-align:left}
+.ac-deliveries button[data-task] strong {font-size:12px;font-weight:500}
+.ac-deliveries button[data-task] small,.ac-deliveries time {font-size:10px;color:#9caeb4}
+.ac-deliveries time {margin-left:auto}
+.ac-deliveries article {border-top:1px solid #34454a;margin-top:12px;padding-top:10px}
+.ac-deliveries article pre,.ac-deliveries details {overflow-wrap:anywhere;white-space:pre-wrap}
+.ac-deliveries article pre {font-size:12px;background:#11191c;padding:8px 12px}
+.ac-deliveries details {margin-bottom:10px;color:#9caeb4;font-size:11px}
+.ac-deliveries [role=status] {margin:10px 0 0;color:#b6d4c9;overflow-wrap:anywhere}

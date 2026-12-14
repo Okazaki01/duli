@@ -1,0 +1,37 @@
+name: duli-website
+services:
+  static:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:18430:8080"]
+    volumes:
+      - ./static.Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./www:/srv:ro
+    networks: [site]
+  submit:
+    image: duli-account:hk-account-20261123-02
+    user: "1000:1000"
+    entrypoint: ["node","/app/site-feedback.cjs","submit"]
+    restart: unless-stopped
+    read_only: true
+    ports: ["127.0.0.1:18431:8080"]
+    volumes:
+      - ./feedback.cjs:/app/site-feedback.cjs:ro
+      - ./secrets/submit.pass:/run/secrets/db.pass:ro
+    networks: [account,site]
+  reader:
+    image: duli-account:hk-account-20261123-02
+    user: "1000:1000"
+    entrypoint: ["node","/app/site-feedback.cjs","reader"]
+    restart: unless-stopped
+    read_only: true
+    volumes:
+      - ./feedback.cjs:/app/site-feedback.cjs:ro
+      - ./secrets/reader.pass:/run/secrets/db.pass:ro
+      - /var/lib/duli-feedback-reader:/ipc
+    networks: [account]
+networks:
+  site: {}
+  account:
+    external: true
+    name: duli-hk-account_account

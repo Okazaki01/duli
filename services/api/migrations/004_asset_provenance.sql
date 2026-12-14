@@ -1,0 +1,17 @@
+CREATE TABLE hub.instance(singleton boolean PRIMARY KEY CHECK(singleton), id uuid NOT NULL DEFAULT gen_random_uuid());
+INSERT INTO hub.instance(singleton) VALUES(true);
+GRANT SELECT ON hub.instance TO cpa_app;
+CREATE TABLE hub.version_sources(version_id uuid PRIMARY KEY REFERENCES hub.versions,owner_id uuid NOT NULL,source_type text NOT NULL,source_ref text NOT NULL,rights text NOT NULL,scope jsonb NOT NULL,origin_kind text NOT NULL);
+CREATE TABLE hub.asset_tag_links(asset_id uuid NOT NULL REFERENCES hub.assets,tag text NOT NULL,PRIMARY KEY(asset_id,tag));
+CREATE TABLE hub.relations(version_id uuid NOT NULL REFERENCES hub.versions,kind text NOT NULL CHECK(kind IN ('knowledge','task','source_version')),target text NOT NULL,PRIMARY KEY(version_id,kind,target));
+ALTER TABLE hub.version_sources ENABLE ROW LEVEL SECURITY; ALTER TABLE hub.version_sources FORCE ROW LEVEL SECURITY;
+CREATE POLICY sources_read ON hub.version_sources FOR SELECT TO cpa_app USING(EXISTS(SELECT 1 FROM hub.versions v WHERE v.id=version_id));
+CREATE POLICY sources_write ON hub.version_sources FOR INSERT TO cpa_app WITH CHECK(owner_id=hub.actor() AND EXISTS(SELECT 1 FROM hub.versions v JOIN hub.assets a ON a.id=v.asset_id WHERE v.id=version_id AND a.owner_id=hub.actor()));
+ALTER TABLE hub.asset_tag_links ENABLE ROW LEVEL SECURITY; ALTER TABLE hub.asset_tag_links FORCE ROW LEVEL SECURITY;
+CREATE POLICY tags_read ON hub.asset_tag_links FOR SELECT TO cpa_app USING(EXISTS(SELECT 1 FROM hub.assets a WHERE a.id=asset_id));
+CREATE POLICY tags_write ON hub.asset_tag_links FOR INSERT TO cpa_app WITH CHECK(EXISTS(SELECT 1 FROM hub.assets a WHERE a.id=asset_id AND a.owner_id=hub.actor()));
+ALTER TABLE hub.relations ENABLE ROW LEVEL SECURITY; ALTER TABLE hub.relations FORCE ROW LEVEL SECURITY;
+CREATE POLICY relations_read ON hub.relations FOR SELECT TO cpa_app USING(EXISTS(SELECT 1 FROM hub.versions v WHERE v.id=version_id));
+CREATE POLICY relations_write ON hub.relations FOR INSERT TO cpa_app WITH CHECK(EXISTS(SELECT 1 FROM hub.versions v JOIN hub.assets a ON a.id=v.asset_id WHERE v.id=version_id AND a.owner_id=hub.actor()));
+GRANT SELECT,INSERT ON hub.version_sources,hub.asset_tag_links,hub.relations TO cpa_app;
+ALTER TABLE hub.versions ADD COLUMN storage_provider text NOT NULL DEFAULT 's3', ADD COLUMN storage_bucket text NOT NULL DEFAULT '';

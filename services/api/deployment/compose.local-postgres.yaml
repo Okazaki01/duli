@@ -1,0 +1,59 @@
+services:
+  database:
+    profiles: [database]
+    image: ${DULI_PG_IMAGE:?Set a reviewed PostgreSQL 18 image by immutable digest}
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: cpa_platform
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    command:
+      - postgres
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - effective_cache_size=256MB
+      - -c
+      - work_mem=2MB
+      - -c
+      - maintenance_work_mem=64MB
+      - -c
+      - autovacuum_work_mem=32MB
+      - -c
+      - autovacuum_max_workers=1
+      - -c
+      - max_connections=32
+      - -c
+      - max_parallel_workers_per_gather=0
+      - -c
+      - max_wal_size=512MB
+      - -c
+      - min_wal_size=128MB
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres -d cpa_platform"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    cpus: 1
+    mem_limit: 768m
+    mem_reservation: 256m
+    memswap_limit: 768m
+    pids_limit: 96
+    security_opt: [no-new-privileges:true]
+    restart: on-failure:3
+    stop_grace_period: 60s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+        compress: "true"
+    networks: [account]
+
+volumes:
+  postgres-data:
+secrets:
+  postgres_password:
+    file: ${DULI_PG_PASSWORD_FILE:?Set the private PostgreSQL superuser password file}

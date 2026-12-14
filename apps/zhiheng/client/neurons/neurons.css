@@ -1,0 +1,80 @@
+.neuron-page {
+  --ink:#e0efea;--muted:#a3b9b7;--line:#75969a52;--warm:#d4ad82;
+  position:fixed;inset:0;isolation:isolate;width:100%;height:100%;max-width:none;margin:0;padding:0;display:block;overflow:hidden;
+  color:var(--ink);background:#060e13 url('./deep-sky.png') center/cover no-repeat;color-scheme:dark;
+  font-family:var(--sans,system-ui,sans-serif);
+}
+.neuron-grid,.neuron-map,.neuron-page .neuron-scene,.neuron-page .neuron-scene-canvas {position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;border:0;}
+.neuron-page .neuron-scene {background:radial-gradient(ellipse at 50% 48%,transparent 34%,#0711180d 57%,#03080b44 100%);}
+.neuron-page .neuron-scene::before {display:none;}
+.neuron-page button {font:inherit;}
+.neuron-page button:not(.neuron-record):not(.neuron-link) {
+  appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-width:28px;min-height:30px;padding:5px 10px;border:1px solid transparent;border-radius:5px;
+  background:transparent;color:#c9dad7;font-size:12px;line-height:1.25;cursor:pointer;
+  transition:color 130ms,background 130ms,border-color 130ms;
+}
+.neuron-page button:not(:disabled):hover,.neuron-page button[aria-pressed=true],.neuron-page button[aria-expanded=true] {
+  background:#a4d8d314;color:#f2fff7;border-color:#8bbab652;
+}
+.neuron-page button:disabled {opacity:.45;cursor:default;}
+.neuron-page :focus-visible {outline:2px solid #a1dfcf;outline-offset:3px;}
+.neuron-heading {
+  position:absolute;z-index:3;inset:max(20px,env(titlebar-area-height,0px)) clamp(16px,2.5vw,44px) auto;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none;
+}
+.neuron-identity,.neuron-actions,.neuron-file-actions,.neuron-inspector header,.neuron-search {display:flex;align-items:center;gap:7px;}
+.neuron-identity,.neuron-actions,.neuron-heading input {pointer-events:auto;}
+.neuron-identity {gap:13px;text-shadow:0 2px 12px #000;}
+.neuron-page .neuron-identity button {width:33px;height:33px;border:1px solid var(--line);background:#0a181ddb;border-radius:50%;}
+.neuron-heading h1 {margin:0;color:var(--ink);font-size:clamp(20px,2.2vw,32px);line-height:1.2;font-weight:590;letter-spacing:.13em;}
+.neuron-heading p {margin:5px 0 0;color:var(--muted);font-size:11px;letter-spacing:.065em;}
+.neuron-actions,.neuron-regions,.neuron-page .neuron-scene-controls,.neuron-inspector {
+  border:1px solid var(--line);background:linear-gradient(125deg,#16262bea,#0b171ced 78%);
+  box-shadow:0 8px 26px #0007,inset 0 1px #d6ede714;backdrop-filter:blur(13px);
+}
+.neuron-actions {border-radius:9px;padding:3px;gap:1px;}
+.neuron-regions {position:absolute;z-index:3;bottom:clamp(18px,4vh,46px);left:50%;transform:translateX(-50%);display:flex;align-items:center;padding:5px;gap:1px;border-radius:12px;max-width:calc(100% - 32px);}
+.neuron-page .neuron-regions button {white-space:nowrap;font-size:11px;gap:6px;min-height:30px;}
+.neuron-page .neuron-regions button[aria-pressed=true] {color:#d6f6ec;background:linear-gradient(110deg,#36545785,#30434350);border-color:#74939170;}
+.neuron-regions button:first-child,.neuron-regions button:last-child {color:#95b5b3;}
+.neuron-regions small {font:10px/1 ui-monospace,monospace;color:#a8b9b8;}
+.neuron-regions i {--planet:#82d3c7;display:inline-block;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 32% 27%,#e5e9dd,var(--planet) 27%,#394c50 63%,#101820 85%);box-shadow:0 0 5px color-mix(in srgb,var(--planet),transparent 64%);}
+.neuron-regions [data-orbit="1"] i {--planet:#a1bfd7}.neuron-regions [data-orbit="2"] i {--planet:#d1b37f}.neuron-regions [data-orbit="3"] i {--planet:#be9d8b}.neuron-regions [data-orbit="4"] i {--planet:#b4bccd}.neuron-regions [data-orbit="5"] i {--planet:#9abda4}
+.neuron-page .neuron-scene-guide {bottom:12px;left:clamp(16px,2.5vw,44px);font-size:10px;letter-spacing:.05em;color:#abc0bdbb;}
+.neuron-page .neuron-scene-controls {right:clamp(16px,2.5vw,44px);bottom:18px;gap:0;border-radius:8px;padding:2px;z-index:1;}
+.neuron-page .neuron-scene-controls button {font-size:11px;padding:4px 7px;}
+.neuron-page .neuron-scene-status {top:96px;left:clamp(16px,2.5vw,44px);}
+.neuron-inspector {position:absolute;z-index:4;inset:max(81px,calc(env(titlebar-area-height,0px) + 55px)) clamp(16px,2.5vw,44px) auto auto;width:min(355px,calc(100% - 32px));max-height:calc(100% - 184px);display:flex;flex-direction:column;overflow:hidden;border-radius:12px 5px 12px 12px;animation:neuron-arrive 160ms ease-out;}
+.neuron-inspector header {padding:8px 10px;border-bottom:1px solid var(--line);}
+.neuron-inspector header button:last-child {margin-left:auto;}
+.neuron-inspector header small {color:var(--warm);font-size:11px;letter-spacing:.08em;}
+.neuron-scroll {min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px;overflow-wrap:anywhere;scrollbar-color:#426061 transparent;}
+.neuron-scroll h2 {font-size:16px;line-height:1.5;margin:0 0 10px;color:#e0ebe4;}
+.neuron-scroll h3 {font-size:12px;margin:18px 0 7px;color:var(--warm);}
+.neuron-scroll h3 small {font:10px ui-monospace,monospace;}
+.neuron-scroll p,.neuron-scroll dl {font-size:12px;color:#b4c9c7;line-height:1.75;}
+.neuron-scroll .neuron-body {white-space:pre-wrap;color:#d6e3e0;font-size:13px;}
+.neuron-evidence-round {margin:7px 0;border:1px solid #55736c;border-radius:6px;background:#10201f;overflow:hidden;}
+.neuron-evidence-round summary {display:grid;gap:2px;padding:9px 10px;cursor:pointer;color:#d5eae3;font-size:12px;}
+.neuron-evidence-round summary small {color:#98b5ad;font-size:10px;overflow-wrap:anywhere;}
+.neuron-evidence-round>div {padding:0 10px;}.neuron-evidence-round strong {font-size:11px;color:#a7c6bc;}
+.neuron-evidence-round p,.neuron-evidence-round blockquote {white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 10px;color:#d4e4df;font-size:12px;line-height:1.65;}
+.neuron-evidence-round blockquote {padding-left:8px;border-left:2px solid #a9cda8;color:#c8dfc1;}
+.neuron-page .neuron-evidence-round>button {margin:0 10px 10px;border-color:var(--line);background:#182a2a;}
+.neuron-scroll dt {font-size:10px;color:#93aca8;}.neuron-scroll dd {margin:1px 0 7px;}
+.neuron-file-actions {flex-wrap:wrap;margin:7px 0;}
+.neuron-scroll>button:not(.neuron-record):not(.neuron-link),.neuron-file-actions button {border-color:var(--line);background:#182a2a;}
+.neuron-search {padding:0 9px;border:1px solid var(--line);background:#0a171b;border-radius:5px;}
+.neuron-search input {width:100%;min-width:0;background:transparent;border:0;padding:8px 0;color:var(--ink);}
+.neuron-page .neuron-record,.neuron-page .neuron-link,.neuron-source {display:grid;width:100%;background:transparent;border:0;border-bottom:1px solid #8ba8a52a;border-radius:0;text-align:left;padding:11px 3px;gap:4px;color:#dce8e5;cursor:pointer;}
+.neuron-record strong,.neuron-link strong,.neuron-source strong {font-size:12px;line-height:1.5;font-weight:540;}
+.neuron-record small,.neuron-link small,.neuron-source small,.neuron-link span {color:#a9bebb;font-size:10.5px;line-height:1.55;}
+.neuron-link small {color:var(--warm);}
+.neuron-error,.neuron-loading {position:absolute;z-index:5;left:50%;top:16%;transform:translateX(-50%);max-width:80vw;border-radius:6px;padding:8px 14px;background:#11252aee;color:var(--ink);font-size:12px;}
+.neuron-error {color:#eac4a4;}
+.neuron-page button.neuron-connect {position:absolute;z-index:1;top:calc(50% + 45px);left:50%;transform:translateX(-50%);border-color:var(--line);background:#10242b;}
+@keyframes neuron-arrive {from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:950px){.neuron-page .neuron-scene-controls {bottom:77px;}.neuron-page .neuron-scene-guide {bottom:7px;}}
+@media(max-width:650px){.neuron-regions {width:max-content;display:grid;grid-template-columns:repeat(4,1fr);bottom:14px;}.neuron-page .neuron-scene-controls {bottom:96px;}.neuron-page .neuron-scene-guide {display:none;}.neuron-heading {inset-inline:12px;}.neuron-identity {gap:7px;}.neuron-actions {gap:0;}.neuron-page .neuron-actions button {padding:5px;}.neuron-inspector {max-height:calc(100% - 185px);}}
+@media(prefers-reduced-motion:reduce){.neuron-page * {animation:none!important;transition:none!important;}}

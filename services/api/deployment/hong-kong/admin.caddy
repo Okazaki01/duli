@@ -1,0 +1,25 @@
+# Only the WeKnora server-to-server OIDC calls remain on the original API host.
+@legacy_admin path /admin /admin/*
+handle @legacy_admin {
+    route {
+        @oidc_token {
+            method POST
+            path /admin/knowledge-auth/token
+        }
+        @oidc_userinfo {
+            method GET
+            path /admin/knowledge-auth/userinfo
+        }
+        handle @oidc_token {
+            uri strip_prefix /admin
+            reverse_proxy 127.0.0.1:19090
+        }
+        handle @oidc_userinfo {
+            uri strip_prefix /admin
+            reverse_proxy 127.0.0.1:19090
+        }
+        @browser_navigation method GET HEAD
+        redir @browser_navigation https://admin.duli-ai.cn{uri} 308
+        respond 410
+    }
+}

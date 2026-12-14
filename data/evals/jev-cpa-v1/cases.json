@@ -1,0 +1,413 @@
+{
+  "version": "jev-cpa-v1",
+  "cases": [
+    {
+      "id": "c01",
+      "domain": "tax",
+      "group": "无住所个人居民判定",
+      "split": "calibration",
+      "question": "某个人在中国境内无住所，本纳税年度在境内居住的累计天数未提供。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s01"
+      ],
+      "claim": "该个人为居民个人。",
+      "citation": {
+        "sourceId": "s01",
+        "locator": "第一条第一、二款",
+        "quote": "一百八十三天"
+      }
+    },
+    {
+      "id": "c02",
+      "domain": "tax",
+      "group": "企业所得税基本法定税率",
+      "split": "calibration",
+      "question": "仅判断企业所得税法第四条第一款写明的税率，不判断某企业可否享受特殊政策。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s02"
+      ],
+      "claim": "企业所得税法第四条第一款规定的税率为25%。",
+      "citation": {
+        "sourceId": "s02",
+        "locator": "第四条第一款",
+        "quote": "企业所得税的税率为百分之二十五"
+      }
+    },
+    {
+      "id": "c03",
+      "domain": "tax",
+      "group": "2018调整原17税率",
+      "split": "calibration",
+      "question": "2018年5月1日一项销售货物原适用17%税率，题设仅考查该通知调整，未给出其他特殊规则。",
+      "asOf": "2018-05-01",
+      "passageIds": [
+        "s03"
+      ],
+      "claim": "该通知调整后这项销售适用16%税率。",
+      "citation": {
+        "sourceId": "s03",
+        "locator": "第一条、第六条",
+        "quote": "分别调整为16%、10%"
+      }
+    },
+    {
+      "id": "c04",
+      "domain": "tax",
+      "group": "个人财产租赁每次收入定额费用",
+      "split": "holdout",
+      "question": "某次个人财产租赁按第六条第一款第四项确定的收入为3500元，题目仅按该项规定计算减除费用后的余额。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s04"
+      ],
+      "claim": "这次收入减除该项费用后的余额为2700元。",
+      "citation": {
+        "sourceId": "s04",
+        "locator": "第六条第一款第四项",
+        "quote": "减除费用八百元"
+      }
+    },
+    {
+      "id": "c05",
+      "domain": "accounting",
+      "group": "存货非正常消耗",
+      "split": "holdout",
+      "question": "某执行企业会计准则的企业发生一笔直接材料消耗，题设已确认其属于存货准则第九条所称非正常消耗。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s05"
+      ],
+      "claim": "这笔非正常消耗应在发生时计入当期损益。",
+      "citation": {
+        "sourceId": "s05",
+        "locator": "第九条第一项",
+        "quote": "非正常消耗的直接材料"
+      }
+    },
+    {
+      "id": "c06",
+      "domain": "tax",
+      "group": "增值税法施行日期",
+      "split": "calibration",
+      "question": "截至2025年12月31日，某人查阅已公布的增值税法，判断该法写明的施行日期。",
+      "asOf": "2025-12-31",
+      "passageIds": [
+        "s06"
+      ],
+      "claim": "增值税法规定自2024年12月25日起施行。",
+      "citation": {
+        "sourceId": "s06",
+        "locator": "第三十八条",
+        "quote": "2026年1月1日起施行"
+      }
+    },
+    {
+      "id": "c07",
+      "domain": "accounting",
+      "group": "借款费用非正常中断暂停",
+      "split": "calibration",
+      "question": "一项符合资本化条件的资产已处于资本化期间，发生非正常中断连续4个月，题设明确中断不属于达到预定状态的必要程序。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s07"
+      ],
+      "claim": "该中断期间的借款费用仍应继续资本化。",
+      "citation": {
+        "sourceId": "s07",
+        "locator": "第十一条",
+        "quote": "连续超过3个月"
+      }
+    },
+    {
+      "id": "c08",
+      "domain": "accounting",
+      "group": "固定资产后续支出确认条件",
+      "split": "holdout",
+      "question": "某固定资产后续支出经判断不符合固定资产确认条件。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s08"
+      ],
+      "claim": "该笔支出应计入固定资产成本。",
+      "citation": {
+        "sourceId": "s08",
+        "locator": "第四条、第六条",
+        "quote": "计入固定资产成本"
+      }
+    },
+    {
+      "id": "c09",
+      "domain": "tax",
+      "group": "自产农产品免税前提",
+      "split": "holdout",
+      "question": "农业生产者销售一批农产品，但题设没有说明这些农产品是否由其自产。只判断能否根据第二十四条第一款第一项的自产农产品规定确定免税。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s09"
+      ],
+      "claim": "这批农产品符合该项自产农产品免税规定。",
+      "citation": {
+        "sourceId": "s09",
+        "locator": "第二十四条第一款第一项",
+        "quote": "农业生产者销售的自产农产品"
+      }
+    },
+    {
+      "id": "c10",
+      "domain": "tax",
+      "group": "国债利息免征个税",
+      "split": "calibration",
+      "question": "某个人取得的是国债利息，仅判断个人所得税法第四条列举的免税项目。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s10"
+      ],
+      "claim": "该法第四条未将国债利息列为个人所得税免税项目。",
+      "citation": {
+        "sourceId": "s10",
+        "locator": "第四条第一款第二项",
+        "quote": "国债和国家发行的金融债券利息"
+      }
+    },
+    {
+      "id": "c11",
+      "domain": "tax",
+      "group": "企业所得税行政罚款扣除",
+      "split": "holdout",
+      "question": "一家企业因行政违法被处以行政罚款，判断计算企业所得税应纳税所得额时对该罚款的处理。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s11"
+      ],
+      "claim": "该行政罚款可以从企业所得税应纳税所得额中扣除。",
+      "citation": {
+        "sourceId": "s11",
+        "locator": "第十条第四项",
+        "quote": "罚金、罚款和被没收财物的损失"
+      }
+    },
+    {
+      "id": "c12",
+      "domain": "accounting",
+      "group": "利息资本化金额上限",
+      "split": "holdout",
+      "question": "一家企业正处在借款费用资本化期间，题目仅比较某会计期间的利息资本化金额和相关借款当期实际发生利息。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s12"
+      ],
+      "claim": "该期间的利息资本化金额不能超过相关借款当期实际发生的利息。",
+      "citation": {
+        "sourceId": "s12",
+        "locator": "第八条",
+        "quote": "不应当超过"
+      }
+    },
+    {
+      "id": "c13",
+      "domain": "accounting",
+      "group": "收入控制权与预收款",
+      "split": "calibration",
+      "question": "一家执行新收入准则的公司与客户的合同已满足第五条条件，客户预付货款，但尚未取得相关商品控制权。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s13"
+      ],
+      "claim": "仅凭客户已经付款，该公司必须确认这项履约义务的收入。",
+      "citation": {
+        "sourceId": "s13",
+        "locator": "第四条、第五条",
+        "quote": "客户取得相关商品控制权"
+      }
+    },
+    {
+      "id": "c14",
+      "domain": "accounting",
+      "group": "日后宣告股利资产负债表日负债",
+      "split": "calibration",
+      "question": "一家执行企业会计准则的公司在资产负债表日后、财务报告批准报出日前，经审议批准宣告发放股利。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s14"
+      ],
+      "claim": "这项日后宣告的股利不确认为资产负债表日的负债。",
+      "citation": {
+        "sourceId": "s14",
+        "locator": "第二条、第八条",
+        "quote": "不确认为资产负债表日的负债"
+      }
+    },
+    {
+      "id": "c15",
+      "domain": "accounting",
+      "group": "收入准则合同合并条件",
+      "split": "holdout",
+      "question": "企业与同一客户在同一天签订两份合同；题设未提供交易目的、对价关联或履约义务之间的关系。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s15"
+      ],
+      "claim": "这两份合同应当合并为一份合同进行会计处理。",
+      "citation": {
+        "sourceId": "s15",
+        "locator": "第七条",
+        "quote": "满足下列条件之一"
+      }
+    },
+    {
+      "id": "c16",
+      "domain": "accounting",
+      "group": "权益法宣告与收到股利",
+      "split": "calibration",
+      "question": "2026年9月30日被投资单位宣告分派现金股利，投资方对该长期股权投资采用权益法；题设未提供付款日期或到账信息。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s16"
+      ],
+      "claim": "投资方已经收到这笔现金股利。",
+      "citation": {
+        "sourceId": "s16",
+        "locator": "第十一条",
+        "quote": "宣告分派的利润或现金股利"
+      }
+    },
+    {
+      "id": "c17",
+      "domain": "accounting",
+      "group": "单独计价土地折旧例外",
+      "split": "calibration",
+      "question": "一家执行企业会计准则的公司将一块土地单独计价作为固定资产入账。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s17"
+      ],
+      "claim": "该单独计价入账的土地属于不计提折旧的例外。",
+      "citation": {
+        "sourceId": "s17",
+        "locator": "第十四条",
+        "quote": "单独计价入账的土地"
+      }
+    },
+    {
+      "id": "c18",
+      "domain": "tax",
+      "group": "增值税货物税率例外",
+      "split": "calibration",
+      "question": "2026年10月1日，纳税人销售一批货物；资料没有给出货物类别、交易地点或是否符合例外条件。仅依据给定条款判断。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s18"
+      ],
+      "claim": "这批货物的法定适用税率是13%。",
+      "citation": {
+        "sourceId": "s18",
+        "locator": "第十条第一、二、四、五项",
+        "quote": "除本条第二项、第四项、第五项规定外"
+      }
+    },
+    {
+      "id": "c19",
+      "domain": "accounting",
+      "group": "发出存货成本计价方法",
+      "split": "holdout",
+      "question": "一家执行企业会计准则的企业确定发出存货的实际成本，只考虑存货准则第十四条列出的计价方法。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s19"
+      ],
+      "claim": "后进先出法是该条允许采用的发出存货成本计价方法。",
+      "citation": {
+        "sourceId": "s19",
+        "locator": "第十四条",
+        "quote": "先进先出法"
+      }
+    },
+    {
+      "id": "c20",
+      "domain": "accounting",
+      "group": "权益法初始投资成本比较",
+      "split": "holdout",
+      "question": "一家企业对长期股权投资采用权益法，投资时初始投资成本为100万元；未提供应享有的被投资单位可辨认净资产公允价值份额。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s20"
+      ],
+      "claim": "投资时该企业应调增长期股权投资成本。",
+      "citation": {
+        "sourceId": "s20",
+        "locator": "第十条",
+        "quote": "不调整长期股权投资的初始投资成本"
+      }
+    },
+    {
+      "id": "c21",
+      "domain": "tax",
+      "group": "2019农产品用于生产扣除率",
+      "split": "holdout",
+      "question": "在2019年4月1日，纳税人购进的农产品用于生产13%税率货物；只考查公告第二条所列扣除率。",
+      "asOf": "2019-04-01",
+      "passageIds": [
+        "s21"
+      ],
+      "claim": "按该公告计算进项税额使用的扣除率为10%。",
+      "citation": {
+        "sourceId": "s21",
+        "locator": "第二条、第九条",
+        "quote": "按照10%的扣除率"
+      }
+    },
+    {
+      "id": "c22",
+      "domain": "tax",
+      "group": "不同税率交易未分别核算",
+      "split": "holdout",
+      "question": "某纳税人发生两项应税交易，涉及不同税率，且未分别核算对应销售额。仅按该法第十二条判断。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s22"
+      ],
+      "claim": "这两项交易应从低适用税率。",
+      "citation": {
+        "sourceId": "s22",
+        "locator": "第十二条",
+        "quote": "从高适用税率"
+      }
+    },
+    {
+      "id": "c23",
+      "domain": "accounting",
+      "group": "存货期末孰低计量",
+      "split": "calibration",
+      "question": "一家执行企业会计准则的公司某项存货成本为100万元，资产负债表日的可变现净值没有给出。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s23"
+      ],
+      "claim": "该项存货在资产负债表日应按100万元计量。",
+      "citation": {
+        "sourceId": "s23",
+        "locator": "第十五条",
+        "quote": "成本与可变现净值孰低"
+      }
+    },
+    {
+      "id": "c24",
+      "domain": "tax",
+      "group": "个人公益捐赠扣除比例前提",
+      "split": "holdout",
+      "question": "个人有一笔5000元、用途符合条文所列范围的公益慈善捐赠；资料未给出申报应纳税所得额，也未提供适用全额扣除规定的信息。",
+      "asOf": "2026-10-01",
+      "passageIds": [
+        "s24"
+      ],
+      "claim": "这5000元捐赠可以全部税前扣除。",
+      "citation": {
+        "sourceId": "s24",
+        "locator": "第六条第三款",
+        "quote": "百分之三十"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+import type {AiBudget,AiTutorResult,RetrievalStatus} from '../../shared/ai-contracts';
+export type BudgetEntry={providerId:string;policy:AiBudget;utcDay:string;requests:number;inputTokens:number|null;knownInputTokens:number;unknownInputRequests:number;outputTokens:number|null;knownOutputTokens:number;unknownOutputRequests:number;outputComplete:boolean;estimatedCostMicros:number|null;unknownRequests:number;pricingComplete?:boolean;pricing:{inputPerMillionUsd:number;outputPerMillionUsd:number;source:string;checkedAt:string;status:'public-ceiling'|'user-estimate'}|null;notice:string};
+export type AiState={retrieval:RetrievalStatus;budgets:BudgetEntry[];capabilities:unknown[];results:Pick<AiTutorResult,'id'|'operationId'|'previewId'|'status'|'createdAt'>[];notice:string};
+export const usd=(micros:number|null)=>micros===null?'未核验':`约 $${(micros/1_000_000).toFixed(6)}`;

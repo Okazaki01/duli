@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {_electron} from 'playwright';
+import {createApp} from '../apps/zhiheng/server/app.ts';
+import {loadVaultKey} from '../apps/zhiheng/server/vault.ts';
+import {unseal} from '../apps/zhiheng/server/modules/model-gateway/security.ts';
+
+const root=resolve('work/tasks/duli-p3-20261106'),privateRoot=join(root,'private'),out=join(root,'evidence','ui'),userData=join(root,'tmp','native-'+randomUUID());
+await mkdir(out,{recursive:true});await mkdir(join(userData,'data'),{recursive:true});
+const master=loadVaultKey(privateRoot),vault=loadVaultKey(join(userData,'data')),profiles=JSON.parse(await readFile(join(privateRoot,'providers.enc.json'),'utf8')),profile=profiles.find(p=>p.baseUrl==='https://api.deepseek.com');
+const seed=await createApp({dataPath:join(userData,'data','study.db'),vaultKey:vault,port:4318,accountBaseUrl:'http://127.0.0.1:53071'}),headers={host:'127.0.0.1:4318',origin:'http://127.0.0.1:4318'};
+const added=await seed.inject({method:'POST',url:'/api/providers',headers,payload:{name:profile.name,type:profile.type,baseUrl:profile.baseUrl,model:profile.model,apiKey:unseal(profile.encryptedKey,master,profile.id),dailyLimit:8,enabled:true,maxOutputTokens:1200,thinking:'disabled',jsonOutput:true,publicDns:true,pricing:{inputPerMillionUsd:0.3,outputPerMillionUsd:1.2,source:'https://api-docs.deepseek.com/quick_start/pricing/',checkedAt:'2026-11-06T00:00:00Z',status:'public-ceiling'}}});
+assert.equal(added.statusCode,200);await seed.close();master.fill(0);vault.fill(0);
+const exe=resolve('软件本体（成品）/独砺-0.8.0-P3知识导师/win-unpacked/独砺.exe'),env={...process.env};delete env.ELECTRON_RUN_AS_NODE;delete env.DULI_RECOVERY_CLIENT_CONFIG;
+let desktop,page;const facts=[],errors=[];
+const call=(url,method='GET',body)=>page.evaluate(async({url,method,body})=>{const r=await fetch(url,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});return {status:r.status,body:await r.json()};},{url,method,body});
+try{
+ desktop=await _electron.launch({executablePath:exe,args:['--data-dir='+userData],env});page=await desktop.firstWindow();page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
+ const identity=await desktop.evaluate(({app})=>({version:app.getVersion(),packaged:app.isPackaged,name:app.getName(),resources:process.resourcesPath}));assert.equal(identity.version,'0.8.0');assert.equal(identity.packaged,true);
+ await page.getByRole('button',{name:'AI 导师',exact:true}).click();await page.getByLabel('教学问题',{exact:true}).waitFor();
+ const retrieved=await call('/api/ai/retrieval/search','POST',{query:'审计证据充分性适当性',subjects:['audit'],year:2026,limit:6,strategy:'hybrid'});assert.equal(retrieved.status,200,JSON.stringify(retrieved.body));assert.equal(retrieved.body.mode,'hybrid-local-bge');assert.ok(retrieved.body.evidence.some(e=>typeof e.vectorScore==='number'));facts.push({case:'packaged-0.8.0-real-windows-napi-bge-query-and-hybrid-retrieval',status:'PASS',...identity,mode:retrieved.body.mode,elapsedMs:retrieved.body.elapsedMs,topIds:retrieved.body.evidence.map(e=>e.id)});
+ await page.locator('.at-modes button').filter({hasText:'学习规划'}).click();await page.getByLabel('教学问题',{exact:true}).fill('这是独砺的原创合成测试：为零基础测试档案安排2天基础阅读，每天不超过可用时间，仅选第一门报考科目。只用1个简短步骤，不引用教材，不承诺通过，不改变既有事实。');
+ await page.getByLabel('输出 token 上限',{exact:true}).fill('1200');await page.getByRole('checkbox',{name:'报考科目与试卷',exact:true}).check();await page.getByRole('checkbox',{name:'可用时间约束',exact:true}).check();const reference=page.getByRole('checkbox',{name:/我确认本次使用 2026 年资料作基础参考/});if(await reference.count())await reference.check();
+ await page.getByRole('button',{name:'准备外发预览',exact:true}).click();await page.getByRole('checkbox',{name:/我已查看上方供应商/}).waitFor();assert.equal((await call('/api/ai/runs')).body.length,0);await page.getByText('查看每个供应商的准确请求 JSON（不含密钥）',{exact:true}).click();const exact=await page.locator('.at-preview-meta article pre').innerText(),input=JSON.parse(JSON.parse(exact).messages[1].content);assert.equal(input.sources.length,0);assert.deepEqual(Object.keys(input.profile).sort(),['availableTime','subjects']);
+ await page.screenshot({path:join(out,'native-original-plan-preview.png')});await page.getByRole('checkbox',{name:/我已查看上方供应商/}).check();await page.getByRole('button',{name:'确认外发并获取讲解',exact:true}).click();await page.getByRole('heading',{name:'本次学习讲解',exact:true}).waitFor({timeout:60000});
+ const current=(await call('/api/ai/state')).body,runs=(await call('/api/ai/runs')).body;assert.equal(runs.length,1);assert.equal(runs[0].status,'SUCCEEDED');const r=(await call('/api/ai/results/'+current.results[0].id)).body;assert.equal(r.status,'succeeded');assert.equal(r.sourceEvidence.length,0);assert.ok(r.answer.planSuggestion);await writeFile(join(privateRoot,'native-original-plan-result.json'),JSON.stringify(r,null,2));
+ const tasksBefore=(await call('/api/state')).body.tasks.length;await page.getByRole('button',{name:'校验模型计划建议',exact:true}).click();await page.getByRole('button',{name:'确认加入已校验计划',exact:true}).waitFor();assert.equal((await call('/api/state')).body.tasks.length,tasksBefore);await page.getByRole('button',{name:'确认加入已校验计划',exact:true}).click();await page.getByText(/已加入学习计划，/).waitFor();const tasksAfter=(await call('/api/state')).body.tasks.length;assert.ok(tasksAfter>tasksBefore);
+ facts.push({case:'packaged-real-official-original-planner-without-textbook-explicit-consent-and-plan-confirmation',status:'PASS',calls:1,textbookCalls:0,requestedModel:profile.model,usage:runs[0].usage,finishReason:runs[0].finishReason,capability:current.capabilities[0],beforeTasks:tasksBefore,afterTasks:tasksAfter,sourceSupport:'not-verified; original planner only'});await page.screenshot({path:join(out,'native-original-plan-result.png')});
+ const resultId=r.id;await desktop.close();desktop=null;
+ desktop=await _electron.launch({executablePath:exe,args:['--data-dir='+userData],env});page=await desktop.firstWindow();await page.getByRole('button',{name:'AI 导师',exact:true}).waitFor();const reopened=(await call('/api/ai/state')).body;assert.equal(reopened.results[0].id,resultId);assert.equal((await call('/api/ai/runs')).body.length,1);assert.equal((await call('/api/state')).body.tasks.length,tasksAfter);assert.equal(reopened.budgets[0].requests,1);facts.push({case:'packaged-close-reopen-preserves-encrypted-results-budgets-plans-no-auto-call',status:'PASS'});
+ assert.deepEqual(errors,[]);await writeFile(join(out,'native-results.json'),JSON.stringify({facts,errors,userData,testbookQuotaUnchanged:12,totalAdditionalPaidCalls:1},null,2));console.log(JSON.stringify({facts,errors},null,2));
+}catch(e){if(page)await page.screenshot({path:join(out,'native-failure.png')}).catch(()=>{});await writeFile(join(out,'native-failure.json'),JSON.stringify({message:e.message,stack:e.stack,facts,errors,userData},null,2));throw e;}
+finally{await desktop?.close();}

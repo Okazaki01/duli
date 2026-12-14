@@ -1,0 +1,24 @@
+[Unit]
+Description=DULI encrypted PostgreSQL backup and archive check
+After=docker.service
+Requires=docker.service
+StartLimitIntervalSec=1h
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/lib/duli/duli_control_maintenance.py --backup
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/duli-maintenance /srv/duli/control/nonprod/backups/maintenance
+CPUQuota=50%
+MemoryMax=256M
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=32min
+Restart=on-failure
+RestartSec=10min

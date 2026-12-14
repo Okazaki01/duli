@@ -1,0 +1,52 @@
+name: duli-account-pilot
+x-logging: &bounded-logs
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+    compress: "true"
+
+services:
+  api:
+    profiles: [pilot]
+    image: ${DULI_ACCOUNT_IMAGE:?Set the tested account image by immutable digest}
+    env_file:
+      - path: ${DULI_API_ENV_FILE:?Set the path to a private API environment file}
+        required: true
+    environment:
+      NODE_ENV: production
+      PORT: "4317"
+      API_BIND_ADDRESS: 0.0.0.0
+      API_TRUST_PROXY_ADDRESSES: ${DULI_TRUSTED_PROXY_IPS:-}
+      PUBLIC_ORIGIN: ${DULI_PUBLIC_ORIGIN:?Set the exact HTTPS public origin}
+      OBJECT_DIRECTORY: /var/lib/duli/objects
+      DISABLE_WORKER: "1"
+      SCHEDULER_DATABASE_URL: ""
+      DULI_OFFICE_SANDBOX: "off"
+      NODE_OPTIONS: --max-old-space-size=384
+      UV_THREADPOOL_SIZE: "2"
+    ports:
+      - 127.0.0.1:${DULI_ACCOUNT_PORT:-4317}:4317
+    volumes:
+      - account-data:/var/lib/duli
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 1.5
+    mem_limit: 768m
+    mem_reservation: 256m
+    memswap_limit: 768m
+    pids_limit: 128
+    restart: on-failure:3
+    stop_grace_period: 30s
+    logging: *bounded-logs
+    networks: [account, egress]
+
+volumes:
+  account-data:
+networks:
+  account:
+    internal: true
+  egress:
