@@ -1,0 +1,493 @@
+/* ============================================================================
+ * DULI ENTERPRISE COMMERCIAL REDESIGN — MODULE 2: LEARNING CORE, PRACTICE & STUDY
+ * Elevates Textbook Reading, Practice, Review, Plan, Mock Exams, Statistics,
+ * Notes, Annual Content, and Wiki to flagship commercial dark-studio quality.
+ * ============================================================================ */
+
+.app-shell.duli-instrument .learning-core[data-learning-view] {
+  --lc-line: rgba(214, 228, 244, 0.1);
+  --lc-muted: #93a5b8;
+  --lc-accent: #ffa379;
+  color: #eef3f8;
+}
+
+/* ---------- 1. Executive Study Header Banner ---------- */
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-workspace-header {
+  position: relative;
+  z-index: 6;
+  overflow: visible;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 26px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(214, 228, 244, 0.11);
+  border-radius: 14px;
+  background:
+    linear-gradient(96deg, #0e131b 0%, rgba(16, 21, 30, 0.94) 50%, rgba(16, 21, 30, 0.44) 84%, rgba(16, 21, 30, 0.28) 100%),
+    url("./textures/banner-learning.jpg") right center / cover no-repeat;
+  box-shadow:
+    inset 0 1px rgba(255, 224, 198, 0.11),
+    inset 3px 0 0 #ffa379,
+    0 10px 28px rgba(3, 6, 12, 0.36);
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-workspace-header > div:first-child > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  color: #a9dce0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-workspace-header h1 {
+  margin: 0;
+  color: #f4f7fb;
+  font-size: clamp(23px, 2.2vw, 28px);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-workspace-meta {
+  display: flex;
+  gap: 9px;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-workspace-meta span {
+  padding: 6px 12px;
+  border: 1px solid rgba(169, 220, 224, 0.24);
+  border-radius: 999px;
+  background: rgba(12, 17, 25, 0.84);
+  backdrop-filter: blur(8px);
+  color: #d6eff2;
+  font-size: 11.5px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 2. Sleek Segmented Sub-Navigation Rail ---------- */
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 5px 8px;
+  border: 1px solid rgba(214, 228, 244, 0.085);
+  border-radius: 12px;
+  background: rgba(15, 20, 29, 0.88);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-tabs button {
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #93a6b9;
+  font-size: 12.5px;
+  font-weight: 550;
+  transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-tabs button:hover:not([aria-selected="true"]) {
+  background: rgba(255, 255, 255, 0.045);
+  color: #e4ecf4;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-tabs button[aria-selected="true"] {
+  border-color: rgba(255, 163, 121, 0.42) !important;
+  background: linear-gradient(120deg, rgba(255, 163, 121, 0.18), rgba(28, 34, 46, 0.94)) !important;
+  color: #fff2e8 !important;
+  box-shadow: inset 0 -2px 0 #ffa379, 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-legacy {
+  margin: 0 6px 0 0;
+  padding: 6px 11px;
+  border: 1px solid rgba(214, 228, 244, 0.1);
+  border-radius: 7px;
+  background: rgba(20, 26, 37, 0.72);
+  color: #9fb1c3;
+  font-size: 11.5px;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-legacy:hover {
+  border-color: rgba(255, 163, 121, 0.35);
+  color: #f3f7fb;
+}
+
+/* ---------- 3. Flagship 3-Column Practice Studio & Textbook Reader ---------- */
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-practice-layout {
+  grid-template-columns: minmax(236px, 268px) minmax(0, 1fr) minmax(236px, 272px);
+  border: 1px solid rgba(214, 228, 244, 0.11);
+  border-radius: 14px;
+  background: #0f141e;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.05),
+    0 14px 36px rgba(2, 5, 10, 0.42);
+}
+
+/* ReviewCore shares .lc-practice-layout without .lc-practice-context — keep crisp 2-column split! */
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-practice-layout:not(:has(.lc-practice-context)) {
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  grid-template-areas: none;
+  gap: 0;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-practice-layout:not(:has(.lc-practice-context)) > .lc-list {
+  border: 0;
+  border-right: 1px solid rgba(214, 228, 244, 0.085);
+  border-radius: 0;
+  background: linear-gradient(180deg, #111622 0%, #0d121b 100%);
+  box-shadow: none;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-practice-layout:not(:has(.lc-practice-context)) > .lc-panel {
+  border: 0;
+  border-radius: 0;
+  background: #10151f;
+  box-shadow: none;
+}
+
+/* TextbookReader uses full-width chapter strip (.lc-chapters) above a generous 2-column reading + tools split */
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-book-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 336px);
+  border: 1px solid rgba(214, 228, 244, 0.11);
+  border-radius: 0 0 14px 14px;
+  background: #0f141e;
+  box-shadow: 0 14px 36px rgba(2, 5, 10, 0.42);
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-book-layout:has(.lc-reading-tools:not([open])) {
+  grid-template-columns: minmax(0, 1fr) 52px;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-source-strip {
+  padding: 12px 18px;
+  border: 1px solid rgba(214, 228, 244, 0.11);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(95deg, #141a26, #10151f);
+  color: #b4c3d3;
+  font-size: 12px;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-chapters,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-practice-index {
+  padding: 20px 14px;
+  background: linear-gradient(180deg, #111622 0%, #0d121b 100%);
+  border-right: 1px solid rgba(214, 228, 244, 0.085);
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-column-heading h2,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-practice-index h2,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-practice-context h2 {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: #eff4f9;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-column-heading > span,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-practice-index .lc-title > span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(169, 220, 224, 0.1);
+  border: 1px solid rgba(169, 220, 224, 0.22);
+  color: #bce4e8;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-practice-index > p,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-edition {
+  color: #7d90a5;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-chapters select,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-practice-index select {
+  padding: 9px 12px;
+  border: 1px solid rgba(214, 228, 244, 0.14);
+  border-radius: 9px;
+  background: #0a0e15;
+  color: #edf3f8;
+  font-size: 13px;
+}
+
+/* Spacious Obsidian Question / Chapter Cards (Zero muddy green!) */
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-chapter-list,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-question-list {
+  gap: 6px;
+  padding-right: 2px;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-chapter-list button,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-question-list button {
+  padding: 12px 13px;
+  border: 1px solid rgba(214, 228, 244, 0.06);
+  border-left: 3px solid transparent;
+  border-radius: 10px;
+  background: rgba(20, 26, 37, 0.56);
+  color: #cfdbe7;
+  transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-chapter-list button:hover,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-question-list button:hover {
+  border-color: rgba(214, 228, 244, 0.14);
+  background: rgba(28, 36, 50, 0.85);
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-chapter-list button.selected,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-question-list button.selected {
+  border-color: rgba(255, 163, 121, 0.36) !important;
+  border-left: 3px solid #ffa379 !important;
+  background: linear-gradient(104deg, rgba(255, 163, 121, 0.17), rgba(24, 30, 42, 0.96)) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] :is(.lc-chapter-list, .lc-question-list) button span {
+  color: #a9dce0;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] :is(.lc-chapter-list, .lc-question-list) button strong {
+  color: #f2f6fb;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] :is(.lc-chapter-list, .lc-question-list) button small {
+  color: #8497ac;
+  font-size: 11px;
+}
+
+/* ---------- 4. Center Answer Workspace & Interactive Option Cards ---------- */
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-answer-workspace,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-reading-page {
+  background:
+    radial-gradient(ellipse 65% 32% at 50% 0%, rgba(169, 220, 224, 0.045), transparent 65%),
+    #10151f;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-answer-workspace {
+  padding: 28px clamp(24px, 3vw, 44px);
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-answer-workspace .lc-question-heading h2 {
+  margin: 10px 0 6px;
+  color: #f4f7fb;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-answer-workspace .lc-question-heading p {
+  color: #8ea1b5;
+  font-size: 12.5px;
+}
+
+/* Smoked Copper-Accented Material Card (Zero green!) */
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-answer-workspace .lc-material,
+.app-shell.duli-instrument .learning-core .lc-material,
+.app-shell.duli-instrument .learning-core .lc-reference {
+  margin: 22px 0;
+  padding: 16px 20px;
+  border: 1px solid rgba(255, 163, 121, 0.22);
+  border-left: 3px solid #ffa379;
+  border-radius: 10px;
+  background: linear-gradient(125deg, rgba(255, 163, 121, 0.075), rgba(18, 24, 34, 0.94));
+  box-shadow: inset 0 1px rgba(255, 220, 196, 0.08);
+}
+
+.app-shell.duli-instrument .learning-core .lc-material strong,
+.app-shell.duli-instrument .learning-core .lc-reference strong {
+  color: #ffd3b6;
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.app-shell.duli-instrument .learning-core .lc-material p,
+.app-shell.duli-instrument .learning-core .lc-reference p {
+  color: #d2dde8;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+/* Question Stem & Interactive Option Cards */
+.app-shell.duli-instrument .learning-core .lc-part {
+  padding: 20px 22px;
+  border: 1px solid rgba(214, 228, 244, 0.11);
+  border-radius: 13px;
+  background: linear-gradient(160deg, rgba(21, 27, 38, 0.88), rgba(14, 19, 28, 0.95));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.app-shell.duli-instrument .learning-core .lc-part legend {
+  padding: 3px 11px;
+  border: 1px solid rgba(169, 220, 224, 0.24);
+  border-radius: 999px;
+  background: #121824;
+  color: #a9dce0;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.app-shell.duli-instrument .learning-core .lc-part > p {
+  margin: 10px 0 18px;
+  color: #edf3f8;
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+
+.app-shell.duli-instrument .learning-core .lc-options {
+  gap: 10px;
+}
+
+.app-shell.duli-instrument .learning-core .lc-options label {
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(214, 228, 244, 0.1);
+  border-radius: 10px;
+  background: rgba(18, 24, 34, 0.88);
+  color: #dce6f0;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+.app-shell.duli-instrument .learning-core .lc-options label:hover {
+  border-color: rgba(255, 163, 121, 0.36);
+  background: rgba(26, 33, 46, 0.94);
+  transform: translateX(2px);
+}
+
+.app-shell.duli-instrument .learning-core .lc-options label:has(input:checked) {
+  border-color: rgba(255, 163, 121, 0.65);
+  background: linear-gradient(108deg, rgba(255, 163, 121, 0.16), rgba(22, 28, 40, 0.96));
+  color: #fff4ec;
+  box-shadow: 0 4px 16px rgba(255, 146, 94, 0.12);
+}
+
+.app-shell.duli-instrument .learning-core .lc-answer-workspace .lc-actions {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(214, 228, 244, 0.09);
+  gap: 10px;
+}
+
+.app-shell.duli-instrument .learning-core .lc-actions .primary:disabled {
+  opacity: 0.56;
+  filter: saturate(0.65);
+}
+
+/* ---------- 5. Right Telemetry Context Panel & Reading Tools ---------- */
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-practice-context,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-reading-tools {
+  padding: 22px 18px;
+  border-left: 1px solid rgba(214, 228, 244, 0.085);
+  background: linear-gradient(180deg, #111723 0%, #0d121b 100%);
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-reading-tools {
+  padding: 0;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-reading-tools > summary,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-tool-tabs,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-reading-page-heading,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-page-controls {
+  border-color: rgba(214, 228, 244, 0.085);
+  background: rgba(16, 22, 32, 0.9);
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-pdf,
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-reader-placeholder {
+  background:
+    radial-gradient(rgba(169, 220, 224, 0.08) 1px, transparent 1.2px),
+    #0b0f16;
+  background-size: 20px 20px;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-answer-progress strong {
+  color: #f4f7fb;
+  font-size: 32px;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-progress-bar {
+  height: 6px;
+  margin: 14px 0 10px;
+  border-radius: 999px;
+  background: rgba(214, 228, 244, 0.1);
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-progress-bar span {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #a9dce0, #ffa379);
+}
+
+/* Smoked Amber Notice Card (Replaces muddy olive #2a302d!) */
+.app-shell.duli-instrument .learning-core .lc-notice {
+  padding: 13px 14px;
+  border: 1px solid rgba(255, 163, 121, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 163, 121, 0.075);
+  color: #f0d4c2 !important;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-recent-attempts {
+  border-top-color: rgba(214, 228, 244, 0.09);
+}
+
+.app-shell.duli-instrument .learning-core[data-learning-view] .lc-recent-attempts > div {
+  border-bottom-color: rgba(214, 228, 244, 0.07);
+}
+
+/* Plan, Review, Mock Exam & Statistics Cards */
+.app-shell.duli-instrument .learning-core .lc-plan-items article,
+.app-shell.duli-instrument .learning-core .lc-task-list article,
+.app-shell.duli-instrument .learning-core .lc-score,
+.app-shell.duli-instrument .learning-core .lc-account-exams-option {
+  border-color: rgba(214, 228, 244, 0.1);
+  border-radius: 11px;
+  background: linear-gradient(148deg, rgba(21, 27, 38, 0.92), rgba(14, 19, 28, 0.96));
+}
+
+.app-shell.duli-instrument .learning-core .lc-unit-options {
+  border-color: rgba(214, 228, 244, 0.1);
+  border-radius: 11px;
+  background: rgba(14, 19, 28, 0.85);
+}
+
+/* ---------- 6. Wiki Desk & Annual Content & Notes Harmonization ---------- */
+.app-shell.duli-instrument .wiki-desk .wiki-sidebar,
+.app-shell.duli-instrument .wiki-desk .wiki-main,
+.app-shell.duli-instrument .p2-page .p2-catalog,
+.app-shell.duli-instrument .p2-page .p2-reading {
+  border-color: rgba(214, 228, 244, 0.1);
+  border-radius: 13px;
+  background: linear-gradient(155deg, rgba(20, 26, 36, 0.94), rgba(13, 18, 26, 0.98));
+}

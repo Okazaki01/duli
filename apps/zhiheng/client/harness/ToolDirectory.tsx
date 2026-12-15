@@ -17,6 +17,7 @@ type Props = {
 
 const groups: { id: ToolCatalogEntry['category']; label: string }[] = [
   {id: 'workflow', label: '工作流'},
+  {id: 'asset', label: '资产与笔记'},
   {id: 'study', label: '学习'},
   {id: 'document', label: '文稿'},
   {id: 'session', label: '会话'},

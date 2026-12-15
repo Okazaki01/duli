@@ -203,9 +203,12 @@ export function registerLocalHub(
     { prefix: "/api/v2/hub/local" },
   );
   app.addHook("onClose", async () => {clearInterval(runtimeTimer);await configuring;await coord.close();});
-  async function request(url: string) {
+  async function callLocal(method: 'GET' | 'POST' | 'PUT' | 'DELETE', url: string, payload?: { json?: unknown; bytes?: Buffer }) {
     const handshake = await coord.call({ method: 'GET', url: '/handshake' });
-    return coord.call({ method: 'GET', url, generation: (handshake.json as {generation:string}).generation });
+    return coord.call({ method, url, generation: (handshake.json as {generation:string}).generation, ...payload });
+  }
+  async function request(url: string) {
+    return callLocal('GET', url);
   }
   type AssetDetail = {asset:{id:string;name:string;revision:number};versions:{id:string;seq:number;mime:string;size_bytes:number;sha256:string;state:string}[]};
   async function metadata(assetId:string,versionId?:string) {
@@ -225,20 +228,60 @@ export function registerLocalHub(
       }));
       return {kind:'asset',items,next:page.next,notice:'引用本机资产的准确版本，发送前可查看实际文字内容。'};
     },
-    async readAsset(assetId:string,versionId:string){
+    async listAssetEntries(query:string,offset:number,limit:number){
+      const page=(await request('/assets?q='+encodeURIComponent(query)+'&offset='+offset+'&limit='+limit)).json as {items:{id:string;name:string;version_id:string;revision:number;category?:string;subject?:string}[];next:number|null};
+      const items=await Promise.all(page.items.slice(0,limit).map(async asset=>{
+        try{
+          const avail=(await request('/versions/'+asset.version_id+'/availability')).json as {versionId:string;mime:string};
+          return {assetId:asset.id,versionId:avail.versionId,name:asset.name,revision:asset.revision,mime:avail.mime,category:asset.category,subject:asset.subject,available:true};
+        }catch{
+          return {assetId:asset.id,versionId:asset.version_id,name:asset.name,revision:asset.revision,mime:'unknown',category:asset.category,subject:asset.subject,available:false};
+        }
+      }));
+      return {items,nextOffset:page.next};
+    },
+    async readAsset(assetId:string,versionId?:string){
       const selected=await metadata(assetId,versionId);
+      const resolvedVersionId=selected.version.id;
       let content:string,excerpt=false;
       if(['text/plain','text/markdown','text/csv','application/json'].includes(selected.version.mime)&&selected.version.size_bytes<=524288){
-        const bytes=(await request('/versions/'+versionId+'/read?part=1')).bytes;
+        const bytes=(await request('/versions/'+resolvedVersionId+'/read?part=1')).bytes;
         if(!bytes||createHash('sha256').update(bytes).digest('hex')!==selected.version.sha256)throw Error('COMPOSER_RESOURCE_CHANGED');
         try{content=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{throw Error('COMPOSER_FILE_ENCODING');}
       }else{
-        try{content=(await request('/versions/'+versionId+'/preview')).json as string;excerpt=true;}
+        try{content=(await request('/versions/'+resolvedVersionId+'/preview')).json as string;excerpt=true;}
         catch{throw Error('COMPOSER_ASSET_TEXT_UNAVAILABLE');}
       }
       if(typeof content!=='string'||!content.trim()||content.includes('\0'))throw Error('COMPOSER_ASSET_TEXT_UNAVAILABLE');
-      await metadata(assetId,versionId);
-      return {title:selected.asset.name,version:'v'+selected.version.seq,content,sourceDigest:selected.version.sha256,excerpt};
+      await metadata(assetId,resolvedVersionId);
+      return {assetId:selected.asset.id,versionId:resolvedVersionId,revision:selected.version.seq,mime:selected.version.mime,title:selected.asset.name,version:'v'+selected.version.seq,content,sourceDigest:selected.version.sha256,excerpt};
+    },
+    async importTextAsset(input:{operationId:string;assetId?:string;expectedRevision?:number;name:string;filename:string;content:string;mime:string;category:string;subject?:string;year?:number;tags?:string[]}){
+      const bytes=Buffer.from(input.content,'utf8');
+      const sha256=createHash('sha256').update(bytes).digest('hex');
+      const opened=(await callLocal('POST','/imports',{json:{
+        operationId:input.operationId,
+        ...(input.assetId?{assetId:input.assetId,expectedRevision:input.expectedRevision??0}:{expectedRevision:0}),
+        filename:input.filename,
+        size:bytes.length,
+        sha256,
+        mime:input.mime,
+        name:input.name,
+        category:input.category,
+        space:'private',
+        ...(input.subject?{subject:input.subject}:{}),
+        ...(input.year?{year:input.year}:{}),
+        tags:input.tags??[],
+        stage:'professional',
+      }})).json as {id:string;state:string;versionId?:string};
+      if(opened.state==='UPLOAD_PENDING'){
+        await callLocal('PUT','/imports/'+opened.id+'/parts/1',{bytes});
+      }
+      const finished=(await callLocal('POST','/imports/'+opened.id+'/finish')).json as {assetId?:string;asset?:{id:string;revision:number;name:string};versionId?:string;version?:{id:string;seq:number}};
+      const resolvedAssetId=finished.assetId??finished.asset?.id??input.assetId??'';
+      const resolvedVersionId=finished.versionId??finished.version?.id??opened.versionId??'';
+      const resolvedRevision=finished.asset?.revision??finished.version?.seq??((input.expectedRevision??0)+1);
+      return {assetId:resolvedAssetId,versionId:resolvedVersionId,revision:resolvedRevision,name:input.name,filename:input.filename,mime:input.mime,bytes:bytes.length,sha256};
     },
   };
 }

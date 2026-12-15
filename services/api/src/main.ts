@@ -56,6 +56,10 @@ import { AdminLoginCodes } from './admin-login-codes';
 import { startAdminControlSocket } from './admin-control-socket';
 import { platformKnowledge } from './platform-knowledge';
 import { publicKnowledgeCapability } from '../../../packages/contracts/src/platform-knowledge';
+import { FRIENDS_CAPABILITY } from '../../../packages/contracts/src/friends';
+import { CASE_SIM_CAPABILITY } from '../../../packages/contracts/src/case-sim';
+import { SocialFriends } from './friends';
+import { CaseSimMultiplayer } from './case-sim';
 
 @Catch()
 class Errors implements ExceptionFilter {
@@ -128,6 +132,8 @@ export async function createApplication(options: {
   }
   const cloudFeedback = new CloudFeedback(db, generation);
   const notifications = new AccountNotifications(db, generation);
+  const socialFriends = new SocialFriends(db);
+  const caseSim = new CaseSimMultiplayer(db, socialFriends);
   async function principal(req: Request, required = false) {
     const actor = await identity.authenticate(req), expected = req.get('x-account-id');
     const parsed = z.string().uuid().safeParse(expected);
@@ -154,11 +160,58 @@ export async function createApplication(options: {
       return { status: "ok", ...PLATFORM, apiProtocol: 'duli-account-v1',
         releaseId: release && /^[a-zA-Z0-9_.-]{1,100}$/.test(release) ? release : 'unversioned',
         controlScope: controlScope ?? 'default-frozen', syncGeneration: generation,
-        capabilities: controlScope === 'account-notes' ? ['notes-v1', 'note-exchange-v1', 'note-write-v1'] : ['notes-v1', 'note-exchange-v1', 'note-write-v1', 'learning-profile-v1', 'learning-plan-v1', 'learning-reading-v1', 'learning-history-v1', ...(publicKnowledge.enabled?[publicKnowledgeCapability]:[]), ...(generation?['learning-sync-v1','account-web-v1','account-exams-v1','account-governance-v1','account-feedback-v1','feedback-projection-v1','account-notifications-v1']:[])] };
+        capabilities: controlScope === 'account-notes' ? ['notes-v1', 'note-exchange-v1', 'note-write-v1'] : ['notes-v1', 'note-exchange-v1', 'note-write-v1', 'learning-profile-v1', 'learning-plan-v1', 'learning-reading-v1', 'learning-history-v1', FRIENDS_CAPABILITY, CASE_SIM_CAPABILITY, ...(publicKnowledge.enabled?[publicKnowledgeCapability]:[]), ...(generation?['learning-sync-v1','account-web-v1','account-exams-v1','account-governance-v1','account-feedback-v1','feedback-projection-v1','account-notifications-v1']:[])] };
     }
     @Get('public-knowledge/catalog') async publicCatalog(@Req() req:Request) {
       await principal(req,true); return publicKnowledge.catalog();
     }
+    // === #18 好友系统、隐私、屏蔽与举报 ===
+    @Get('social/overview') async socialOverview(@Req() req: Request) { return socialFriends.overview(await principal(req, true)); }
+    @Put('social/privacy') async socialPrivacy(@Req() req: Request, @Body() input: unknown) { return socialFriends.updatePrivacy(await principal(req, true), input); }
+    @Post('social/lookup') @HttpCode(200) async socialLookup(@Req() req: Request, @Body() input: unknown) { return socialFriends.lookupByPublicId(await principal(req, true), input); }
+    @Post('social/requests') @HttpCode(200) async socialSendRequest(@Req() req: Request, @Body() input: unknown) { return socialFriends.sendRequest(await principal(req, true), input); }
+    @Post('social/requests/:id/action') @HttpCode(200) async socialActRequest(@Req() req: Request, @Param('id') id: string, @Body() input: unknown) { return socialFriends.actOnRequest(await principal(req, true), uuidSchema.parse(id), input); }
+    @Delete('social/friends/:userId') async socialRemoveFriend(@Req() req: Request, @Param('userId') userId: string) { return socialFriends.removeFriend(await principal(req, true), uuidSchema.parse(userId)); }
+    @Post('social/blocks') @HttpCode(200) async socialBlock(@Req() req: Request, @Body() input: unknown) { return socialFriends.blockUser(await principal(req, true), input); }
+    @Delete('social/blocks/:userId') async socialUnblock(@Req() req: Request, @Param('userId') userId: string) { return socialFriends.unblockUser(await principal(req, true), uuidSchema.parse(userId)); }
+    @Post('social/reports') @HttpCode(200) async socialReport(@Req() req: Request, @Body() input: unknown) { return socialFriends.submitReport(await principal(req, true), input); }
+
+    // === #17 联机房间、匹配、权威对局与结算 ===
+    @Get('case-sim/state') async caseSimState(@Req() req: Request) { return caseSim.myOnlineState(await principal(req, true)); }
+    @Post('case-sim/rooms') @HttpCode(200) async caseSimCreateRoom(@Req() req: Request, @Body() input: unknown) { return caseSim.createRoom(await principal(req, true), input); }
+    @Put('case-sim/rooms/:id/config') async caseSimUpdateRoom(@Req() req: Request, @Param('id') id: string, @Body() input: unknown) { return caseSim.updateRoomConfig(await principal(req, true), uuidSchema.parse(id), input); }
+    @Post('case-sim/rooms/:id/ready') @HttpCode(200) async caseSimReady(@Req() req: Request, @Param('id') id: string, @Body() input: unknown) { return caseSim.setReady(await principal(req, true), uuidSchema.parse(id), input); }
+    @Post('case-sim/rooms/:id/start') @HttpCode(200) async caseSimStart(@Req() req: Request, @Param('id') id: string, @Body() input: unknown) { return caseSim.startRoom(await principal(req, true), uuidSchema.parse(id), input); }
+    @Post('case-sim/rooms/:id/stop-backfill') @HttpCode(200) async caseSimStopBackfill(@Req() req: Request, @Param('id') id: string) { return caseSim.stopBackfill(await principal(req, true), uuidSchema.parse(id)); }
+    @Post('case-sim/rooms/:id/invites') @HttpCode(200) async caseSimSendInvite(@Req() req: Request, @Param('id') id: string, @Body() input: unknown) { return caseSim.sendRoomInvite(await principal(req, true), uuidSchema.parse(id), input); }
+    @Post('case-sim/invites/:id/respond') @HttpCode(200) async caseSimRespondInvite(@Req() req: Request, @Param('id') id: string, @Body() input: unknown) { return caseSim.respondRoomInvite(await principal(req, true), uuidSchema.parse(id), input); }
+    @Post('case-sim/rooms/:id/kick') @HttpCode(200) async caseSimKick(@Req() req: Request, @Param('id') id: string, @Body() input: unknown) { return caseSim.kickMember(await principal(req, true), uuidSchema.parse(id), input); }
+    @Post('case-sim/rooms/:id/transfer-host') @HttpCode(200) async caseSimTransferHost(@Req() req: Request, @Param('id') id: string, @Body() input: unknown) { return caseSim.transferHost(await principal(req, true), uuidSchema.parse(id), input); }
+    @Post('case-sim/rooms/:id/leave') @HttpCode(200) async caseSimLeaveRoom(@Req() req: Request, @Param('id') id: string) { return caseSim.leaveLobbyRoom(await principal(req, true), uuidSchema.parse(id)); }
+    @Post('case-sim/rooms/:id/disconnect') @HttpCode(200) async caseSimDisconnect(@Req() req: Request, @Param('id') id: string) { return caseSim.markDisconnected(await principal(req, true), uuidSchema.parse(id)); }
+    @Post('case-sim/queue/enqueue') @HttpCode(200) async caseSimEnqueue(@Req() req: Request, @Body() input: unknown) { return caseSim.enqueueMatch(await principal(req, true), input); }
+    @Post('case-sim/queue/cancel') @HttpCode(200) async caseSimCancelQueue(@Req() req: Request) { return caseSim.cancelMatchQueue(await principal(req, true)); }
+    @Post('case-sim/queue/confirm') @HttpCode(200) async caseSimConfirmSeat(@Req() req: Request, @Body() input: unknown) { return caseSim.confirmMatchSeat(await principal(req, true), input); }
+    @Get('case-sim/matches/:id') async caseSimMatch(@Req() req: Request, @Param('id') id: string) {
+      const sinceSeq = Math.max(0, Number(req.query.sinceSeq ?? 0) || 0);
+      return caseSim.getMatchSnapshot(await principal(req, true), uuidSchema.parse(id), sinceSeq);
+    }
+    @Post('case-sim/matches/:id/messages') @HttpCode(200) async caseSimMessage(@Req() req: Request, @Param('id') id: string, @Body() input: unknown) { return caseSim.sendMatchMessage(await principal(req, true), uuidSchema.parse(id), input); }
+    @Post('case-sim/matches/:id/handover') @HttpCode(200) async caseSimHandover(@Req() req: Request, @Param('id') id: string, @Body() input: unknown) { return caseSim.handoverEvidence(await principal(req, true), uuidSchema.parse(id), input); }
+    @Post('case-sim/matches/:id/advance-day') @HttpCode(200) async caseSimAdvanceDay(@Req() req: Request, @Param('id') id: string) { return caseSim.advanceBusinessDay(await principal(req, true), uuidSchema.parse(id)); }
+    @Post('case-sim/matches/:id/draft') @HttpCode(200) async caseSimSaveDraft(@Req() req: Request, @Param('id') id: string, @Body() input: unknown) { return caseSim.saveOrSubmitDraft(await principal(req, true), uuidSchema.parse(id), input, false); }
+    @Post('case-sim/matches/:id/submit') @HttpCode(200) async caseSimSubmitDraft(@Req() req: Request, @Param('id') id: string, @Body() input: unknown) { return caseSim.saveOrSubmitDraft(await principal(req, true), uuidSchema.parse(id), input, true); }
+    @Post('case-sim/matches/:id/review') @HttpCode(200) async caseSimReview(@Req() req: Request, @Param('id') id: string, @Body() input: unknown) { return caseSim.reviewAndSettle(await principal(req, true), uuidSchema.parse(id), input); }
+    @Post('case-sim/matches/:id/swap-task') @HttpCode(200) async caseSimSwapTask(@Req() req: Request, @Param('id') id: string, @Body() input: unknown) { return caseSim.swapTaskForProgress(await principal(req, true), uuidSchema.parse(id), input); }
+    @Post('case-sim/matches/:id/mute') @HttpCode(200) async caseSimMute(@Req() req: Request, @Param('id') id: string, @Body() input: unknown) {
+      const body = z.strictObject({ targetUserId: z.string().uuid(), muted: z.boolean() }).parse(input);
+      return caseSim.muteInMatch(await principal(req, true), uuidSchema.parse(id), body.targetUserId, body.muted);
+    }
+    @Post('case-sim/matches/:id/reconnect') @HttpCode(200) async caseSimReconnect(@Req() req: Request, @Param('id') id: string) {
+      const sinceSeq = Math.max(0, Number(req.query.sinceSeq ?? 0) || 0);
+      return caseSim.reconnectMatch(await principal(req, true), uuidSchema.parse(id), sinceSeq);
+    }
+    @Post('case-sim/matches/:id/leave') @HttpCode(200) async caseSimLeaveMatch(@Req() req: Request, @Param('id') id: string) { return caseSim.leaveActiveMatch(await principal(req, true), uuidSchema.parse(id)); }
     @Post('public-knowledge/search') @HttpCode(200) async publicSearch(@Req() req:Request,@Body() input:unknown) {
       await principal(req,true); return publicKnowledge.search(input);
     }

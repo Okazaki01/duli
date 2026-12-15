@@ -30,6 +30,8 @@ export type Page =
   | "review"
   | "plan"
   | "mentor"
+  | "case-sim"
+  | "friends"
   | "agent-presets"
   | "teacher-config"
   | "local-tools"
@@ -107,7 +109,7 @@ export async function api<T = any>(
       ...(body ? { "Content-Type": "application/json" } : {}),
       'X-Duli-Management-Client':managementClient,
       ...(managementToken?{'X-Duli-Management-Token':managementToken}:{}),
-      ...(path.startsWith("/account/") && accountId
+      ...((path.startsWith("/account/") || path.startsWith("/friends") || path.startsWith("/case-sim/online")) && accountId
         ? { "X-Account-Id": accountId }
         : {}),
     },

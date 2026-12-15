@@ -1,0 +1,1144 @@
+/* ============================================================================
+ * DULI ENTERPRISE COMMERCIAL REDESIGN — MODULE 1: AGENT HARNESS STUDIO & PRESETS
+ * Complete architectural overhaul of the AI Workbench (独砺工作台):
+ * - Atmospheric obsidian-graphite precision studio (warm copper + ice cyan)
+ * - Elevated command sidebar with copper primary CTA & inset status dock
+ * - Floating segmented pill view switcher + compact workspace badge
+ * - Concentric orbital welcome centerpiece + 2x2 starter matrix
+ * - Flagship double-beveled Composer Dock with custom capsule pill controls,
+ *   zero native select chrome, @ / quick triggers, and anodized Send socket
+ * ============================================================================ */
+
+.app-shell.duli-instrument.harness-mode {
+  background: #090c12;
+  color-scheme: dark;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console {
+  --hc-bg: #090c12;
+  --hc-panel: #10151f;
+  --hc-raised: #161d2a;
+  --hc-border: rgba(214, 228, 244, 0.09);
+  --hc-border-strong: rgba(214, 228, 244, 0.15);
+  --hc-text: #eef3f8;
+  --hc-subtle: #91a3b7;
+  --hc-copper: #ffa379;
+  --hc-copper-bright: #ffbe9c;
+  --hc-cyan: #a9dce0;
+  background: var(--hc-bg);
+  color: var(--hc-text);
+  font-family: "Inter", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+}
+
+/* ---------- 1. Studio Sidebar (Elevated Command Rail) ---------- */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-sidebar {
+  flex: 0 0 268px;
+  padding: 14px 14px 14px;
+  border-right: 1px solid var(--hc-border);
+  background:
+    radial-gradient(ellipse 110% 30% at 50% 0%, rgba(255, 163, 121, 0.07), transparent 70%),
+    linear-gradient(180deg, #0f141e 0%, #0b0f17 100%);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.025);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-brand {
+  gap: 11px;
+  min-height: 46px;
+  padding: 2px 6px 18px;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-live-brand-icon {
+  filter: drop-shadow(0 0 10px rgba(255, 163, 121, 0.25));
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-brand strong {
+  color: #f4f7fb;
+  font-size: 14.5px;
+  font-weight: 660;
+  letter-spacing: 0.02em;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-brand small {
+  margin-top: 2px;
+  color: var(--hc-cyan);
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+}
+
+/* Flagship Primary Copper CTA for New Chat */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-new-chat {
+  justify-content: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid #ffbd9a;
+  border-radius: 11px;
+  background: linear-gradient(128deg, #ffa97f, #e48658);
+  color: #16100d !important;
+  font-size: 13px;
+  font-weight: 680;
+  letter-spacing: 0.01em;
+  box-shadow:
+    inset 0 1px rgba(255, 248, 240, 0.42),
+    0 6px 18px rgba(255, 146, 94, 0.22);
+  transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-new-chat:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px rgba(255, 248, 240, 0.5),
+    0 8px 24px rgba(255, 148, 96, 0.34);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-sidebar-scroll {
+  margin-top: 16px;
+  padding-right: 2px;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-section-title {
+  padding: 12px 8px 7px;
+  color: #778a9f;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-section-title > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-section-title em {
+  font-style: normal;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(214, 228, 244, 0.07);
+  color: #93a6b9;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-section-title button {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(214, 228, 244, 0.08);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #9ab0c4;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-section-title button:hover {
+  border-color: rgba(255, 163, 121, 0.4);
+  background: rgba(255, 163, 121, 0.12);
+  color: #fff2e8;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-side-empty {
+  margin: 2px 4px 10px;
+  padding: 10px 11px;
+  border: 1px dashed rgba(214, 228, 244, 0.08);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.015);
+  color: #637589;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-project-title {
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  color: #cfdbe7;
+  font-size: 12.5px;
+  font-weight: 560;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-project-title > svg {
+  color: var(--hc-cyan);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-chat-link {
+  position: relative;
+  min-height: 36px;
+  margin: 2px 0;
+  padding: 8px 11px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #9db0c3 !important;
+  font-size: 12.5px !important;
+  transition: background 130ms ease, color 130ms ease, border-color 130ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-chat-link:hover {
+  background: rgba(255, 255, 255, 0.045);
+  color: #edf3f9 !important;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-chat-link.active {
+  border-color: rgba(255, 163, 121, 0.3);
+  background: linear-gradient(96deg, rgba(255, 163, 121, 0.16), rgba(24, 31, 44, 0.94));
+  box-shadow: inset 3px 0 0 var(--hc-copper);
+  color: #fff3eb !important;
+  font-weight: 560;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-add-project-chat {
+  margin-top: 4px;
+  color: #7d92a8 !important;
+  font-size: 11.5px !important;
+}
+
+/* Inset Footer Control Dock */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-sidebar-footer {
+  gap: 4px;
+  margin-top: 8px;
+  padding: 6px;
+  border: 1px solid rgba(214, 228, 244, 0.08);
+  border-radius: 12px;
+  background: rgba(9, 12, 19, 0.72);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-sidebar-footer button {
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: #9eb1c4;
+  font-size: 12.5px;
+  transition: background 130ms ease, color 130ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-sidebar-footer button:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3f7fb;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 2px 7px;
+  border: 1px solid rgba(255, 163, 121, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 163, 121, 0.08);
+  color: #f4c3a4;
+  font-size: 10px;
+  font-weight: 550;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-status-pill.ready {
+  border-color: rgba(169, 220, 224, 0.3);
+  background: rgba(169, 220, 224, 0.1);
+  color: var(--hc-cyan);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: 0;
+  background: var(--hc-copper);
+  box-shadow: 0 0 7px rgba(255, 163, 121, 0.75);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-dot.ready {
+  background: var(--hc-cyan);
+  box-shadow: 0 0 7px rgba(169, 220, 224, 0.75);
+}
+
+/* ---------- 2. Main Studio Canvas, Topbar & Floating Pill Switcher ---------- */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-main {
+  position: relative;
+  background:
+    radial-gradient(ellipse 62% 44% at 50% 24%, rgba(255, 163, 121, 0.085), transparent 64%),
+    radial-gradient(ellipse 46% 36% at 88% 12%, rgba(169, 220, 224, 0.055), transparent 62%),
+    linear-gradient(180deg, rgba(13, 17, 25, 0.94), rgba(9, 12, 18, 0.97)),
+    url("./textures/pcb-grid-tile.jpg") center / 420px 420px repeat;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-top {
+  flex: 0 0 60px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--hc-border);
+  background: rgba(13, 18, 27, 0.84);
+  backdrop-filter: blur(14px);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-top-title strong {
+  color: #f2f6fb;
+  font-size: 13.5px;
+  font-weight: 620;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-top-label {
+  color: #7d91a6;
+  font-size: 12px;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-pill {
+  padding: 3px 9px;
+  border: 1px solid rgba(255, 163, 121, 0.34);
+  border-radius: 999px;
+  background: rgba(255, 163, 121, 0.1);
+  color: #ffd3b6;
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tabs-row {
+  flex: 0 0 50px;
+  gap: 16px;
+  padding: 0 24px;
+  border-bottom: 1px solid rgba(214, 228, 244, 0.07);
+  background: rgba(11, 15, 22, 0.72);
+  backdrop-filter: blur(10px);
+}
+
+/* Floating Pill Segmented Control */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-view-tabs {
+  align-self: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid rgba(214, 228, 244, 0.09);
+  border-radius: 10px;
+  background: rgba(9, 12, 19, 0.88);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-view-tabs button {
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #8497ac;
+  font-size: 12px;
+  font-weight: 560;
+  transition: color 130ms ease, background 130ms ease, border-color 130ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-view-tabs button:hover:not([aria-selected="true"]) {
+  color: #dce6f0;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-view-tabs button[aria-selected="true"] {
+  border-color: rgba(255, 163, 121, 0.36);
+  background: linear-gradient(120deg, rgba(255, 163, 121, 0.18), rgba(26, 33, 46, 0.95));
+  color: #fff3eb;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-view-tabs button[aria-selected="true"]::after {
+  display: none;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-top-workspace {
+  max-width: 280px;
+  padding: 5px 11px;
+  border: 1px solid rgba(214, 228, 244, 0.08);
+  border-radius: 999px;
+  background: rgba(12, 16, 24, 0.78);
+  color: #7d91a5;
+  font-size: 10.5px;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-top-workspace > svg {
+  color: var(--hc-cyan);
+  opacity: 0.85;
+}
+
+/* ---------- 3. Precision Architectural Welcome Centerpiece ---------- */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-thread {
+  width: min(860px, calc(100% - 56px));
+  padding: 28px 0 20px;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-welcome {
+  align-items: center;
+  justify-content: center;
+  min-height: min(52vh, 470px);
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-welcome-heading {
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-welcome-mark {
+  position: relative;
+  flex: 0 0 60px;
+  width: 60px;
+  height: 60px;
+  border: 1px solid rgba(255, 163, 121, 0.45);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 198, 166, 0.24), transparent 62%),
+    linear-gradient(145deg, #251e22, #121824);
+  box-shadow:
+    inset 0 1px rgba(255, 232, 214, 0.24),
+    0 0 0 6px rgba(255, 163, 121, 0.055),
+    0 0 0 14px rgba(169, 220, 224, 0.025),
+    0 14px 36px rgba(0, 0, 0, 0.52);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-welcome-heading > div > span {
+  display: inline-block;
+  padding: 3px 11px;
+  border: 1px solid rgba(169, 220, 224, 0.24);
+  border-radius: 999px;
+  background: rgba(169, 220, 224, 0.07);
+  color: var(--hc-cyan);
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-welcome h1 {
+  margin: 12px 0 0;
+  background: linear-gradient(180deg, #ffffff 0%, #dbe5f0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(27px, 2.7vw, 35px);
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-welcome > p {
+  margin: 11px auto 26px;
+  max-width: 54ch;
+  color: #8ea1b5;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+/* 2x2 Tactile Starter Card Matrix */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-start-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-left: 0;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-start-actions button {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 76px;
+  padding: 15px 18px;
+  border: 1px solid rgba(214, 228, 244, 0.1);
+  border-radius: 14px;
+  background:
+    linear-gradient(148deg, rgba(22, 28, 40, 0.92), rgba(14, 19, 28, 0.96) 76%),
+    url("./textures/pcb-grid-tile.jpg") right bottom / 220px 220px repeat;
+  text-align: left;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.06),
+    0 8px 24px rgba(2, 5, 10, 0.34);
+  transition: border-color 160ms ease, transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-start-actions button::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, rgba(169, 220, 224, 0.5), rgba(255, 163, 121, 0.3));
+  opacity: 0.45;
+  transition: opacity 160ms ease, background 160ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-start-actions button > svg:first-child {
+  width: 36px;
+  height: 36px;
+  padding: 9px;
+  border: 1px solid rgba(214, 228, 244, 0.11);
+  border-radius: 10px;
+  background: rgba(11, 15, 23, 0.92);
+  color: var(--hc-copper);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-start-actions button > svg:last-child {
+  color: #6f8297;
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-start-actions button:hover {
+  border-color: rgba(255, 163, 121, 0.48);
+  background: linear-gradient(135deg, rgba(44, 33, 33, 0.92), rgba(17, 23, 34, 0.97) 72%);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px rgba(255, 218, 192, 0.16),
+    0 12px 28px rgba(2, 5, 10, 0.46),
+    0 0 22px rgba(255, 163, 121, 0.12);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-start-actions button:hover::before {
+  opacity: 1;
+  background: linear-gradient(180deg, #ffd4b8, #ffa379);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-start-actions button:hover > svg:last-child {
+  color: var(--hc-copper);
+  transform: translate(2px, -2px);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-start-actions strong {
+  color: #f1f6fb;
+  font-size: 13.5px;
+  font-weight: 610;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-start-actions small {
+  color: #8ea1b5;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* Compact Inline Model Callout */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-connect-note {
+  width: 100%;
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 163, 121, 0.22);
+  border-radius: 12px;
+  background: rgba(22, 24, 33, 0.84);
+  color: #b7c5d3;
+  font-size: 12px;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-connect-note > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-note-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hc-copper);
+  box-shadow: 0 0 8px rgba(255, 163, 121, 0.75);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-connect-note button {
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 163, 121, 0.42);
+  border-radius: 999px;
+  background: rgba(255, 163, 121, 0.14);
+  color: #ffd8be;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-connect-note button:hover {
+  border-color: rgba(255, 184, 148, 0.72);
+  background: rgba(255, 163, 121, 0.24);
+  color: #fff4ec;
+}
+
+/* ---------- 4. FLAGSHIP DOUBLE-BEVELED COMMAND COMPOSER DOCK ---------- */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-compose-area {
+  width: min(860px, calc(100% - 56px));
+  padding: 6px 0 18px;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-composer {
+  border: 1px solid rgba(214, 228, 244, 0.14);
+  border-radius: 20px;
+  background:
+    linear-gradient(168deg, rgba(24, 31, 44, 0.96) 0%, rgba(14, 19, 28, 0.99) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.095),
+    0 20px 54px rgba(0, 0, 0, 0.56);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-composer:focus-within {
+  border-color: rgba(255, 163, 121, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 228, 208, 0.16),
+    0 0 0 1px rgba(255, 163, 121, 0.22),
+    0 0 36px rgba(255, 163, 121, 0.13),
+    0 20px 54px rgba(0, 0, 0, 0.62);
+}
+
+/* Keep textarea & mirror strictly matched in box metrics; hide ugly resize grip */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-composer .hc-composer-input textarea[aria-label],
+.app-shell.duli-instrument.harness-mode .harness-console .hc-input-mirror {
+  min-height: 78px;
+  max-height: 220px;
+  padding: 18px 22px 10px;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-composer .hc-composer-input textarea[aria-label] {
+  resize: none;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  caret-color: var(--hc-copper);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-input-mirror {
+  color: #f0f5fa;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-composer .hc-composer-input textarea[aria-label]::placeholder {
+  color: #708398;
+  -webkit-text-fill-color: #708398;
+}
+
+/* Sleek Capsule Toolbar Row */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-composer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 14px 12px 16px;
+  border-top: 1px solid rgba(214, 228, 244, 0.065);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-composer-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+/* Engine Micro-Badge */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-engine-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgba(169, 220, 224, 0.22);
+  border-radius: 999px;
+  background: rgba(169, 220, 224, 0.08);
+  color: #cbeaf0;
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-engine-badge > i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hc-cyan);
+  box-shadow: 0 0 6px rgba(169, 220, 224, 0.8);
+}
+
+/* Custom-Styled Capsule Pill Selectors (ZERO native Windows box chrome!) */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-pill-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  border: 1px solid rgba(214, 228, 244, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #cad6e4;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-pill-select:hover {
+  border-color: rgba(255, 163, 121, 0.42);
+  background: rgba(255, 255, 255, 0.075);
+  color: #f4f8fc;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-pill-select:focus-within {
+  border-color: rgba(255, 163, 121, 0.65);
+  box-shadow: 0 0 0 2px rgba(255, 163, 121, 0.16);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-pill-select > svg {
+  position: absolute;
+  left: 11px;
+  color: #8fa3b8;
+  pointer-events: none;
+  transition: color 140ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-pill-select:hover > svg {
+  color: var(--hc-copper);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-pill-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 100%;
+  max-width: 210px;
+  min-height: 0;
+  padding: 0 28px 0 30px;
+  border: 0 !important;
+  border-radius: 999px;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2391a3b7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 10px center / 12px 12px no-repeat !important;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 540;
+  cursor: pointer;
+  outline: none;
+  text-overflow: ellipsis;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-pill-select select option,
+.app-shell.duli-instrument.harness-mode .harness-console .hc-pill-select select optgroup {
+  background: #121824;
+  color: #eef3f8;
+}
+
+/* Harmonized Reasoning Trigger Capsule & Popup */
+.app-shell.duli-instrument.harness-mode .harness-console .reasoning-trigger {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 163, 121, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 163, 121, 0.09);
+  color: #ffd8be;
+  font-size: 12px;
+  font-weight: 550;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .reasoning-trigger:hover:not(:disabled) {
+  border-color: rgba(255, 163, 121, 0.56);
+  background: rgba(255, 163, 121, 0.18);
+  color: #fff3eb;
+}
+
+.reasoning-panel {
+  border: 1px solid rgba(214, 228, 244, 0.15) !important;
+  border-radius: 16px !important;
+  background: rgba(16, 22, 33, 0.98) !important;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.65) !important;
+}
+
+/* Right Quick Triggers (@ / /) & Flagship Send Socket */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-send-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-quick-trigger {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(214, 228, 244, 0.09);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #8fa3b7;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-quick-trigger:hover:not(:disabled) {
+  border-color: rgba(169, 220, 224, 0.42);
+  background: rgba(169, 220, 224, 0.11);
+  color: #e1f5f7;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-send {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 2px;
+  border: 1px solid #ffbd9a;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #ffb189, #e58355);
+  color: #16100d !important;
+  box-shadow:
+    inset 0 1px rgba(255, 248, 240, 0.45),
+    0 4px 16px rgba(255, 146, 94, 0.34);
+  transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-send:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px rgba(255, 248, 240, 0.52),
+    0 6px 20px rgba(255, 150, 98, 0.44);
+}
+
+/* Sleek anodized dark socket when empty/disabled (zero dull brown!) */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-send:disabled {
+  opacity: 1;
+  border-color: rgba(214, 228, 244, 0.11);
+  background: rgba(255, 255, 255, 0.055);
+  color: #6b7d92 !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.04);
+  cursor: not-allowed;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-compose-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 6px 0;
+  color: #6f8297;
+  font-size: 11px;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-compose-foot .hc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #d6a485 !important;
+  font-size: 11.5px !important;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-foot-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hc-copper);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-shortcuts {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-shortcuts kbd {
+  padding: 1px 6px;
+  border: 1px solid rgba(214, 228, 244, 0.12);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #9bb0c4;
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 10px;
+}
+
+/* ---------- 5. Messages, Activity Cards, Trace, Tools, Modals ---------- */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-user-bubble {
+  padding: 15px 19px;
+  border: 1px solid rgba(255, 163, 121, 0.3);
+  border-radius: 16px 16px 4px 16px;
+  background: linear-gradient(135deg, rgba(46, 35, 34, 0.9), rgba(22, 28, 39, 0.96));
+  color: #f2f6fb;
+  font-size: 14px;
+  line-height: 1.78;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-prose {
+  color: #dde6f0;
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-bot-icon {
+  border: 1px solid rgba(255, 163, 121, 0.36);
+  background: linear-gradient(145deg, rgba(255, 163, 121, 0.16), #161d29);
+  color: var(--hc-copper);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-activity,
+.app-shell.duli-instrument.harness-mode .harness-console .hc-review,
+.app-shell.duli-instrument.harness-mode .harness-console .hc-mention-panel,
+.app-shell.duli-instrument.harness-mode .harness-console .trace-toolbar,
+.app-shell.duli-instrument.harness-mode .harness-console .trace-timeline,
+.app-shell.duli-instrument.harness-mode .harness-console .trace-detail,
+.app-shell.duli-instrument.harness-mode .harness-console .hc-modal {
+  border-color: var(--hc-border-strong);
+  border-radius: 14px;
+  background: #121824;
+  color: var(--hc-text);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .trace-panel {
+  background: #0b0f17;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .trace-row.is-selected,
+.app-shell.duli-instrument.harness-mode .harness-console .hc-mention-tabs button[aria-selected="true"],
+.app-shell.duli-instrument.harness-mode .harness-console .hc-mention-item.is-active {
+  background: rgba(255, 163, 121, 0.14);
+  border-left-color: var(--hc-copper);
+  color: #fff2e8;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-primary {
+  border: 1px solid #ffb996;
+  border-radius: 9px;
+  background: linear-gradient(125deg, #ffa87e, #e58c5f);
+  color: #16100d !important;
+  font-weight: 660;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-modal-head {
+  border-bottom: 1px solid var(--hc-border);
+  background: linear-gradient(120deg, rgba(31, 38, 52, 0.92), rgba(16, 21, 30, 0.98));
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-dialog-actions {
+  border-top: 1px solid var(--hc-border);
+  background: #0f141e;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-dialog-form input:not([type="radio"]),
+.app-shell.duli-instrument.harness-mode .harness-console .hc-dialog-form select,
+.app-shell.duli-instrument.harness-mode .harness-console .hc-settings input:not([type="checkbox"]),
+.app-shell.duli-instrument.harness-mode .harness-console .hc-settings select,
+.app-shell.duli-instrument.harness-mode .harness-console .hc-environment-card,
+.app-shell.duli-instrument.harness-mode .harness-console .hc-extension,
+.app-shell.duli-instrument.harness-mode .harness-console .hc-workspace-option,
+.app-shell.duli-instrument.harness-mode .harness-console .hc-engine-choices label {
+  border-color: var(--hc-border-strong);
+  border-radius: 10px;
+  background: #0d121b;
+  color: var(--hc-text);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-engine-choices label.is-selected,
+.app-shell.duli-instrument.harness-mode .harness-console .hc-workspace-option.is-selected {
+  border-color: rgba(255, 163, 121, 0.55);
+  background: linear-gradient(125deg, rgba(255, 163, 121, 0.14), rgba(18, 24, 35, 0.96));
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-running-banner {
+  background: rgba(169, 220, 224, 0.08);
+  border-bottom-color: rgba(169, 220, 224, 0.2);
+  color: #d6eff2;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-setting-actions button,
+.app-shell.duli-instrument.harness-mode .harness-console .hc-dialog-actions > button:not(.hc-primary) {
+  border: 1px solid rgba(214, 228, 244, 0.14);
+  border-radius: 9px;
+  background: rgba(20, 26, 37, 0.94);
+  color: #dbe5f0;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-setting-actions button:hover:not(:disabled),
+.app-shell.duli-instrument.harness-mode .harness-console .hc-dialog-actions > button:not(.hc-primary):hover:not(:disabled) {
+  border-color: rgba(255, 163, 121, 0.45);
+  background: rgba(31, 38, 52, 0.96);
+  color: #fff3eb;
+}
+
+/* Tool Directory & Logs Harmonization (Zero legacy dark teal!) */
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-directory-symbol {
+  border: 1px solid rgba(255, 163, 121, 0.36);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(255, 163, 121, 0.16), #151c28);
+  color: #ffc8a8;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-directory-status {
+  border: 1px solid rgba(255, 163, 121, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 163, 121, 0.09);
+  color: #ffd3b6;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-directory-status i {
+  background: var(--hc-copper);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-directory-status.is-loaded {
+  border-color: rgba(169, 220, 224, 0.32);
+  background: rgba(169, 220, 224, 0.1);
+  color: var(--hc-cyan);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-directory-status.is-loaded i {
+  background: var(--hc-cyan);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-directory-actions button {
+  border: 1px solid rgba(214, 228, 244, 0.13);
+  border-radius: 8px;
+  background: rgba(20, 26, 37, 0.92);
+  color: #cbd7e4;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-directory-actions button:hover {
+  border-color: rgba(255, 163, 121, 0.45);
+  color: #fff3eb;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-search {
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid rgba(214, 228, 244, 0.12);
+  border-radius: 10px;
+  background: rgba(12, 16, 24, 0.92);
+  color: #8497ab;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-search:focus-within {
+  border-color: rgba(255, 163, 121, 0.48);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-card {
+  border: 1px solid rgba(214, 228, 244, 0.09);
+  border-radius: 11px;
+  background: linear-gradient(148deg, rgba(21, 27, 38, 0.92), rgba(14, 19, 28, 0.96));
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-card:hover,
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-card[open] {
+  border-color: rgba(255, 163, 121, 0.38);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-card-tags span {
+  border: 1px solid rgba(214, 228, 244, 0.12);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #9cb0c4;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-card-tags .is-native {
+  border-color: rgba(255, 163, 121, 0.36);
+  background: rgba(255, 163, 121, 0.12);
+  color: #ffd3b6;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-card-detail {
+  border-top-color: rgba(214, 228, 244, 0.08);
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-tool-card-detail pre {
+  border-color: rgba(214, 228, 244, 0.1);
+  border-radius: 8px;
+  background: #0b0f17;
+  color: #c3d4e3;
+}
+
+.app-shell.duli-instrument.harness-mode .harness-console .hc-log article,
+.app-shell.duli-instrument.harness-mode .harness-console .hc-log-stamp,
+.app-shell.duli-instrument.harness-mode .harness-console .hc-log button {
+  border-color: rgba(214, 228, 244, 0.1);
+  background: #121824;
+}
+
+/* ---------- 6. Agent Presets Page (.ap-page) ---------- */
+.app-shell.duli-instrument .ap-page {
+  max-width: 1240px;
+  padding: 6px 0 32px;
+  color: #eef3f8;
+}
+
+.app-shell.duli-instrument .ap-page > header {
+  padding: 22px 26px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(214, 228, 244, 0.11);
+  border-radius: 14px;
+  background:
+    linear-gradient(96deg, #0f141c 0%, rgba(16, 21, 29, 0.93) 50%, rgba(16, 21, 29, 0.42) 85%, rgba(16, 21, 29, 0.28) 100%),
+    url("./textures/banner-workbench.jpg") right center / cover no-repeat;
+  box-shadow:
+    inset 0 1px rgba(255, 224, 198, 0.1),
+    inset 3px 0 0 #ffa379,
+    0 8px 24px rgba(4, 7, 12, 0.34);
+}
+
+.app-shell.duli-instrument .ap-page > header h2 {
+  font-size: 23px;
+  font-weight: 630;
+  color: #f3f7fb;
+}
+
+.app-shell.duli-instrument .ap-layout {
+  grid-template-columns: minmax(240px, 310px) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.app-shell.duli-instrument .ap-layout nav button {
+  padding: 14px 16px;
+  border: 1px solid rgba(214, 228, 244, 0.09);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(21, 27, 37, 0.92), rgba(14, 19, 27, 0.96));
+  color: #dce6f0;
+  transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+}
+
+.app-shell.duli-instrument .ap-layout nav button:hover {
+  border-color: rgba(255, 163, 121, 0.35);
+  transform: translateY(-1px);
+}
+
+.app-shell.duli-instrument .ap-layout nav button[aria-pressed="true"] {
+  border-color: rgba(255, 163, 121, 0.56);
+  background: linear-gradient(108deg, rgba(255, 163, 121, 0.17), rgba(20, 26, 37, 0.96));
+  box-shadow: inset 3px 0 0 #ffa379;
+  color: #fff2e8;
+}
+
+.app-shell.duli-instrument .ap-editor {
+  padding: 22px 24px;
+  border: 1px solid rgba(214, 228, 244, 0.1);
+  border-radius: 13px;
+  background: linear-gradient(155deg, rgba(20, 26, 36, 0.94), rgba(13, 18, 26, 0.98));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.05), 0 10px 28px rgba(3, 6, 12, 0.35);
+}
+
+.app-shell.duli-instrument .ap-tools-grouped {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+
+.app-shell.duli-instrument .ap-tool-group {
+  padding: 12px 14px;
+  border: 1px solid rgba(214, 228, 244, 0.08);
+  border-radius: 10px;
+  background: rgba(10, 14, 21, 0.65);
+}
+
+.app-shell.duli-instrument .ap-tool-group h4 {
+  margin: 0 0 9px;
+  color: #a9dce0;
+  font-size: 11px;
+  font-weight: 640;
+  letter-spacing: 0.08em;
+}
+
+.app-shell.duli-instrument .ap-tool-group .ap-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 8px 12px;
+  padding: 0;
+}
+
+.app-shell.duli-instrument .ap-tool-group .ap-tools label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #cfdbe7;
+  font-size: 12px;
+}

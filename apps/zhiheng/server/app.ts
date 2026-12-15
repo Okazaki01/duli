@@ -12,6 +12,7 @@ import {planIssues} from '../shared/chatgpt-plan';
 import {registerWikiRoutes,wikiMessages} from './modules/wiki';
 import {wikiLayaPaths} from './modules/wiki/laya';
 import {registerClassroomRoutes} from './modules/classroom';
+import {registerCaseSimAndFriendsRoutes} from './modules/case-sim';
 import {agentPresetLibrary} from './modules/harness/presets';
 import {presetIdSchema} from '../shared/agent-presets';
 import {harnessTransportBytes} from '../shared/harness-transport';
@@ -141,7 +142,7 @@ export async function createApp(options: {
   projectWorkspace?:{defaultRoot?:string;pickDirectory?:()=>Promise<string|null>};
 }) {
   const store = createStore(options.dataPath);
-  const appVersion = options.runtimeInfo?.version ?? '0.71.2';
+  const appVersion = options.runtimeInfo?.version ?? '0.76.0';
   const programUpdates=programUpdateService(appVersion,options.desktopToken?options.programUpdates:undefined,()=>founder.authorize('安装程序更新'));
   const questions = questionService(store.scope("questions.attempts"));
   const learning = learningService(
@@ -211,8 +212,17 @@ export async function createApp(options: {
   const presetDir=agentMemory ? resolve(dirname(agentMemory),agentMemory.endsWith('neurons')?'.duli':'','presets') : null;
   const presets=agentPresetLibrary(presetDir);
   const memory=learningMemory(options.dataPath,store,options.vaultKey);
-  const duliTools=nativeToolService(store,options.vaultKey,{memory,workflows:()=>workflows,study:studyHub.snapshot,searchTextbook:q=>retrieval.search(q),
-    learning:()=>{const snapshot=core.snapshot();return {year:snapshot.year,statistics:snapshot.statistics};}});
+  const duliTools=nativeToolService(store,options.vaultKey,{
+    memory,
+    workflows:()=>workflows,
+    study:studyHub.snapshot,
+    searchTextbook:q=>retrieval.search(q),
+    learning:()=>{const snapshot=core.snapshot();return {year:snapshot.year,statistics:snapshot.statistics};},
+    coreSnapshot:()=>core.snapshot(),
+    assets:()=>localAssets,
+    knowledge,
+    tasks:learning,
+  });
   let classroom:ReturnType<typeof registerClassroomRoutes>|undefined;
   const harness=harnessService(store,options.vaultKey,{memory,
     learningTopic:(ref,lessonId)=>{
@@ -1162,6 +1172,7 @@ export async function createApp(options: {
       {operationId:data.operationId},
     );
   });
+  registerCaseSimAndFriendsRoutes(app, store, account);
   localAssets=registerLocalHub(app,options.dataPath,options.vaultKey,{desktop:!!options.desktopToken,runtime:options.taskRuntime});
   mountAssetProxy(app,account.hubSession,accountOrigin);
   if (options.staticDir && existsSync(options.staticDir)) {

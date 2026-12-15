@@ -1,4 +1,4 @@
-import { BookOpen, CalendarDays, ChartNoAxesCombined, Layers, LayoutDashboard, Library, ListChecks, PenLine, Puzzle, RotateCcw, Settings2, ShieldCheck, SlidersHorizontal, Sparkles, UserRound } from 'lucide-react';
+import { BookOpen, BriefcaseBusiness, CalendarDays, ChartNoAxesCombined, Layers, LayoutDashboard, Library, ListChecks, PenLine, Puzzle, RotateCcw, Settings2, ShieldCheck, SlidersHorizontal, Sparkles, UserRound, Users } from 'lucide-react';
 
 import { Database, FolderClosed, Globe2, Orbit } from 'lucide-react';
 import { productPages } from '../shared/product-pages';
@@ -15,7 +15,9 @@ const pageIcons = {
   'review': RotateCcw,
   'plan': CalendarDays,
   'mentor': Sparkles,
+  'case-sim': BriefcaseBusiness,
   'teacher-config': Settings2,
+  'friends': Users,
   'local-tools': ShieldCheck,
   'harness': SlidersHorizontal,
   'agent-presets': ListChecks,
@@ -48,7 +50,8 @@ export const navigationTree: readonly NavigationNode[] = [
     { id: 'practice-space', label: '练习与复习', icon: PenLine, description: '做题、复习错题、查看进度', children: [leaf('practice'), leaf('review'), leaf('analytics')] },
     leaf('plan'), leaf('library'),
   ] },
-  { id: 'mentor-space', label: 'AI 导师', icon: Sparkles, description: '选择教师、提问与备考指导', children: [leaf('mentor'),leaf('teacher-config')] },
+  { id: 'mentor-space', label: 'AI 导师', icon: Sparkles, description: '选择教师、情景模拟与备考指导', children: [leaf('mentor'), leaf('case-sim'), leaf('teacher-config')] },
+  leaf('friends'),
   leaf('neurons'),
   { id:'kb-space', label:'知识库系统', icon:Database, description:'管理本机资料，向知识库提问', children:[leaf('kb-personal'),leaf('kb-public')] },
   { id: 'agent-space', label: 'AI 工作台', icon: Sparkles, description: '运行个人 Agent、安排工作流程', children: [

@@ -6,7 +6,7 @@ npmRebuild: false
 electronVersion: 45.2.1
 afterPack: ./desktop/verify-package.cjs
 directories:
-  output: ../../软件本体（成品）/独砺-0.71.2-DSH工作台
+  output: ../../软件本体（成品）/独砺-0.76.0-资产预设与原生工具拓展
   buildResources: desktop/assets
 files:
   - from: .desktop

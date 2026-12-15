@@ -8,16 +8,28 @@ export function isDirect(preview:HarnessPreview){
 }
 export function toolConsentLabel(name:string){
   switch(name){
-    case 'mcp__duli__session_info':case 'duli_lesson_list':case 'duli_lesson_read':return null;
+    case 'mcp__duli__session_info':case 'duli_lesson_list':case 'duli_lesson_read':case 'duli_textbook_catalog':return null;
     case 'duli_rule_compare':return null;
     case 'duli_memory_search':return '查找本机学习记忆，并将匹配的短摘录发给本轮模型';
     case 'duli_memory_read':return '读取本轮已找到的原题、作答与反馈，发给本轮模型';
     case 'duli_memory_remember':return '将本轮用户原话中的指定片段标记为记忆重点';
     case 'duli_textbook_search':return '查询指定科目的本机教材，并把命中片段和页码发给本轮模型';
     case 'duli_study_progress':return '读取个人学习进度并发给本轮模型';
+    case 'duli_mistakes_list':return '读取个人错题与待复习清单并发给本轮模型';
+    case 'duli_plan_list':return '读取本机学习计划待办并发给本轮模型';
+    case 'duli_plan_add':return '向本机学习日程新增一条待办任务';
     case 'duli_workflow_list':return '读取当前项目的工作流目录并发给本轮模型';
     case 'duli_workflow_read':return '读取指定工作流内容并发给本轮模型';
     case 'duli_workflow_start':return '创建指定版本的工作流运行';
+    case 'duli_workflow_create':return '在当前项目新建一条模板工作流定义';
+    case 'duli_workflow_runs':return '读取当前项目的工作流运行列表并发给本轮模型';
+    case 'duli_workflow_run_detail':return '读取指定工作流运行的节点状态并发给本轮模型';
+    case 'duli_asset_list':return '列出本机资产中心的资料目录并发给本轮模型';
+    case 'duli_asset_read':return '读取本机资产正文片段并发给本轮模型';
+    case 'duli_asset_import_text':return '将文本资料导入本机资产中心或保存修订新版本';
+    case 'duli_note_list':return '检索本机个人学习笔记目录并发给本轮模型';
+    case 'duli_note_read':return '读取指定个人学习笔记全文并发给本轮模型';
+    case 'duli_note_upsert':return '新建或修改本机个人学习笔记';
     case 'mcp__duli__draft_create':return '将候选文稿写入本机';
     default:return '使用额外工具权限';
   }

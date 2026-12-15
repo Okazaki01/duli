@@ -6,7 +6,7 @@
 
 *经年磨一剑，孤锋自成山。让每一次练习，都接得上下一次复习。*
 
-[![Version](https://img.shields.io/badge/version-0.71.2-d9825b?style=flat-square)](#)
+[![Version](https://img.shields.io/badge/version-0.76.0-d9825b?style=flat-square)](https://github.com/Okazaki01/duli/releases/tag/v0.76.0)
 [![License](https://img.shields.io/badge/license-Apache--2.0-5b9aa0?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20Desktop%20%7C%20Local%20Web-3b4252?style=flat-square)](#快速开始)
 [![Node](https://img.shields.io/badge/node-24.x-4c8c4a?style=flat-square)](#环境要求)
@@ -35,7 +35,8 @@
 | **AI 导师与课堂** | 卡在考点没人可问，普通聊天不够系统 | 支持多教师自定义配置，内置受控本机 **DeepTutor 1.7.4** 导师课堂：按章节开课、续课、随堂检查、原文短引逐字核对，并支持旧题原口径/新版双口径对照。 |
 | **知识库系统（双轨）** | 网上答案说法不一，想直接查自己的讲义并看到出处 | **我的知识库**：内嵌本机 **WeKnora Lite** + 本地 **BGE-M3** 1024 维向量，原件和索引只存本机，支持原生检索与引用问答。<br>**平台公共库**：独立只读检索入口，不与私人文件混用。 |
 | **神经元星图（自动记忆）** | 问过和复盘过的重点过几周就忘了 | 自动记录已完成的问答与课堂回合，按 CPA 科目与章节归类，在沉浸星图中查看正文与关联依据，下次提问可按授权自动带入相关记忆。 |
-| **AI 工作台（DSH & 工作流）** | 整理资料、拆分任务需要多步协作 | 统一采用 **DeepSeek Harness (DSH)** 受控容器执行器，支持内置学习预设（学习问答 / 题目拆解 / 错题复盘）、可视化多步工作流、内容工坊（含 PPTX 导出）与完整运行日志。 |
+| **AI 工作台（DSH & 工作流）** | 整理资料、拆分任务与资产加工需要多步协作 | 统一采用 **DeepSeek Harness (DSH)** 受控容器执行器，提供 4 套内置学习预设（**学习问答 / 题目拆解 / 错题复盘 / 资料与资产整理**）、24 项原生工具（含 6 项工作流工具、6 项本机资产与笔记工具及教材/错题/计划工具）、可视化多步工作流、内容工坊（含 PPTX 导出）与完整运行日志。 |
+| **CPA 情景模拟 & 好友督学** | 综合案例缺乏实战沉浸感，独自备考缺少同伴节奏 | 内置多幕式 **CPA 实务情景模拟**（角色对话、决策分支、实时评分与复盘）及可选云端 **好友系统**（UID 检索、好友请求、学习动态与互助）。 |
 | **考点 Wiki 与本地复核** | AI 整理的考点笔记需要核对是否忠于原文 | 将资料编译为结构化考点草稿，并可选调用离线 **Laya** 多语言模型在本机逐条标记复核提示，方便人工校对。 |
 | **灵活的模型与工具接入** | 想用自己的 API，或让外部 Agent 受控读取学习资料 | 统一模型网关支持 OpenAI Chat / Responses 协议及 **ChatGPT 私人订阅授权**；扩展中心支持 Plugin / MCP / Skill 管理，并提供本机 **`dli` CLI**（按页码授权读取教材与生成本地查询向量）。 |
 
@@ -59,7 +60,7 @@
 ```mermaid
 flowchart LR
   subgraph Desktop["Windows 桌面端 / 本机 Web (apps/zhiheng)"]
-    UI["React 19 仪表盘界面<br/>31 个功能页 · 8 个一级入口"]
+    UI["React 19 深色电路风工作台<br/>34+ 功能页 · 9 个一级入口"]
     LocalAPI["Fastify 5 本机服务<br/>SQLite (study.db / hub.db) + DPAPI"]
     Native["4 个 .NET 10 原生助手<br/>dli / 更新 / 受保护查看 / 原件写回"]
     AI["本地引擎与沙箱<br/>DSH Docker · DeepTutor · Laya · WeKnora Lite · BGE-M3"]
@@ -73,7 +74,7 @@ flowchart LR
   end
 
   subgraph Cloud["可选自托管云端 (services/)"]
-    AccountAPI["NestJS 12 账号与同步 API<br/>PostgreSQL 18 (46 份迁移 + RLS)"]
+    AccountAPI["NestJS 12 账号与同步 API<br/>PostgreSQL 18 (47 份迁移 + RLS)"]
     PublicKB["WeKnora 公共知识库 + BGE-M3 嵌入服务"]
     Admin["管理后台 (admin-web + admin-console)"]
     Site["官网匿名反馈与网关配置 (public-site)"]
@@ -92,7 +93,7 @@ flowchart LR
 | 目录 | 说明 |
 | --- | --- |
 | [`apps/zhiheng`](apps/zhiheng) | **主应用源码**：Electron 桌面壳、React 19 前端、Fastify 本机服务、4 个 .NET 原生工具与 DSH 容器配方 |
-| [`services/api`](services/api) | **可选云端后端**：NestJS 12 账号/同步/治理/反馈 API、46 份 PG 迁移，及 `deployment/` 全套部署与管理后台代码 |
+| [`services/api`](services/api) | **可选云端后端**：NestJS 12 账号/同步/情景模拟/好友/治理/反馈 API、47 份 PG 迁移，及 `deployment/` 全套部署与管理后台代码 |
 | [`services/knowledge`](services/knowledge) | **知识库引擎**：WeKnora 公共库部署脚本、BGE-M3 本地 HTTP 嵌入服务、Windows WeKnora Lite 适配器、RAG MCP |
 | [`packages`](packages) | **共享包**：前后端纯 Zod 契约、资产分片核心、BGE-M3 检索实现与安全边界模块 |
 | [`data/evals`](data/evals) | **离线评测集**：CPA 防编造基线、证据核验集与考点 Wiki 挑战集 |

@@ -1,6 +1,6 @@
 {
   "name": "cpa-learning-platform",
-  "version": "0.71.2",
+  "version": "0.76.0",
   "private": true,
   "workspaces": [
     "services/api",

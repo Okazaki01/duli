@@ -54,7 +54,18 @@ export function createControlScopeAdmission(scope: ApiControlScope, publicKnowle
         (read&&/^\/api\/v1\/account-exams(?:\/[0-9a-f-]{36}|\/operations\/[0-9a-f-]{36})?$/.test(path))||
         (read && /^\/api\/v1\/learning-(?:profile|plan|reading|history)\/head$/.test(path)) ||
         ((path === '/api/v1/learning-profile' || path === '/api/v1/learning-plan' || path === '/api/v1/learning-reading' || path === '/api/v1/learning-history') && (read || req.method === 'PUT' || req.method === 'DELETE')) ||
-        (read && new RegExp('^/api/v1/learning-(?:profile|plan|reading|history)/operations/' + uuid + '$', 'i').test(path))
+        (read && new RegExp('^/api/v1/learning-(?:profile|plan|reading|history)/operations/' + uuid + '$', 'i').test(path)) ||
+        (read && path === '/api/v1/social/overview') ||
+        (req.method === 'PUT' && path === '/api/v1/social/privacy') ||
+        (req.method === 'POST' && ['/api/v1/social/lookup', '/api/v1/social/requests', '/api/v1/social/blocks', '/api/v1/social/reports'].includes(path)) ||
+        (req.method === 'POST' && new RegExp('^/api/v1/social/requests/' + uuid + '/action$', 'i').test(path)) ||
+        (req.method === 'DELETE' && new RegExp('^/api/v1/social/(?:friends|blocks)/' + uuid + '$', 'i').test(path)) ||
+        (read && (path === '/api/v1/case-sim/state' || new RegExp('^/api/v1/case-sim/matches/' + uuid + '$', 'i').test(path))) ||
+        (req.method === 'POST' && ['/api/v1/case-sim/rooms', '/api/v1/case-sim/queue/enqueue', '/api/v1/case-sim/queue/cancel', '/api/v1/case-sim/queue/confirm'].includes(path)) ||
+        (req.method === 'PUT' && new RegExp('^/api/v1/case-sim/rooms/' + uuid + '/config$', 'i').test(path)) ||
+        (req.method === 'POST' && new RegExp('^/api/v1/case-sim/rooms/' + uuid + '/(?:ready|start|stop-backfill|invites|kick|transfer-host|leave|disconnect)$', 'i').test(path)) ||
+        (req.method === 'POST' && new RegExp('^/api/v1/case-sim/invites/' + uuid + '/respond$', 'i').test(path)) ||
+        (req.method === 'POST' && new RegExp('^/api/v1/case-sim/matches/' + uuid + '/(?:messages|handover|advance-day|draft|submit|review|swap-task|mute|reconnect|leave)$', 'i').test(path))
       )) ||
       (read && [
         '/api/v1/health', '/api/v1/auth/me', '/api/v1/auth/sessions', '/api/v1/notes',

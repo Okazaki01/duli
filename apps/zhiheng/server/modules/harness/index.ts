@@ -28,7 +28,7 @@ import { launchHarnessHost, type HarnessHost, type HostMessage } from './host';
 import { runtimeTools, fingerprint, canonical, translateModelRequest, toMessagesResponse, rehearsalResponse, type RuntimeTool } from './protocol';
 import type {PresetSnapshot} from '../../../shared/agent-presets';
 import {agentPresetLibrary,presetSnapshot} from './presets';
-import { allNativeTools,learningEvidenceTools,memoryTools,maxHarnessTools, registeredToolName, describeHarnessTool, type HarnessToolCatalog } from '../../../shared/harness-tools';
+import { allNativeTools,learningEvidenceTools,memoryTools,workflowExtensionTools,assetAndNoteTools,studyExtensionTools,maxHarnessTools, registeredToolName, describeHarnessTool, type HarnessToolCatalog } from '../../../shared/harness-tools';
 import type { nativeToolService } from './native-tools';
 
 type Gateway = ReturnType<typeof gatewayService>;
@@ -127,7 +127,11 @@ export function harnessService(store: ReturnType<typeof createStore>, key: Buffe
   function toolsFor(input: {mode: HarnessInput['mode']; engine?: HarnessEngine; candidateExtension?: boolean; duliTools?: boolean},preset?:PresetSnapshot) {
     if(input.engine && input.engine!=='dsh')throw Error('HARNESS_RETIRED');
     if(preset){
-      const available=[...runtimeTools(false,true,!!ports.nativeTools), ...(ports.nativeTools?learningEvidenceTools:[]),...(ports.nativeTools&&ports.memory?memoryTools:[])];
+      const available=[
+        ...runtimeTools(false,true,!!ports.nativeTools),
+        ...(ports.nativeTools?[...workflowExtensionTools,...assetAndNoteTools,...learningEvidenceTools,...studyExtensionTools]:[]),
+        ...(ports.nativeTools&&ports.memory?memoryTools:[]),
+      ];
       return available.filter(t=>preset.tools.includes(t.name)).map(({name,description,inputSchema})=>({name,description,inputSchema}));
     }
     return runtimeTools(input.mode === 'local-rehearsal', input.mode === 'live' && input.candidateExtension === true,

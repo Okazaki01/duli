@@ -1,0 +1,926 @@
+/* ============================================================================
+ * DULI Precision Circuit Sub-Menu Design System
+ * Unifies all sub-menu directories and inner module workspaces with the main
+ * circuit instrument shell (obsidian-graphite + warm copper + ice-cyan),
+ * replacing legacy sage-green overrides while keeping the Home Dashboard intact.
+ * ============================================================================ */
+
+.app-shell.duli-instrument {
+  color-scheme: dark;
+  accent-color: #ffa379;
+  --sub-bg-deep: #0b0e14;
+  --sub-surface-0: #11161f;
+  --sub-surface-1: #161c26;
+  --sub-surface-2: #1d2431;
+  --sub-surface-elev: #232b3a;
+  --sub-line: #323d4c;
+  --sub-line-hi: #4f6074;
+  --sub-copper: #ffa379;
+  --sub-copper-soft: #e6956a;
+  --sub-copper-dim: rgba(255, 163, 121, 0.16);
+  --sub-copper-line: rgba(255, 163, 121, 0.48);
+  --sub-cyan: #a9dce0;
+  --sub-cyan-dim: rgba(169, 220, 224, 0.13);
+  --sub-cyan-line: rgba(169, 220, 224, 0.36);
+  --sub-text: #eef3f8;
+  --sub-muted: #9eb0c0;
+  --sub-radius-sm: 6px;
+  --sub-radius-md: 9px;
+  --sub-radius-lg: 12px;
+  --scrollbar-thumb: #465466;
+  --scrollbar-track: #10141c;
+  --branch-banner: url("./textures/banner-system.jpg");
+}
+
+/* === Branch-specific bespoke precision-circuit banner artwork === */
+.app-shell.duli-instrument main:is(
+  [data-route="learning-space"],
+  [data-route="knowledge-space"],
+  [data-route="practice-space"],
+  [data-route="study"],
+  [data-route="learn"],
+  [data-route="wiki"],
+  [data-route="annual-content"],
+  [data-route="practice"],
+  [data-route="review"],
+  [data-route="plan"],
+  [data-route="analytics"],
+  [data-route="library"]
+) {
+  --branch-banner: url("./textures/banner-learning.jpg");
+}
+
+.app-shell.duli-instrument main:is(
+  [data-route="mentor-space"],
+  [data-route="mentor"],
+  [data-route="case-sim"],
+  [data-route="teacher-config"]
+) {
+  --branch-banner: url("./textures/banner-mentor.jpg");
+}
+
+.app-shell.duli-instrument main:is(
+  [data-route="agent-space"],
+  [data-route="collaboration-space"],
+  [data-route="asset-space"],
+  [data-route="agent-presets"],
+  [data-route="workflows"],
+  [data-route="workforce"],
+  [data-route="learning-bridge"],
+  [data-route="local-tools"],
+  [data-route="assets"],
+  [data-route="extensions"]
+) {
+  --branch-banner: url("./textures/banner-workbench.jpg");
+}
+
+.app-shell.duli-instrument main:is(
+  [data-route="connection-space"],
+  [data-route="development-space"],
+  [data-route="directory"],
+  [data-route="friends"],
+  [data-route="account"],
+  [data-route="models"],
+  [data-route="governance"],
+  [data-route="tasks"],
+  [data-route="release"],
+  [data-route="developer-bridge"],
+  [data-route="diagnostics"],
+  [data-route="roadmap"]
+) {
+  --branch-banner: url("./textures/banner-system.jpg");
+}
+
+/* === Subtle machined PCB micro-circuit texture on non-home sub-menu canvas === */
+.app-shell.duli-instrument .main-shell > main:not([data-route="home"]):not([data-route="harness"]) {
+  position: relative;
+  isolation: isolate;
+}
+
+.app-shell.duli-instrument .main-shell > main:not([data-route="home"]):not([data-route="harness"])::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 0 80px;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 72% 45% at 72% 0%, rgba(255, 163, 121, 0.055), transparent 62%),
+    radial-gradient(ellipse 56% 42% at 18% 82%, rgba(169, 220, 224, 0.04), transparent 64%),
+    url("./textures/pcb-grid-tile.jpg");
+  background-size: auto, auto, 420px 420px;
+  background-repeat: no-repeat, no-repeat, repeat;
+  opacity: 0.22;
+  mask-image: radial-gradient(ellipse 92% 86% at 50% 34%, #000 35%, transparent 100%);
+}
+
+@media (max-width: 900px) {
+  .app-shell.duli-instrument .main-shell > main:not([data-route="home"]):not([data-route="harness"])::before {
+    inset: 0;
+  }
+}
+
+/* === Precision Scrollbars (Modern Web Guidance: standard + contrast + fallback) === */
+.app-shell.duli-instrument :is(main, aside, section, div, pre, ul, ol) {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+@media (prefers-contrast: more) {
+  .app-shell.duli-instrument {
+    --scrollbar-thumb: #d5e2ee;
+    --scrollbar-track: #05070b;
+    --sub-line: #687c93;
+    --sub-muted: #c6d4e2;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  .app-shell.duli-instrument :is(main, aside, section, div, pre, ul, ol) {
+    scrollbar-width: auto;
+  }
+  .app-shell.duli-instrument ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  .app-shell.duli-instrument ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  .app-shell.duli-instrument ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 5px;
+  }
+}
+
+/* === Top Sub-Menu Context Bar Polish === */
+.app-shell.duli-instrument .context-bar {
+  background: linear-gradient(90deg, rgba(16, 21, 29, 0.96), rgba(21, 27, 36, 0.96));
+  border-bottom: 1px solid #354150;
+  box-shadow: inset 0 1px rgba(236, 243, 250, 0.04);
+}
+
+.app-shell.duli-instrument .section-nav button {
+  padding: 9px 14px;
+  min-height: 36px;
+  font-size: 12.5px;
+  color: #9cb0c0;
+  border-bottom: 2px solid transparent;
+  transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.app-shell.duli-instrument .section-nav button:hover {
+  color: #f3e4d8;
+  background: rgba(255, 163, 121, 0.07);
+}
+
+.app-shell.duli-instrument .section-nav button[aria-current="page"] {
+  color: #ffe2cc;
+  font-weight: 600;
+  border-bottom-color: var(--sub-copper);
+  background: linear-gradient(0deg, rgba(255, 163, 121, 0.16), transparent 82%);
+}
+
+/* ============================================================================
+ * 1. SUB-MENU DIRECTORY HUB (page === 'navigation')
+ * Transforms flat 1-column gray bars into a Precision Circuit Module Matrix
+ * ============================================================================ */
+.app-shell.duli-instrument .navigation-directory {
+  display: grid;
+  gap: 18px;
+  max-width: 1240px;
+}
+
+.app-shell.duli-instrument .navigation-directory > header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 158px;
+  margin-bottom: 0;
+  padding: 26px 32px;
+  border: 1px solid #3b4757;
+  border-radius: var(--sub-radius-lg);
+  background:
+    linear-gradient(94deg, #0e1219 0%, rgba(14, 18, 25, 0.94) 44%, rgba(14, 18, 25, 0.42) 78%, rgba(14, 18, 25, 0.25) 100%),
+    var(--branch-banner) right center / cover no-repeat;
+  box-shadow:
+    inset 0 1px rgba(255, 224, 198, 0.12),
+    inset 3px 0 0 var(--sub-copper),
+    0 12px 30px rgba(4, 6, 11, 0.42);
+}
+
+.app-shell.duli-instrument .navigation-directory > header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(255, 163, 121, 0.55) 0, rgba(169, 220, 224, 0.35) 26%, transparent 56%) top left / 100% 1px no-repeat;
+}
+
+.app-shell.duli-instrument .dir-telemetry-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sub-cyan);
+}
+
+.app-shell.duli-instrument .dir-telemetry-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sub-copper);
+  box-shadow: 0 0 10px rgba(255, 163, 121, 0.85);
+}
+
+.app-shell.duli-instrument .navigation-directory > header h1 {
+  margin: 0;
+  font-size: clamp(24px, 2.3vw, 31px);
+  font-weight: 660;
+  letter-spacing: 0.01em;
+  color: #f3f7fb;
+}
+
+.app-shell.duli-instrument .navigation-directory > header p {
+  margin: 8px 0 0;
+  max-width: 58ch;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #b4c3d1;
+}
+
+.app-shell.duli-instrument .navigation-directory-items.directory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  border: 0;
+  background: transparent;
+}
+
+@media (max-width: 820px) {
+  .app-shell.duli-instrument .navigation-directory-items.directory-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.app-shell.duli-instrument .navigation-directory-items.directory-grid > button {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 92px;
+  padding: 18px 20px;
+  border: 1px solid #354150;
+  border-radius: var(--sub-radius-md);
+  background:
+    linear-gradient(145deg, rgba(25, 31, 42, 0.94), rgba(16, 21, 29, 0.97) 75%),
+    url("./textures/pcb-grid-tile.jpg") right bottom / 260px 260px repeat;
+  color: var(--sub-text);
+  text-align: left;
+  box-shadow:
+    inset 0 1px rgba(235, 244, 252, 0.07),
+    0 6px 18px rgba(4, 7, 12, 0.32);
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.app-shell.duli-instrument .navigation-directory-items.directory-grid > button::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, rgba(169, 220, 224, 0.55), rgba(255, 163, 121, 0.25));
+  opacity: 0.45;
+  transition: opacity 160ms ease, background 160ms ease;
+}
+
+.app-shell.duli-instrument .navigation-directory-items.directory-grid > button:last-child {
+  border-bottom: 1px solid #354150;
+}
+
+.app-shell.duli-instrument .navigation-directory-items.directory-grid > button:hover:not(:disabled),
+.app-shell.duli-instrument .navigation-directory-items.directory-grid > button:focus-visible {
+  border-color: var(--sub-copper-line);
+  background: linear-gradient(132deg, rgba(44, 34, 33, 0.92), rgba(20, 26, 35, 0.98) 68%);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px rgba(255, 218, 190, 0.18),
+    0 10px 24px rgba(3, 6, 12, 0.46),
+    0 0 18px rgba(255, 163, 121, 0.12);
+}
+
+.app-shell.duli-instrument .navigation-directory-items.directory-grid > button:hover:not(:disabled)::before,
+.app-shell.duli-instrument .navigation-directory-items.directory-grid > button[data-surge-focus]::before {
+  opacity: 1;
+  background: linear-gradient(180deg, #ffd4b8, #ffa379);
+}
+
+.app-shell.duli-instrument .navigation-directory-items.directory-grid > button > svg:first-child {
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border-radius: 9px;
+  border: 1px solid #415063;
+  background: linear-gradient(145deg, #1f2735, #131822);
+  color: var(--sub-cyan);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+  flex-shrink: 0;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.app-shell.duli-instrument .navigation-directory-items.directory-grid > button:hover > svg:first-child {
+  border-color: rgba(255, 163, 121, 0.58);
+  background: linear-gradient(145deg, #3a2a24, #1e1d24);
+  color: #ffd3b5;
+}
+
+.app-shell.duli-instrument .navigation-directory-items.directory-grid > button > span:first-of-type {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.app-shell.duli-instrument .dir-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-shell.duli-instrument .dir-card-index {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(169, 220, 224, 0.25);
+  background: rgba(169, 220, 224, 0.08);
+  color: var(--sub-cyan);
+  flex-shrink: 0;
+}
+
+.app-shell.duli-instrument .navigation-directory-items.directory-grid strong {
+  font-size: 15.5px;
+  font-weight: 620;
+  color: #f1f6fb;
+}
+
+.app-shell.duli-instrument .navigation-directory-items.directory-grid small {
+  margin-top: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #9cb0c0;
+}
+
+.app-shell.duli-instrument .navigation-directory-items.directory-grid > button > svg:last-child {
+  color: #7c8fa2;
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+.app-shell.duli-instrument .navigation-directory-items.directory-grid > button:hover > svg:last-child {
+  color: var(--sub-copper);
+  transform: translateX(3px);
+}
+
+/* ============================================================================
+ * 2. UNIFIED SUB-MENU HEADERS & HERO BANNERS
+ * Applies the same obsidian + copper + branch-artwork aesthetic to inner pages
+ * ============================================================================ */
+.app-shell.duli-instrument main:not([data-route="home"]):not([data-route="harness"]) :is(
+  .heading,
+  .page-heading,
+  .lc-hero,
+  .ext-hero,
+  .mc-page-heading,
+  .classroom-heading,
+  .wiki-heading,
+  .ac > header,
+  .casesim-header,
+  .friends-hero,
+  .tc-header,
+  .dc-header,
+  .db-header,
+  .wf-header,
+  .lt-header,
+  .lb-header
+) {
+  position: relative;
+  z-index: 6;
+  isolation: isolate;
+  overflow: visible;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+  border: 1px solid #394555;
+  border-radius: var(--sub-radius-lg);
+  background:
+    linear-gradient(96deg, #0f141c 0%, rgba(16, 21, 29, 0.94) 50%, rgba(16, 21, 29, 0.45) 84%, rgba(16, 21, 29, 0.3) 100%),
+    var(--branch-banner) right center / cover no-repeat;
+  box-shadow:
+    inset 0 1px rgba(255, 224, 198, 0.1),
+    inset 3px 0 0 var(--sub-copper),
+    0 8px 24px rgba(4, 7, 12, 0.34);
+}
+
+.app-shell.duli-instrument main:not([data-route="home"]):not([data-route="harness"]) :is(
+  .heading h1,
+  .page-heading h1,
+  .lc-hero h1,
+  .ext-hero h1,
+  .mc-page-heading h1,
+  .classroom-heading h1,
+  .wiki-heading h1,
+  .ac > header h1,
+  .casesim-header h1,
+  .friends-hero h1
+) {
+  color: #f3f7fb;
+  letter-spacing: 0.01em;
+}
+
+.app-shell.duli-instrument main:not([data-route="home"]):not([data-route="harness"]) :is(
+  .heading p,
+  .page-heading p,
+  .lc-hero p,
+  .ext-hero p,
+  .mc-page-heading p,
+  .classroom-heading p,
+  .wiki-heading p,
+  .ac > header p,
+  .casesim-header p,
+  .friends-hero p
+) {
+  color: #b1c0ce;
+}
+
+.app-shell.duli-instrument :is(.eyebrow, .overline, .ext-eyebrow, .classroom-kicker, .wiki-eyebrow, .wiki-kicker, .gc-kicker) {
+  color: var(--sub-cyan);
+  font-family: var(--mono);
+  letter-spacing: 0.14em;
+}
+
+/* ============================================================================
+ * 3. UNIFIED PRECISION-CIRCUIT SURFACES & CARDS (Eliminating legacy green tint)
+ * ============================================================================ */
+.app-shell.duli-instrument main:not([data-route="home"]):not([data-route="harness"]) :is(
+  .panel,
+  .metric-card,
+  .subject-card,
+  .note-card,
+  .roadmap-card,
+  .lesson-tile,
+  .lesson-article,
+  .lesson-side > section,
+  .ac-intake,
+  .ac-detail,
+  .ac article,
+  .mc-directory,
+  .mc-supplier-detail,
+  .mc-plan,
+  .ext-sidebar,
+  .ext-card,
+  .ext-detail,
+  .ext-cli,
+  .classroom-sidebar,
+  .classroom-main,
+  .wiki-sidebar,
+  .wiki-main,
+  .wiki-section,
+  .gc-intro,
+  .gc-panel,
+  .gc-stats > div,
+  .gc-probe,
+  .lc-panel,
+  .lc-step-guide,
+  .lc-reading-page,
+  .lc-reading-tools,
+  .lc-list,
+  .question-panel,
+  .question-list,
+  .review-card,
+  .model-card,
+  .tc-panel,
+  .tc-create,
+  .tc-list-panel,
+  .tc-detail,
+  .dc-section,
+  .dc-alerts,
+  .db-panel,
+  .db-side,
+  .db-preview,
+  .wf-list-panel,
+  .wf-detail,
+  .wf-agents,
+  .lt-panel,
+  .lb-section,
+  .p2-catalog,
+  .p2-reading,
+  .release-current,
+  .release-updates,
+  .release-backup,
+  .release-support,
+  .account-status,
+  .account-summary,
+  .account-connection,
+  .note-index,
+  .manuscript,
+  .teacher-directory,
+  .teacher-editor,
+  .casesim-panel,
+  .friend-card,
+  .friends-search-box,
+  .friends-privacy-bar
+) {
+  border-color: var(--sub-line);
+  border-radius: var(--sub-radius-md);
+  background: linear-gradient(148deg, rgba(23, 29, 39, 0.94), rgba(15, 20, 28, 0.97) 78%);
+  box-shadow:
+    inset 0 1px rgba(236, 244, 252, 0.06),
+    0 6px 20px rgba(4, 7, 12, 0.28);
+}
+
+/* Interactive knowledge & extension cards get copper energized hover */
+.app-shell.duli-instrument main:not([data-route="home"]) :is(
+  .lesson-tile,
+  .ext-card,
+  .ac article,
+  .roadmap-card,
+  .gc-links button
+) {
+  transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.app-shell.duli-instrument main:not([data-route="home"]) :is(
+  .lesson-tile:hover,
+  .ext-card:hover,
+  .ac article:hover,
+  .gc-links button:hover
+) {
+  border-color: var(--sub-copper-line);
+  background: linear-gradient(145deg, rgba(40, 32, 32, 0.92), rgba(18, 23, 32, 0.97) 75%);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px rgba(255, 214, 184, 0.14),
+    0 10px 24px rgba(3, 6, 12, 0.42);
+}
+
+.app-shell.duli-instrument .lesson-number {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sub-copper);
+}
+
+.app-shell.duli-instrument .lesson-chapter {
+  color: var(--sub-cyan);
+}
+
+.app-shell.duli-instrument .lesson-tile footer {
+  border-top-color: #2c3645;
+  color: #a6b7c6;
+}
+
+/* ============================================================================
+ * 4. UNIFIED BUTTONS, TABS, CHIPS, INPUTS & BADGES (Copper primary / Graphite secondary)
+ * ============================================================================ */
+.app-shell.duli-instrument main:not([data-route="home"]) :is(
+  .primary,
+  .mc-button-primary,
+  .ext-center button.ext-primary,
+  .gc-primary
+) {
+  border: 1px solid #ffb996;
+  border-radius: var(--sub-radius-sm);
+  background: linear-gradient(125deg, #ffa87e, #e58c5f);
+  color: #16100d;
+  font-weight: 660;
+  box-shadow:
+    inset 0 1px rgba(255, 245, 235, 0.35),
+    0 4px 16px rgba(255, 146, 94, 0.22);
+}
+
+.app-shell.duli-instrument main:not([data-route="home"]) :is(
+  .primary:hover:not(:disabled),
+  .mc-button-primary:hover:not(:disabled),
+  .ext-center button.ext-primary:hover:not(:disabled),
+  .gc-primary:hover:not(:disabled)
+) {
+  background: linear-gradient(125deg, #ffb690, #ef9b6f);
+  color: #120c09;
+  box-shadow:
+    inset 0 1px rgba(255, 248, 240, 0.45),
+    0 6px 20px rgba(255, 152, 100, 0.3);
+}
+
+.app-shell.duli-instrument main:not([data-route="home"]) :is(
+  .secondary,
+  .mc-button:not(.mc-button-primary):not(.mc-button-danger),
+  .gc-button,
+  .gc-refresh,
+  .ac button:not(.sel):not(.ac-open),
+  .task-center button,
+  .diagnostics-center button,
+  .ext-center button:not(.ext-card-button):not(.ext-primary):not([aria-selected="true"])
+) {
+  border: 1px solid #3c4858;
+  border-radius: var(--sub-radius-sm);
+  background: #1b222e;
+  color: #dbe4ed;
+}
+
+.app-shell.duli-instrument main:not([data-route="home"]) :is(
+  .secondary:hover:not(:disabled),
+  .mc-button:not(.mc-button-primary):not(.mc-button-danger):hover:not(:disabled),
+  .gc-button:hover:not(:disabled),
+  .gc-refresh:hover:not(:disabled),
+  .ac button:not(.sel):not(.ac-open):hover:not(:disabled),
+  .task-center button:hover:not(:disabled),
+  .diagnostics-center button:hover:not(:disabled)
+) {
+  border-color: #7d675c;
+  background: #252c39;
+  color: #f6ede6;
+}
+
+/* Unified copper-energized tabs, chips & segmented controls */
+.app-shell.duli-instrument main:not([data-route="home"]) :is(
+  .chips button,
+  .lc-tabs button,
+  .lc-segment button,
+  .account-tabs button,
+  .mc-methods button,
+  .ext-types button
+) {
+  border-color: #344050;
+  border-radius: var(--sub-radius-sm);
+  background: #151b24;
+  color: #a6b6c5;
+}
+
+.app-shell.duli-instrument main:not([data-route="home"]) :is(
+  .chips button.selected,
+  .ac button.sel,
+  .lc-tabs button[aria-selected="true"],
+  .lc-segment button.selected,
+  .account-tabs button.selected,
+  .mc-methods button[aria-pressed="true"],
+  .ext-types button[aria-selected="true"],
+  .ext-sidebar button.is-active,
+  .classroom-lesson.selected,
+  .wiki-page-item.selected,
+  .question-list button.selected,
+  .mentor-choices button.selected
+) {
+  border-color: var(--sub-copper-line) !important;
+  background: linear-gradient(105deg, rgba(255, 163, 121, 0.19), rgba(29, 34, 45, 0.94)) !important;
+  color: #ffecde !important;
+  box-shadow: inset 0 -2px var(--sub-copper);
+}
+
+/* Unified inputs, search boxes & selects */
+.app-shell.duli-instrument main:not([data-route="home"]):not([data-route="harness"]) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select,
+  .search-field,
+  .ext-search
+) {
+  border-color: #34404f;
+  border-radius: var(--sub-radius-sm);
+  background: #0e131b;
+  color: #eaf0f6;
+}
+
+.app-shell.duli-instrument main:not([data-route="home"]):not([data-route="harness"]) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+  textarea:focus,
+  select:focus
+) {
+  border-color: var(--sub-cyan);
+  box-shadow: 0 0 0 2px rgba(169, 220, 224, 0.16);
+}
+
+/* Pills & status chips harmonized to cyan/copper instead of muddy sage */
+.app-shell.duli-instrument main:not([data-route="home"]) :is(.pill, .gc-pill, .status-chip, .wiki-status) {
+  border: 1px solid rgba(169, 220, 224, 0.3);
+  background: rgba(169, 220, 224, 0.1);
+  color: #cbe9ec;
+  border-radius: 5px;
+}
+
+/* ============================================================================
+ * 5. TAILORED MODULE DETAILS (Assets, Models, Classroom, Wiki, Learning Core)
+ * ============================================================================ */
+.app-shell.duli-instrument .ac-drop,
+.app-shell.duli-instrument .ext-empty,
+.app-shell.duli-instrument .gc-empty,
+.app-shell.duli-instrument .wiki-empty {
+  border: 1px dashed #47576a;
+  border-radius: var(--sub-radius-md);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 11px,
+      rgba(169, 220, 224, 0.028) 11px 12px
+    ),
+    rgba(12, 16, 23, 0.86);
+  color: #b4c3d1;
+}
+
+.app-shell.duli-instrument .ac-drop:hover {
+  border-color: var(--sub-copper-line);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 11px,
+      rgba(255, 163, 121, 0.04) 11px 12px
+    ),
+    rgba(22, 20, 24, 0.9);
+}
+
+.app-shell.duli-instrument .mc-methods {
+  border-color: #3b4858;
+  background: #10151e;
+}
+
+.app-shell.duli-instrument .mc-page {
+  --mc-ink: #eaf0f6;
+  --mc-muted: #9eb0c0;
+  --mc-line: #34404f;
+  --mc-surface: #161d27;
+  --mc-accent: #ffa379;
+}
+
+.app-shell.duli-instrument .mc-directory::before {
+  background: linear-gradient(90deg, var(--sub-copper), var(--sub-cyan) 42%, transparent 82%);
+}
+
+.app-shell.duli-instrument .mc-supplier-list,
+.app-shell.duli-instrument .mc-supplier {
+  border-color: #2c3747;
+}
+
+.app-shell.duli-instrument .mc-page .mc-supplier-row:hover {
+  background: linear-gradient(95deg, rgba(255, 163, 121, 0.11), rgba(26, 33, 45, 0.92));
+}
+
+.app-shell.duli-instrument .mc-supplier.is-open > .mc-supplier-row {
+  border-left-color: var(--sub-copper);
+  background: linear-gradient(95deg, rgba(255, 163, 121, 0.17), rgba(25, 31, 42, 0.96));
+}
+
+.app-shell.duli-instrument .mc-supplier-mark {
+  border-color: #48566a;
+  background: linear-gradient(145deg, #252f3f, #151b26);
+  color: #ffd3b5;
+}
+
+.app-shell.duli-instrument .mc-supplier:nth-child(even) .mc-supplier-mark {
+  border-color: #3f5565;
+  background: linear-gradient(145deg, #1d2c38, #141b25);
+  color: var(--sub-cyan);
+}
+
+.app-shell.duli-instrument .mc-row-status.is-ready,
+.app-shell.duli-instrument .mc-plan-state.ready,
+.app-shell.duli-instrument .ext-state.is-enabled {
+  color: var(--sub-cyan);
+}
+
+.app-shell.duli-instrument .ext-main {
+  padding: 18px 20px;
+  border: 1px solid var(--sub-line);
+  border-radius: var(--sub-radius-md);
+  background: linear-gradient(155deg, rgba(21, 27, 36, 0.92), rgba(14, 19, 27, 0.96));
+  box-shadow:
+    inset 0 1px rgba(236, 244, 252, 0.05),
+    0 6px 20px rgba(4, 7, 12, 0.26);
+}
+
+.app-shell.duli-instrument :is(
+  .ext-disclosure,
+  .ext-server,
+  .ext-action-confirm,
+  .ext-cli-form,
+  .ext-cli-grant,
+  .ext-cli-preview,
+  .hc-skills,
+  .classroom-course,
+  .classroom-setup,
+  .classroom-sources,
+  .classroom-evidence,
+  .classroom-review
+) {
+  border-color: #323e4f;
+  background: #131923;
+}
+
+.app-shell.duli-instrument .classroom-steps span {
+  background: rgba(169, 220, 224, 0.1);
+  border: 1px solid rgba(169, 220, 224, 0.24);
+  color: #d1ecef;
+}
+
+.app-shell.duli-instrument .classroom-use-memory input,
+.app-shell.duli-instrument main:not([data-route="home"]) input[type="checkbox"],
+.app-shell.duli-instrument main:not([data-route="home"]) input[type="radio"] {
+  accent-color: #ffa379;
+}
+
+.app-shell.duli-instrument .ext-card-icon,
+.app-shell.duli-instrument .ext-cli-icon,
+.app-shell.duli-instrument .gc-intro-icon,
+.app-shell.duli-instrument .classroom-class-title > span {
+  border: 1px solid #415063;
+  background: linear-gradient(145deg, #212a38, #141a24);
+  color: var(--sub-cyan);
+}
+
+.app-shell.duli-instrument .learning-core {
+  --lc-line: #354150;
+  --lc-muted: #9fb1c1;
+  --lc-accent: #ffa379;
+}
+
+.app-shell.duli-instrument .progress-line {
+  background: #232c38;
+}
+
+.app-shell.duli-instrument .progress-line span {
+  background: linear-gradient(90deg, #a9dce0, #ffa379);
+}
+
+.app-shell.duli-instrument .formula-block {
+  border-left-color: var(--sub-copper);
+  background: rgba(25, 31, 41, 0.92);
+}
+
+.app-shell.duli-instrument .answer-option {
+  border-color: #344050;
+  background: #141a23;
+}
+
+.app-shell.duli-instrument .answer-option:hover {
+  border-color: #5b6d82;
+  background: #1c2430;
+}
+
+.app-shell.duli-instrument .answer-option.chosen {
+  border-color: var(--sub-copper-line);
+  background: rgba(255, 163, 121, 0.13);
+}
+
+.app-shell.duli-instrument .answer-option.chosen .option-letter {
+  background: var(--sub-copper);
+  color: #16100d;
+}
+
+.app-shell.duli-instrument .classroom-message,
+.app-shell.duli-instrument .wiki-source,
+.app-shell.duli-instrument .wiki-claim,
+.app-shell.duli-instrument .wiki-evidence article {
+  border-color: #313d4d;
+  background: #121822;
+}
+
+.app-shell.duli-instrument .classroom-message.user {
+  border-color: rgba(255, 163, 121, 0.36);
+  background: rgba(255, 163, 121, 0.11);
+}
+
+/* ============================================================================
+ * 6. PROGRESSIVE FALLBACKS & FORCED COLORS (Modern Web Guidance)
+ * ============================================================================ */
+@supports not (accent-color: #ffa379) {
+  .app-shell.duli-instrument input[type="range"] {
+    appearance: none;
+    background: #27313f;
+    height: 6px;
+    border-radius: 4px;
+  }
+  .app-shell.duli-instrument progress {
+    appearance: none;
+    background: #232c38;
+    height: 7px;
+    border-radius: 4px;
+  }
+}
+
+@media (forced-colors: active) {
+  .app-shell.duli-instrument .navigation-directory > header,
+  .app-shell.duli-instrument .navigation-directory-items.directory-grid > button,
+  .app-shell.duli-instrument main:not([data-route="home"]) :is(.panel, .lesson-tile, .casesim-panel, .friend-card) {
+    border: 1px solid CanvasText !important;
+    background: Canvas !important;
+    box-shadow: none !important;
+  }
+  .app-shell.duli-instrument .navigation-directory-items.directory-grid > button:focus-visible,
+  .app-shell.duli-instrument .section-nav button[aria-current="page"] {
+    outline: 2px solid Highlight !important;
+  }
+}

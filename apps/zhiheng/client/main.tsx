@@ -44,6 +44,8 @@ import Learn from "./pages/Learn";
 import Library from "./pages/Library";
 import Mentor from "./ai-tutor/Classroom";
 import TeacherConfig from './ai-tutor/TeacherConfig';
+import CaseSimulation from './case-sim/CaseSimulation';
+import FriendsCenter from './friends/FriendsCenter';
 import LocalTools from "./local-tools/LocalTools";
 import WikiDesk from './wiki/WikiDesk';
 import KnowledgeWorkspace from './knowledge-system/KnowledgeWorkspace';
@@ -77,6 +79,43 @@ import {EyeComfortControl, EyeComfortProvider} from './instrument/EyeComfort';
 import {CircuitLayer} from './instrument/circuit';
 import './instrument/circuit.css';
 import './instrument/shell.css';
+import './instrument/submenu-theme.css';
+import './instrument/redesign-harness.css';
+import './instrument/redesign-learning.css';
+import './instrument/redesign-studios.css';
+
+const LEAF_DESCRIPTIONS: Partial<Record<string, string>> = {
+  dashboard: '查看六科进度、今日日程与下一步学习建议',
+  study: '按科目与章节沉浸阅读 2026 年度正版教材',
+  wiki: '整理带出处的考点草稿并运行本机 Laya 核对',
+  learn: '按科目浏览核心知识卡与结构化公式要点',
+  'annual-content': '管理年度大纲、资料版本与学习资料集',
+  practice: '按章节与考点刷题练习，即时查看解析',
+  review: '集中攻克错题与到期记忆复习卡片',
+  analytics: '查看六科掌握度统计与练习历史轨迹',
+  plan: '制定每日学习预算与阶段性备考排期',
+  library: '编写、整理与同步个人学习笔记文稿',
+  mentor: '选择自定义 AI 导师，围绕教材原文一对一上课',
+  'case-sim': '单人离线公司经营模拟、六科共办卷宗与好友联机协作',
+  'teacher-config': '自定义 AI 导师人设、教学风格与默认模型',
+  friends: '通过公开独砺 ID 管理真人好友与联机房间邀请',
+  harness: '全功能 AI 对话、工具调用与可控工作轨迹',
+  'agent-presets': '管理个人 Agent 提示预设与工作方式模板',
+  workflows: '可视化编排多步骤自动化工作流画布',
+  workforce: '查看与分配多智能体协作任务事项',
+  'learning-bridge': '把 AI 产出整理并转换为正式学习笔记',
+  'local-tools': '授权 AI 只读访问本机指定学习文件夹',
+  assets: '集中管理本机导入资料、私人文件与公共资源',
+  extensions: '管理插件、MCP 服务、技能与 dli 命令行工具',
+  account: '登录独砺云端账号、同步数据与管理服务地址',
+  models: '配置 OpenAI、DeepSeek、Claude、Ollama 与私人订阅',
+  governance: '配置运行权限、用量边界与受控执行安全策略',
+  tasks: '查看后台长任务队列、进度与恢复状态',
+  release: '查看当前版本信息、安全更新与学习数据备份',
+  'developer-bridge': '提交问题反馈、查看诊断提案与受控修复状态',
+  diagnostics: '运行本机健康检查、排查服务连接与日志故障',
+  roadmap: '查看独砺功能演进路线与各阶段完成状态',
+};
 const AccountDashboard = React.lazy(() => import('./pages/AccountDashboard'));
 const Neurons = React.lazy(() => import('./neurons/Neurons'));
 function NavigationBreadcrumb({ path, page, onNavigate }: { path: NavigationBranch[]; page: string; onNavigate: (path: NavigationBranch[]) => void }) {
@@ -319,14 +358,27 @@ function App() {
           </header>
           {!accountWeb && currentBranch && page!=='dashboard' && page!=='harness' && <div className="context-bar"><nav className="section-nav" aria-label={`${currentBranch.label}子菜单`}>{menuItems.map(item=><button type="button" key={item.id} disabled={workspace.workspaceBusy} aria-current={item.id===page?'page':undefined} onClick={()=>'children' in item?openNavigation([...navigationPath,item]):go(item.id)}>{item.label}{item.id==='harness'&&<span className="nav-mark nav-mark-harness">harness</span>}</button>)}</nav></div>}
           <main data-route={page==='dashboard'?'home':page==='navigation'?currentBranch?.id??'directory':page}>
-            {page === 'navigation' && <section className="navigation-directory" aria-label={currentBranch ? `${currentBranch.label}功能导航` : '全部功能导航'}>
-              <header><h1>{currentBranch?.label ?? '全部功能'}</h1>
-                {currentBranch && <p>{currentBranch.description}</p>}</header>
+            {page === 'navigation' && <section className="navigation-directory" data-branch={currentBranch?.id ?? 'directory'} aria-label={currentBranch ? `${currentBranch.label}功能导航` : '全部功能导航'}>
+              <header>
+                <div className="dir-telemetry-row">
+                  <span className="dir-telemetry-dot" aria-hidden="true" />
+                  <span>{currentBranch ? `${currentBranch.label}模块` : '全功能索引'}</span>
+                  <span>·</span>
+                  <span>{menuItems.length} 项可用入口</span>
+                </div>
+                <h1>{currentBranch?.label ?? '全部功能'}</h1>
+                {currentBranch && <p>{currentBranch.description}</p>}
+              </header>
               <div className="navigation-directory-items directory-grid">
                 {menuItems.map(item => <button key={item.id} type="button" disabled={workspace.workspaceBusy}
                   onClick={() => 'children' in item ? openNavigation([...navigationPath, item]) : go(item.id)}>
                   <item.icon size={20} aria-hidden="true" />
-                  <span><strong>{item.label}</strong>{'children' in item && <small>{item.description}</small>}</span>
+                  <span>
+                    <strong>{item.label}</strong>
+                    {'children' in item
+                      ? <small>{item.description}</small>
+                      : <small>{LEAF_DESCRIPTIONS[item.id] ?? item.label}</small>}
+                  </span>
                   {item.id === 'mentor-space' && <span className="nav-mark nav-mark-ai">AI</span>}
                   {item.id === 'harness' && <span className="nav-mark nav-mark-harness">harness</span>}
                   <ChevronRight size={15} aria-hidden="true" />
@@ -349,6 +401,8 @@ function App() {
             {page === "library" && <Library />}
             {page === "account" && (accountWeb ? <AccountWebDevices /> : <Account />)}
             {page === "mentor" && <Mentor />}
+            {page === "case-sim" && <CaseSimulation />}
+            {page === "friends" && <FriendsCenter />}
             {page === 'wiki' && <WikiDesk />}
             {page === 'agent-presets' && <AgentPresets />}
             {page === 'teacher-config' && <TeacherConfig />}

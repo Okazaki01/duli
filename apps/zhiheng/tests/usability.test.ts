@@ -17,13 +17,16 @@ test('account and administrator errors explain the next action', () => {
 });
 
 test('all original pages remain reachable through the hierarchical menu', () => {
-  const groupedPages=navigation.filter(item=>item.id!=='neurons');
-  assert.equal(groupedPages.length,26);
-  assert.equal(new Set(navigation.map(item => item.id)).size, 27);
+  const topLevelLeaves = new Set(['neurons', 'friends']);
+  const groupedPages=navigation.filter(item=>!topLevelLeaves.has(item.id));
+  assert.equal(groupedPages.length,31);
+  assert.equal(new Set(navigation.map(item => item.id)).size, 33);
   for (const item of groupedPages) assert.ok(findNavigationTrail(navigationTree, item.id)?.length);
   assert.deepEqual(findNavigationTrail(navigationTree,'neurons'),[]);
+  assert.deepEqual(findNavigationTrail(navigationTree,'friends'),[]);
   assert.deepEqual(findNavigationTrail(navigationTree,'release')?.map(item=>item.id),['development-space']);
   assert.deepEqual(findNavigationTrail(navigationTree,'mentor')?.map(item=>item.id),['mentor-space']);
+  assert.deepEqual(findNavigationTrail(navigationTree,'case-sim')?.map(item=>item.id),['mentor-space']);
   assert.deepEqual(findNavigationTrail(navigationTree,'teacher-config')?.map(item=>item.id),['mentor-space']);
   assert.equal(navigation.find(item=>item.id==='harness')?.label,'Agent Harness');
 });

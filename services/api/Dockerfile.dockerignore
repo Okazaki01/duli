@@ -197,3 +197,9 @@
 !services/api/migrations/045_admin_login_challenges.sql
 !services/api/migrations/046_web_administration.sql
 !services/api/src/admin-web.ts
+!packages/contracts/src/friends.ts
+!packages/contracts/src/case-sim.ts
+!packages/contracts/src/case-sim-engine.ts
+!services/api/src/friends.ts
+!services/api/src/case-sim.ts
+!services/api/migrations/047_case_sim_and_friends.sql

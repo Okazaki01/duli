@@ -1,13 +1,13 @@
 # 独砺（DULI）技术架构说明
 
-本文档面向参与开发或自托管部署的开发者，简要说明独砺 `0.71.2` 的模块划分、数据边界与关键运行机制。
+本文档面向参与开发或自托管部署的开发者，简要说明独砺 `0.76.0` 的模块划分、数据边界与关键运行机制。
 
 ## 1. Monorepo 结构
 
 ```text
 .
 ├── apps/zhiheng/                # 独砺主应用（Electron 45 + React 19 + Fastify 5）
-│   ├── client/                  # 前端工作区（31 页面，8 一级导航，原生 CSS 仪表盘风格）
+│   ├── client/                  # 前端工作区（深色石墨电路主题，含情景模拟、好友系统与重构后的 AI 工作台）
 │   ├── server/                  # 本机 Fastify 服务（学习核心、AI 网关、DSH、知识库、同步等）
 │   ├── desktop/                 # Electron 主进程、迁移、可信更新、Python 引擎与打包脚本
 │   ├── shared/                  # 前后端共享类型、Zod 契约与纯规则计算
@@ -17,8 +17,8 @@
 │   └── tests/                   # 100+ 主应用单元测试与模块回归
 ├── services/
 │   ├── api/                     # 可选云端账号与同步服务（NestJS 12 + PostgreSQL 18）
-│   │   ├── src/                 # 账号认证、学习同步、治理、反馈、通知、公共库代理、Hub
-│   │   ├── migrations/          # 46 份 SQL 迁移（含 RLS 与事务安全函数）
+│   │   ├── src/                 # 账号认证、学习同步、情景模拟、好友系统、治理、反馈、通知、公共库代理、Hub
+│   │   ├── migrations/          # 47 份 SQL 迁移（含 RLS 与事务安全函数）
 │   │   └── deployment/          # Docker Compose、Caddy/Nginx、admin-web、admin-console、public-site
 │   ├── knowledge/               # WeKnora 公共库部署、BGE-M3 HTTP 嵌入服务、本机 Lite 适配器、RAG MCP
 │   └── recovery-witness/        # 独立恢复见证者模块
@@ -47,7 +47,7 @@
 - **`%USERPROFILE%\.duli\`**：
   - `memory/`：神经元星图与自动学习记忆。
   - `knowledge/weknora-private/<accountHash>/`：按账号隔离的本机 WeKnora Lite 私人知识库。
-  - `presets/`：Agent 工作台预设 JSON（默认含学习问答、题目拆解、错题复盘）。
+  - `presets/`：Agent 工作台预设 JSON（默认含学习问答、题目拆解、错题复盘、资料与资产整理）。
   - `runtimes/` & `models/`：按需安装的本地引擎（WeKnora Lite、DeepTutor 1.7.4、Laya、BGE-M3）。
 
 ## 3. 核心工程不变量

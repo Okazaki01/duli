@@ -1,0 +1,683 @@
+/* ============================================================================
+ * DULI ENTERPRISE COMMERCIAL REDESIGN — MODULE 3: WORKFLOW STUDIO, WORKFORCE,
+ * KNOWLEDGE BASE, NEURONS, GOVERNANCE, TASKS, DIAGNOSTICS, BRIDGE & TEACHERS
+ * Eliminates every remaining legacy sage-green button & dark-teal wireframe.
+ * ============================================================================ */
+
+/* ============================================================================
+ * 1. WORKFLOW STUDIO (.flows-center) — Fixes empty-state right void + full overhaul
+ * ============================================================================ */
+.app-shell.duli-instrument .flows-center {
+  padding: 6px 0 36px;
+  color: #eef3f8;
+}
+
+.app-shell.duli-instrument .flows-heading {
+  position: relative;
+  z-index: 6;
+  overflow: visible;
+  align-items: center;
+  padding: 22px 26px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(214, 228, 244, 0.11);
+  border-radius: 14px;
+  background:
+    linear-gradient(96deg, #0e131b 0%, rgba(16, 21, 30, 0.94) 52%, rgba(16, 21, 30, 0.42) 85%, rgba(16, 21, 30, 0.28) 100%),
+    url("./textures/banner-workbench.jpg") right center / cover no-repeat;
+  box-shadow:
+    inset 0 1px rgba(255, 224, 198, 0.11),
+    inset 3px 0 0 #ffa379,
+    0 10px 28px rgba(3, 6, 12, 0.36);
+}
+
+.app-shell.duli-instrument .flows-heading h1 {
+  margin: 0 0 6px;
+  color: #f4f7fb;
+  font-size: clamp(23px, 2.2vw, 28px);
+  font-weight: 650;
+}
+
+.app-shell.duli-instrument .flows-heading p {
+  color: #a6b6c7;
+  font-size: 13px;
+}
+
+.app-shell.duli-instrument .flows-primary {
+  border: 1px solid #ffbd9a !important;
+  border-radius: 9px;
+  background: linear-gradient(125deg, #ffa87e, #e58a5d) !important;
+  color: #16100d !important;
+  font-weight: 660;
+  padding: 9px 15px;
+  box-shadow:
+    inset 0 1px rgba(255, 248, 240, 0.38),
+    0 4px 16px rgba(255, 146, 94, 0.24);
+  transition: filter 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+
+.app-shell.duli-instrument .flows-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px rgba(255, 248, 240, 0.45),
+    0 6px 20px rgba(255, 150, 98, 0.34);
+}
+
+.app-shell.duli-instrument .flows-button,
+.app-shell.duli-instrument .flows-icon-button,
+.app-shell.duli-instrument .flows-center .ux-tools > summary {
+  border: 1px solid rgba(214, 228, 244, 0.13);
+  border-radius: 9px;
+  background: rgba(20, 26, 37, 0.92);
+  color: #dbe5f0;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.app-shell.duli-instrument .flows-center .ux-tools > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  min-height: 36px;
+}
+
+.app-shell.duli-instrument .flows-center .ux-tools > summary::-webkit-details-marker {
+  display: none;
+}
+
+.app-shell.duli-instrument .flows-center .ux-tools > summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border-right: 1.5px solid #93a6b9;
+  border-bottom: 1.5px solid #93a6b9;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.app-shell.duli-instrument .flows-center .ux-tools[open] > summary::after {
+  transform: rotate(-135deg) translateY(-1px);
+  border-color: #ffa379;
+}
+
+.app-shell.duli-instrument .ux-tools-menu {
+  z-index: 90;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 214px;
+  padding: 7px;
+  gap: 4px;
+  border: 1px solid rgba(214, 228, 244, 0.16);
+  border-radius: 12px;
+  background: rgba(15, 20, 29, 0.97);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.08),
+    0 18px 46px rgba(0, 0, 0, 0.62);
+}
+
+.app-shell.duli-instrument .ux-tools-menu button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #d6e1ec;
+  font-size: 12.5px;
+}
+
+.app-shell.duli-instrument .ux-tools-menu button:hover:not(:disabled) {
+  border-color: rgba(255, 163, 121, 0.34);
+  background: linear-gradient(100deg, rgba(255, 163, 121, 0.14), rgba(26, 33, 46, 0.94));
+  color: #fff3eb;
+}
+
+.app-shell.duli-instrument .flows-button:hover:not(:disabled),
+.app-shell.duli-instrument .flows-icon-button:hover:not(:disabled),
+.app-shell.duli-instrument .flows-center .ux-tools > summary:hover {
+  border-color: rgba(255, 163, 121, 0.42);
+  background: rgba(31, 38, 52, 0.96);
+  color: #fff3eb;
+}
+
+/* Fix the empty-state dead right column void automatically! */
+.app-shell.duli-instrument .flows-layout {
+  grid-template-columns: 256px minmax(0, 1fr) 296px;
+  min-height: 660px;
+  border: 1px solid rgba(214, 228, 244, 0.11);
+  border-radius: 14px;
+  background: #0b0f16;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.05),
+    0 14px 36px rgba(2, 5, 10, 0.44);
+}
+
+.app-shell.duli-instrument .flows-layout:not(:has(.flows-inspector)) {
+  grid-template-columns: 264px minmax(0, 1fr);
+}
+
+.app-shell.duli-instrument .flows-library {
+  padding: 20px 15px;
+  min-height: 660px;
+  background: linear-gradient(180deg, #111622 0%, #0d121b 100%);
+  border-right: 1px solid rgba(214, 228, 244, 0.085);
+}
+
+.app-shell.duli-instrument .flows-side-head h2 {
+  color: #f0f5fa;
+  font-size: 14.5px;
+  font-weight: 640;
+}
+
+.app-shell.duli-instrument .flows-list-item,
+.app-shell.duli-instrument .flows-run-list button {
+  padding: 10px 11px;
+  border-radius: 9px;
+  color: #cbd7e3;
+}
+
+.app-shell.duli-instrument .flows-list-item:hover,
+.app-shell.duli-instrument .flows-run-list button:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.app-shell.duli-instrument .flows-list-item.selected,
+.app-shell.duli-instrument .flows-run-list button.selected {
+  border-color: rgba(255, 163, 121, 0.42);
+  background: linear-gradient(104deg, rgba(255, 163, 121, 0.16), rgba(22, 28, 40, 0.96));
+  color: #fff3eb;
+}
+
+.app-shell.duli-instrument .flows-list-icon {
+  border: 1px solid rgba(169, 220, 224, 0.25);
+  border-radius: 8px;
+  background: rgba(169, 220, 224, 0.09);
+  color: #a9dce0;
+}
+
+.app-shell.duli-instrument .flows-add-flow {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px dashed rgba(214, 228, 244, 0.18);
+  border-radius: 9px;
+  background: rgba(18, 24, 34, 0.55);
+  color: #c5d3e1;
+}
+
+.app-shell.duli-instrument .flows-add-flow:hover:not(:disabled) {
+  border-color: rgba(255, 163, 121, 0.52);
+  background: rgba(255, 163, 121, 0.09);
+  color: #fff2e8;
+}
+
+.app-shell.duli-instrument .flows-side-section {
+  border-top-color: rgba(214, 228, 244, 0.085);
+}
+
+.app-shell.duli-instrument .flows-side-section > button:not(.flows-link) {
+  border-color: rgba(214, 228, 244, 0.1);
+  border-radius: 9px;
+  background: rgba(19, 25, 36, 0.86);
+  color: #d7e2ec;
+}
+
+.app-shell.duli-instrument .flows-side-section > button:not(.flows-link):hover {
+  border-color: rgba(255, 163, 121, 0.42);
+  background: rgba(31, 37, 50, 0.94);
+}
+
+/* Dotted Precision Blueprint Studio Canvas & Empty State */
+.app-shell.duli-instrument .flows-main {
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 42%, rgba(255, 163, 121, 0.065), transparent 65%),
+    radial-gradient(rgba(169, 220, 224, 0.12) 1px, transparent 1.25px),
+    #0b0f16;
+  background-size: 100% 100%, 24px 24px, 100% 100%;
+}
+
+.app-shell.duli-instrument .flows-welcome {
+  min-height: 660px;
+  padding: 40px 28px;
+}
+
+.app-shell.duli-instrument .flows-welcome-icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 163, 121, 0.42);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 198, 166, 0.24), transparent 60%),
+    linear-gradient(145deg, #272022, #131926);
+  color: #ffc8a8;
+  box-shadow:
+    inset 0 1px rgba(255, 232, 214, 0.22),
+    0 12px 32px rgba(0, 0, 0, 0.46),
+    0 0 28px rgba(255, 163, 121, 0.14);
+}
+
+.app-shell.duli-instrument .flows-welcome h2 {
+  font-size: 23px;
+  font-weight: 640;
+  color: #f3f7fb;
+  margin: 0 0 10px;
+}
+
+.app-shell.duli-instrument .flows-welcome p {
+  max-width: 44ch;
+  color: #96a8bb;
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin: 0 0 24px;
+}
+
+.app-shell.duli-instrument .flows-main-head,
+.app-shell.duli-instrument .flows-overview-section,
+.app-shell.duli-instrument .flows-overview,
+.app-shell.duli-instrument .flows-run-banner,
+.app-shell.duli-instrument .flows-inspector,
+.app-shell.duli-instrument .flows-modal {
+  border-color: rgba(214, 228, 244, 0.09);
+  background: #111622;
+}
+
+.app-shell.duli-instrument .flows-canvas {
+  background-color: #0a0e15;
+  background-image: radial-gradient(circle, rgba(169, 220, 224, 0.15) 1px, transparent 1.25px);
+  background-size: 22px 22px;
+  border-color: rgba(214, 228, 244, 0.085);
+}
+
+.app-shell.duli-instrument .flows-node {
+  background: linear-gradient(155deg, #1b2231, #121722);
+  border: 1px solid rgba(214, 228, 244, 0.16);
+  border-radius: 11px;
+  box-shadow: 0 10px 26px rgba(2, 5, 10, 0.52);
+}
+
+.app-shell.duli-instrument .flows-node.selected {
+  border-color: #ffa379;
+  box-shadow: 0 0 0 2px rgba(255, 163, 121, 0.25), 0 12px 30px rgba(2, 5, 10, 0.62);
+}
+
+.app-shell.duli-instrument .flows-node-top {
+  background: linear-gradient(95deg, rgba(169, 220, 224, 0.16), rgba(24, 31, 44, 0.94));
+  color: #cceef2;
+  border-bottom: 1px solid rgba(214, 228, 244, 0.08);
+  border-radius: 10px 10px 0 0;
+}
+
+.app-shell.duli-instrument .flows-node.human .flows-node-top {
+  background: linear-gradient(95deg, rgba(255, 163, 121, 0.2), rgba(28, 25, 32, 0.94));
+  color: #ffd7c0;
+}
+
+.app-shell.duli-instrument .flows-edge-line {
+  stroke: rgba(169, 220, 224, 0.58);
+}
+
+.app-shell.duli-instrument .flows-edges g.selected .flows-edge-line {
+  stroke: #ffa379;
+}
+
+.app-shell.duli-instrument .flows-tabs {
+  background: #0c1018;
+  border-color: rgba(214, 228, 244, 0.1);
+}
+
+.app-shell.duli-instrument .flows-tabs button.active {
+  background: rgba(255, 163, 121, 0.18);
+  color: #fff2e8;
+}
+
+.app-shell.duli-instrument .flows-canvas-tools,
+.app-shell.duli-instrument .flows-canvas-menu {
+  border-color: rgba(214, 228, 244, 0.14);
+  background: rgba(15, 20, 29, 0.94);
+  backdrop-filter: blur(10px);
+}
+
+/* ============================================================================
+ * 2. WORKFORCE (.workforce-center), LEARNING BRIDGE & LOCAL TOOLS
+ * ============================================================================ */
+.app-shell.duli-instrument .workforce-center {
+  --wf-bg: #0f141e;
+  --wf-raised: #161d2b;
+  --wf-line: rgba(214, 228, 244, 0.1);
+  --wf-text: #eef3f8;
+  --wf-muted: #94a6b9;
+  --wf-accent: #ffa379;
+}
+
+.app-shell.duli-instrument :is(.wf-heading, .lb-hero, .tc-heading, .dc-heading, .teacher-heading) {
+  position: relative;
+  z-index: 6;
+  overflow: visible;
+  padding: 22px 26px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(214, 228, 244, 0.11);
+  border-radius: 14px;
+  background:
+    linear-gradient(96deg, #0e131b 0%, rgba(16, 21, 30, 0.94) 52%, rgba(16, 21, 30, 0.44) 85%, rgba(16, 21, 30, 0.28) 100%),
+    var(--branch-banner) right center / cover no-repeat;
+  box-shadow:
+    inset 0 1px rgba(255, 224, 198, 0.1),
+    inset 3px 0 0 #ffa379,
+    0 10px 28px rgba(3, 6, 12, 0.34);
+}
+
+.app-shell.duli-instrument :is(.wf-primary, .lb-primary, .tc-primary, .gc-primary, .founder-primary) {
+  border: 1px solid #ffbd9a !important;
+  border-radius: 9px;
+  background: linear-gradient(125deg, #ffa87e, #e58a5d) !important;
+  color: #16100d !important;
+  font-weight: 660;
+  box-shadow: inset 0 1px rgba(255, 248, 240, 0.38), 0 4px 16px rgba(255, 146, 94, 0.22);
+}
+
+.app-shell.duli-instrument :is(.wf-primary, .lb-primary, .tc-primary, .gc-primary, .founder-primary):hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.app-shell.duli-instrument :is(
+  .wf-button,
+  .learning-bridge button:not(.lb-primary):not(.lb-quiet),
+  .db-button,
+  .db-refresh,
+  .gc-button,
+  .gc-refresh,
+  .founder-button,
+  .fb-center button
+) {
+  border-color: rgba(214, 228, 244, 0.13);
+  border-radius: 8px;
+  background: rgba(20, 26, 37, 0.92);
+  color: #dbe5f0;
+}
+
+.app-shell.duli-instrument :is(
+  .wf-runtime,
+  .wf-list-panel,
+  .wf-detail,
+  .wf-agent,
+  .wf-block,
+  .wf-info,
+  .wf-execute,
+  .wf-execution,
+  .wf-review,
+  .wf-modal,
+  .lb-card,
+  .lb-guide,
+  .lb-source,
+  .lb-preview,
+  .lb-target,
+  .lb-section,
+  .lt-intro,
+  .lt-panel,
+  .lt-scope,
+  .lt-history-item,
+  .lt-excerpt,
+  .lt-consent,
+  .db-hero,
+  .db-panel,
+  .db-option,
+  .db-preview,
+  .db-connection,
+  .db-history-item,
+  .gc-intro,
+  .gc-panel,
+  .gc-stats > div,
+  .gc-probe,
+  .gc-details,
+  .gc-consent,
+  .founder-panel,
+  .founder-status > div,
+  .founder-form,
+  .founder-list-row,
+  .founder-audits,
+  .founder-dialog,
+  .fb-center,
+  .fb-form,
+  .fb-proposal,
+  .dc-empty,
+  .dc-metric
+) {
+  border-color: rgba(214, 228, 244, 0.1);
+  border-radius: 12px;
+  background: linear-gradient(150deg, rgba(20, 26, 37, 0.94), rgba(13, 18, 26, 0.98));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.045), 0 8px 22px rgba(2, 5, 10, 0.3);
+}
+
+.app-shell.duli-instrument :is(.wf-item.selected, .db-option:has(input:checked), .teacher-directory-list > button.selected, .teacher-directory-tabs button[aria-pressed="true"], .lt-tabs button[aria-selected="true"], .dc-scope button.selected, .fb-tickets button.selected) {
+  border-color: rgba(255, 163, 121, 0.48) !important;
+  background: linear-gradient(104deg, rgba(255, 163, 121, 0.16), rgba(22, 28, 40, 0.96)) !important;
+  color: #fff2e8 !important;
+}
+
+.app-shell.duli-instrument .wf-tabs button.active {
+  color: #fff2e8;
+}
+
+.app-shell.duli-instrument .wf-tabs button.active::after {
+  background: linear-gradient(90deg, #ffc4a3, #ffa379);
+}
+
+.app-shell.duli-instrument :is(.wf-agent-icon, .lt-intro-icon, .db-hero-icon, .db-side-icon, .db-audit-icon, .teacher-avatar, .founder-icon, .founder-dialog-icon) {
+  border: 1px solid rgba(169, 220, 224, 0.28);
+  background: linear-gradient(145deg, #1d2736, #121822);
+  color: #a9dce0;
+}
+
+.app-shell.duli-instrument :is(.wf-badge, .db-hero-badge, .db-badge-active, .db-badge, .gc-pill, .fb-badge) {
+  border: 1px solid rgba(169, 220, 224, 0.28);
+  background: rgba(169, 220, 224, 0.1);
+  color: #cbeaf0;
+}
+
+.app-shell.duli-instrument :is(.gc-boundary, .db-scope-note, .db-hint, .founder-boundary, .fb-verification) {
+  border-left: 3px solid #ffa379;
+  border-radius: 0 9px 9px 0;
+  background: rgba(255, 163, 121, 0.07);
+  color: #d8c9be;
+}
+
+.app-shell.duli-instrument :is(.gc-coverage, .wf-notice, .flows-notice, .db-notice, .ext-notice, .dc-context, .founder-notice) {
+  border-color: rgba(169, 220, 224, 0.26);
+  border-radius: 10px;
+  background: rgba(169, 220, 224, 0.075);
+  color: #d3eef1;
+}
+
+.app-shell.duli-instrument .lt-notice {
+  border-color: rgba(255, 163, 121, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 163, 121, 0.08);
+  color: #f0d4c2;
+}
+
+/* ============================================================================
+ * 3. FULL-SCREEN KNOWLEDGE WORKSPACE (.knowledge-workspace & .personal-kb)
+ * Renders outside .app-shell — needs direct flagship dark-studio styling!
+ * ============================================================================ */
+.knowledge-workspace {
+  background:
+    radial-gradient(ellipse 65% 38% at 50% 0%, rgba(255, 163, 121, 0.06), transparent 62%),
+    #0b0e14;
+  color: #eef3f8;
+  color-scheme: dark;
+}
+
+.kw-native-heading {
+  min-height: 54px;
+  background: rgba(14, 19, 28, 0.94);
+  border-bottom: 1px solid rgba(214, 228, 244, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.kw-native-heading nav button {
+  color: #8fa2b6;
+  font-weight: 560;
+}
+
+.kw-native-heading nav button[aria-current="page"] {
+  border-color: #ffa379;
+  color: #fff2e8;
+}
+
+.kw-native-heading .kw-native-back {
+  border: 1px solid rgba(214, 228, 244, 0.14);
+  border-radius: 8px;
+  background: rgba(20, 26, 37, 0.85);
+  color: #dbe5f0;
+}
+
+.kw-native-heading .kw-native-back:hover {
+  border-color: rgba(255, 163, 121, 0.45);
+  color: #fff3eb;
+}
+
+.kw-modelbar,
+.kw-model-settings {
+  background: #10151f;
+  border-bottom-color: rgba(214, 228, 244, 0.085);
+}
+
+.kw-modelbar button,
+.kw-model-settings button,
+.kw-native-state button {
+  border: 1px solid rgba(214, 228, 244, 0.14);
+  border-radius: 8px;
+  background: #18202e;
+  color: #e4edf6;
+}
+
+.kw-native-state {
+  padding: 36px 40px;
+  border: 1px solid rgba(214, 228, 244, 0.11);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255, 163, 121, 0.08), transparent 65%),
+    linear-gradient(155deg, rgba(20, 26, 37, 0.94), rgba(13, 18, 26, 0.98));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.06), 0 18px 46px rgba(2, 5, 10, 0.48);
+  justify-items: center;
+  text-align: center;
+}
+
+.kw-native-state > svg {
+  width: 52px;
+  height: 52px;
+  padding: 13px;
+  border: 1px solid rgba(255, 163, 121, 0.4);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255, 163, 121, 0.16), #151b27);
+  color: #ffc8a8;
+  box-sizing: border-box;
+}
+
+.kw-native-state button {
+  padding: 10px 18px;
+  border: 1px solid #ffbd9a;
+  border-radius: 9px;
+  background: linear-gradient(125deg, #ffa87e, #e58a5d);
+  color: #16100d;
+  font-weight: 660;
+}
+
+.personal-kb {
+  --pk-bg: #0f141e;
+  --pk-panel: #151c29;
+  --pk-border: rgba(214, 228, 244, 0.11);
+  --pk-muted: #93a5b8;
+  --pk-ink: #eef3f8;
+  --pk-cyan: #a9dce0;
+  --pk-copper: #ffa379;
+}
+
+.personal-kb-heading-icon {
+  border-color: rgba(255, 163, 121, 0.4);
+  background: linear-gradient(145deg, rgba(255, 163, 121, 0.16), #151b27);
+  color: #ffc8a8;
+}
+
+.personal-kb-layout {
+  border-color: rgba(214, 228, 244, 0.11);
+  background: #0f141e;
+  box-shadow: 0 14px 36px rgba(2, 5, 10, 0.42);
+}
+
+.personal-kb-sidebar {
+  background: #111622;
+  border-right-color: rgba(214, 228, 244, 0.085);
+}
+
+.personal-kb-library-list > button.is-selected {
+  border-color: rgba(255, 163, 121, 0.42);
+  background: linear-gradient(104deg, rgba(255, 163, 121, 0.16), rgba(22, 28, 40, 0.96));
+  color: #fff2e8;
+}
+
+.personal-kb-primary {
+  border: 1px solid #ffbd9a;
+  background: linear-gradient(125deg, #ffa87e, #e58a5d);
+  color: #16100d;
+  font-weight: 660;
+}
+
+.personal-kb-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.personal-kb-search,
+.personal-kb-create input,
+.personal-kb-imports,
+.personal-kb-results {
+  border-color: rgba(214, 228, 244, 0.12);
+  background: #0b0f17;
+}
+
+.personal-kb-search button,
+.personal-kb-empty button,
+.personal-kb-document-actions button {
+  border-color: rgba(214, 228, 244, 0.14);
+  background: #18202e;
+  color: #dce6f0;
+}
+
+/* ============================================================================
+ * 4. FULL-SCREEN NEURONS STARFIELD HUD (.neuron-page)
+ * Harmonizes glass HUD overlays with Duli's obsidian-copper-cyan identity
+ * ============================================================================ */
+.neuron-page {
+  --ink: #eef4fa;
+  --muted: #98aab9;
+  --line: rgba(169, 220, 224, 0.24);
+  --warm: #ffa379;
+}
+
+.neuron-actions,
+.neuron-regions,
+.neuron-page .neuron-scene-controls,
+.neuron-inspector {
+  border-color: rgba(214, 228, 244, 0.14);
+  background: linear-gradient(135deg, rgba(16, 22, 33, 0.92), rgba(10, 14, 21, 0.95));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.56), inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.neuron-page .neuron-regions button[aria-pressed="true"] {
+  border-color: rgba(255, 163, 121, 0.52);
+  background: linear-gradient(110deg, rgba(255, 163, 121, 0.2), rgba(22, 28, 40, 0.9));
+  color: #fff2e8;
+}
+
+/* ============================================================================
+ * 5. GLOBAL OVERLAYS: ASSISTANT PANEL, NOTIFICATIONS & ENROLLMENT DIALOG
+ * ============================================================================ */
+.assistant-panel,
+.notif-popover {
+  border-color: rgba(214, 228, 244, 0.14) !important;
+  background: linear-gradient(155deg, rgba(19, 25, 36, 0.97), rgba(11, 15, 22, 0.99)) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px rgba(255, 255, 255, 0.07) !important;
+}

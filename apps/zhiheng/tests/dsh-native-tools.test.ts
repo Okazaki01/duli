@@ -9,6 +9,7 @@ import {learningService} from '../server/modules/learning';
 import {studyHubService} from '../server/modules/study-hub';
 import {runtimeTools, translateModelRequest} from '../server/modules/harness/protocol';
 import {registeredToolName, duliNativeTools} from '../shared/harness-tools';
+import {builtInPresets} from '../shared/agent-presets';
 import {createApp} from '../server/app';
 
 function setup() {
@@ -123,7 +124,7 @@ test('tool directory HTTP entry keeps desktop and Origin protection and reflects
     const url = '/api/harness/tools?engine=dsh&mode=live&candidate=0&native=1';
     assert.equal((await app.inject({url, headers: {host: headers.host}})).statusCode, 401);
     assert.equal((await app.inject({method: 'POST',url:'/api/harness/previews',payload:{},headers: {...headers, origin: 'https://outside.invalid'}})).statusCode, 403);
-    const dsh = await app.inject({url, headers});assert.equal(dsh.statusCode, 200);assert.equal(dsh.json().tools.length, 7);
+    const dsh = await app.inject({url, headers});assert.equal(dsh.statusCode, 200);assert.equal(dsh.json().tools.length, builtInPresets[0].tools.length);
     const other = await app.inject({url: url.replace('engine=dsh', 'engine=openhands'), headers});
     assert.equal(other.statusCode, 400);
   } finally {await app.close();}

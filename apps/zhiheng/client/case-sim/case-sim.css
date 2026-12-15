@@ -1,0 +1,676 @@
+.casesim-page {
+  display: grid;
+  gap: 16px;
+  max-width: 1380px;
+}
+
+.casesim-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(169, 220, 224, 0.16);
+  background: linear-gradient(135deg, rgba(25, 30, 38, 0.94), rgba(16, 20, 26, 0.97));
+}
+
+.casesim-header h1 {
+  margin: 0;
+  font-size: 20px;
+  color: #edf3f7;
+}
+
+.casesim-header p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #a6b6c2;
+}
+
+.casesim-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.casesim-mode-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(20, 25, 33, 0.8);
+  color: #c1ced8;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.casesim-mode-tabs button[aria-selected="true"] {
+  border-color: rgba(255, 163, 121, 0.58);
+  background: rgba(255, 163, 121, 0.15);
+  color: #fff3ec;
+  font-weight: 600;
+}
+
+.casesim-panel {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(21, 26, 34, 0.9);
+}
+
+.casesim-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.casesim-panel-head h2,
+.casesim-panel-head h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #ebf1f6;
+}
+
+.casesim-muted {
+  color: #96a7b5;
+  font-size: 13px;
+}
+
+.casesim-mono {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.casesim-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.casesim-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 19, 25, 0.8);
+  color: #c9d5de;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.casesim-chip[data-active="true"] {
+  border-color: rgba(169, 220, 224, 0.55);
+  background: rgba(169, 220, 224, 0.14);
+  color: #e9f8f9;
+}
+
+.casesim-chip-copper {
+  border-color: rgba(255, 163, 121, 0.45);
+  background: rgba(255, 163, 121, 0.12);
+  color: #ffd0b8;
+}
+
+.casesim-chip-danger {
+  border-color: rgba(244, 108, 108, 0.5);
+  background: rgba(244, 108, 108, 0.13);
+  color: #ffb8b8;
+}
+
+.casesim-chip-ok {
+  border-color: rgba(114, 214, 159, 0.45);
+  background: rgba(114, 214, 159, 0.12);
+  color: #b4f1cf;
+}
+
+.casesim-knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 8px;
+}
+
+.casesim-knowledge-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(14, 18, 24, 0.78);
+  font-size: 12.5px;
+  color: #d6e1e9;
+  cursor: pointer;
+}
+
+.casesim-knowledge-item small {
+  display: block;
+  color: #8b9ca9;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.casesim-template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 12px;
+}
+
+.casesim-template-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(17, 21, 29, 0.92);
+}
+
+.casesim-template-card[data-eligible="false"] {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.casesim-template-card h3 {
+  margin: 0;
+  font-size: 15px;
+  color: #f0f5f9;
+}
+
+.casesim-reason-box {
+  padding: 8px 11px;
+  border-radius: 8px;
+  border-left: 3px solid #a9dce0;
+  background: rgba(169, 220, 224, 0.07);
+  font-size: 12px;
+  color: #cce5e8;
+}
+
+.casesim-reason-box[data-warn="true"] {
+  border-left-color: #ffa379;
+  background: rgba(255, 163, 121, 0.09);
+  color: #ffd5bf;
+}
+
+/* === 经营 HUD === */
+.casesim-hud {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.3fr) minmax(200px, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 13px;
+  border: 1px solid rgba(169, 220, 224, 0.18);
+  background: linear-gradient(135deg, rgba(24, 30, 39, 0.96), rgba(16, 20, 27, 0.98));
+}
+
+.casesim-fund-meter {
+  display: grid;
+  gap: 6px;
+}
+
+.casesim-fund-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.casesim-fund-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #a9dce0, #ffa379);
+  transition: width 240ms ease;
+}
+
+.casesim-fund-fill[data-low="true"] {
+  background: linear-gradient(90deg, #f16a6a, #ffa379);
+}
+
+.casesim-hud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* === 仿微信三栏沉浸工作台 === */
+.casesim-im-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(360px, 1.35fr) minmax(330px, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 1180px) {
+  .casesim-im-layout {
+    grid-template-columns: 1fr;
+  }
+  .casesim-hud {
+    grid-template-columns: 1fr;
+  }
+}
+
+.casesim-im-sidebar,
+.casesim-im-chat,
+.casesim-im-desk {
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(19, 24, 31, 0.94);
+  overflow: hidden;
+}
+
+.casesim-pane-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(14, 18, 24, 0.82);
+  font-size: 13px;
+  font-weight: 600;
+  color: #e4edf4;
+}
+
+.casesim-channel-list {
+  display: grid;
+  padding: 8px;
+  gap: 6px;
+}
+
+.casesim-channel-btn {
+  display: grid;
+  gap: 3px;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #c8d5df;
+  cursor: pointer;
+}
+
+.casesim-channel-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.casesim-channel-btn[data-active="true"] {
+  border-color: rgba(169, 220, 224, 0.35);
+  background: rgba(169, 220, 224, 0.11);
+  color: #f3f9fb;
+}
+
+.casesim-channel-btn small {
+  font-size: 11px;
+  color: #8c9ca9;
+}
+
+.casesim-contact-list {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.casesim-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(14, 18, 24, 0.65);
+  font-size: 12px;
+  color: #d6e1ea;
+}
+
+.casesim-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #10141b;
+  background: linear-gradient(135deg, #a9dce0, #88b8c4);
+  flex-shrink: 0;
+}
+
+.casesim-avatar[data-kind="human"] {
+  background: linear-gradient(135deg, #ffa379, #f1c19d);
+}
+
+.casesim-avatar[data-kind="system"] {
+  background: rgba(169, 220, 224, 0.22);
+  color: #a9dce0;
+}
+
+/* === 聊天气泡区 === */
+.casesim-msg-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  min-height: 410px;
+  max-height: 560px;
+  overflow-y: auto;
+  background: rgba(13, 17, 23, 0.72);
+}
+
+.casesim-msg-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.casesim-msg-row[data-self="true"] {
+  flex-direction: row-reverse;
+}
+
+.casesim-msg-row[data-kind="system"] {
+  justify-content: center;
+}
+
+.casesim-msg-system {
+  max-width: 92%;
+  padding: 8px 13px;
+  border-radius: 9px;
+  border: 1px solid rgba(169, 220, 224, 0.2);
+  background: rgba(169, 220, 224, 0.08);
+  color: #c8e3e7;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.casesim-msg-body {
+  display: grid;
+  gap: 5px;
+  max-width: 82%;
+}
+
+.casesim-msg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #93a4b1;
+}
+
+.casesim-msg-bubble {
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(27, 33, 43, 0.96);
+  color: #eaf0f5;
+  font-size: 13.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.casesim-msg-row[data-self="true"] .casesim-msg-bubble {
+  border-color: rgba(255, 163, 121, 0.35);
+  background: rgba(255, 163, 121, 0.14);
+  color: #fff3ed;
+}
+
+.casesim-quote-preview {
+  padding: 5px 9px;
+  border-left: 2px solid rgba(169, 220, 224, 0.55);
+  background: rgba(10, 14, 19, 0.55);
+  border-radius: 5px;
+  font-size: 11.5px;
+  color: #a8bbc9;
+}
+
+.casesim-att-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(169, 220, 224, 0.25);
+  background: rgba(15, 21, 28, 0.92);
+  font-size: 12.5px;
+}
+
+.casesim-composer {
+  display: grid;
+  gap: 8px;
+  padding: 11px 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(17, 22, 29, 0.96);
+}
+
+.casesim-composer textarea {
+  width: 100%;
+  min-height: 64px;
+  resize: vertical;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(11, 14, 19, 0.9);
+  color: #edf3f8;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+.casesim-composer-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+/* === 右侧卷宗与作答台 === */
+.casesim-desk-body {
+  display: grid;
+  gap: 13px;
+  padding: 13px;
+  max-height: 690px;
+  overflow-y: auto;
+}
+
+.casesim-section-box {
+  display: grid;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(13, 17, 23, 0.78);
+}
+
+.casesim-entry-row {
+  display: grid;
+  grid-template-columns: 114px 58px 1fr 84px auto;
+  gap: 6px;
+  align-items: center;
+}
+
+@media (max-width: 680px) {
+  .casesim-entry-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.casesim-input,
+.casesim-select,
+.casesim-textarea {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(10, 13, 18, 0.92);
+  color: #e9f0f5;
+  font-size: 12.5px;
+  box-sizing: border-box;
+}
+
+.casesim-textarea {
+  min-height: 76px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* === 结局与复盘 === */
+.casesim-ending-card {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 163, 121, 0.35);
+  background: linear-gradient(135deg, rgba(31, 24, 24, 0.92), rgba(18, 22, 29, 0.97));
+}
+
+.casesim-ending-card[data-kind="survived"] {
+  border-color: rgba(114, 214, 159, 0.38);
+  background: linear-gradient(135deg, rgba(19, 31, 28, 0.92), rgba(17, 22, 29, 0.97));
+}
+
+.casesim-ending-card[data-kind="aborted"] {
+  border-color: rgba(169, 220, 224, 0.35);
+  background: linear-gradient(135deg, rgba(21, 27, 35, 0.94), rgba(16, 20, 26, 0.98));
+}
+
+.casesim-rubric-list {
+  display: grid;
+  gap: 8px;
+}
+
+.casesim-rubric-item {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(14, 18, 24, 0.85);
+  font-size: 13px;
+}
+
+.casesim-rubric-item[data-passed="true"] {
+  border-color: rgba(114, 214, 159, 0.32);
+}
+
+.casesim-rubric-item[data-passed="false"] {
+  border-color: rgba(244, 108, 108, 0.35);
+}
+
+/* === 联机大厅 & 六科共用 === */
+.casesim-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 14px;
+}
+
+.casesim-seat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.casesim-seat-card {
+  display: grid;
+  gap: 8px;
+  padding: 13px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(14, 18, 25, 0.88);
+}
+
+.casesim-seat-card[data-empty="true"] {
+  border-style: dashed;
+  border-color: rgba(169, 220, 224, 0.22);
+}
+
+.casesim-desk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.casesim-desk-card {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  padding: 13px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(16, 21, 28, 0.9);
+  color: #dbe5ed;
+  cursor: pointer;
+}
+
+.casesim-desk-card[data-active="true"] {
+  border-color: rgba(255, 163, 121, 0.55);
+  background: rgba(255, 163, 121, 0.11);
+}
+
+/* === Native <dialog> 现代模态弹窗（含 overscroll-behavior: contain） === */
+dialog.casesim-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(169, 220, 224, 0.24);
+  background: #141921;
+  color: #ebf1f6;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+dialog.casesim-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.casesim-dialog::backdrop {
+  background: rgba(6, 9, 13, 0.72);
+  backdrop-filter: blur(4px);
+  overscroll-behavior: contain;
+}
+
+.casesim-dialog-inner {
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  max-height: calc(100vh - 54px);
+  overflow-y: auto;
+}
+
+.casesim-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.casesim-kv-table {
+  display: grid;
+  gap: 6px;
+}
+
+.casesim-kv-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 13px;
+}

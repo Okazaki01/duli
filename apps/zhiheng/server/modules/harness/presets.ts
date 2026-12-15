@@ -2,7 +2,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {existsSync,linkSync,lstatSync,mkdirSync,readFileSync,readdirSync,renameSync,unlinkSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {z} from 'zod';
-import {builtInPresets,firstEditionPresets,presetFields,presetFile,presetIdSchema,type AgentPreset,type PresetLibrary,type PresetSnapshot} from '../../../shared/agent-presets';
+import {builtInPresets,previousBuiltInEditions,presetFields,presetFile,presetIdSchema,type AgentPreset,type PresetLibrary,type PresetSnapshot} from '../../../shared/agent-presets';
 
 export function presetSnapshot(preset:AgentPreset):PresetSnapshot{
   const value=presetFile.parse(preset);
@@ -30,10 +30,10 @@ export function agentPresetLibrary(directory:string|null){
     for(const p of builtInPresets){
       const path=join(directory,p.id+'.json');
       if(!existsSync(path)){saveJson(path,p,true);continue;}
-      const previous=firstEditionPresets.find(item=>item.id===p.id);
+      const previousMatches=previousBuiltInEditions.flatMap(edition=>edition.filter(item=>item.id===p.id));
       let current:PresetSnapshot;
       try{current=presetSnapshot(readJson(path));}catch{continue;}
-      if(previous && current.digest===presetSnapshot(previous).digest)saveJson(path,p);
+      if(previousMatches.some(previous=>current.digest===presetSnapshot(previous).digest))saveJson(path,p);
     }
     const path=join(directory,'settings.json');if(!existsSync(path))saveJson(path,{defaultId},true);
   }
